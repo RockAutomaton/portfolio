@@ -71,6 +71,8 @@
             "Terraform",
             ".NET",
             "Python",
+            "Go",
+            "C#",
             "DevOps"
           ],
           "hasCredential": [
@@ -98,7 +100,7 @@
     <meta name="twitter:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-card.png">
 
     <!-- Compiled Tailwind CSS v4 & zero-FOUC theme init -->
-    <link rel="stylesheet" href="/assets/styles.css?v=a67d16d3">
+    <link rel="stylesheet" href="/assets/styles.css?v=16f9edef">
     <script src="/assets/theme-init.js?v=b46da18b"></script>
 </head>
 <body class="bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
@@ -119,6 +121,7 @@
             <nav class="hidden sm:flex items-center gap-7 text-sm text-neutral-600 dark:text-neutral-400" aria-label="Primary">
                 <a href="#services" class="hover:text-ink dark:hover:text-white transition">Services</a>
                 <a href="#work" class="hover:text-ink dark:hover:text-white transition">Work</a>
+                <a href="/tools.html" class="hover:text-ink dark:hover:text-white transition">Tools</a>
                 <a href="#cv" class="hover:text-ink dark:hover:text-white transition">CV</a>
                 <a href="#contact" class="text-ink dark:text-white font-medium hover:opacity-75 transition">Contact</a>
             </nav>
@@ -141,6 +144,7 @@
         <div id="mobile-menu" class="hidden sm:hidden border-t border-stoneborder dark:border-darkborder bg-paper dark:bg-charcoal px-5 py-3 space-y-1 text-sm">
             <a href="#services" class="block py-2">Services</a>
             <a href="#work" class="block py-2">Work</a>
+            <a href="/tools.html" class="block py-2">Tools</a>
             <a href="#cv" class="block py-2">CV</a>
             <a href="#contact" class="block py-2 font-medium">Contact</a>
         </div>
@@ -646,6 +650,20 @@
                         </div>
                     </article>
                 </div>
+
+                <!-- Companion Polyglot CLI Tools Strip -->
+                <div class="mt-4 p-4 rounded-lg border border-stoneborder dark:border-darkborder bg-white/30 dark:bg-white/[0.015] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                        <span class="text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mr-1">CLI Tools</span>
+                        <a href="https://github.com/RockAutomaton/entra-jwt-inspect" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-700 dark:text-neutral-300 hover:border-accent dark:hover:border-accentdark transition">entra-jwt-inspect <span class="text-accent dark:text-accentdark">Go</span> ↗</a>
+                        <a href="https://github.com/RockAutomaton/azure-caf-namer" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-700 dark:text-neutral-300 hover:border-accent dark:hover:border-accentdark transition">azure-caf-namer <span class="text-accent dark:text-accentdark">.NET</span> ↗</a>
+                        <a href="https://github.com/RockAutomaton/ncrontab-explain" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-700 dark:text-neutral-300 hover:border-accent dark:hover:border-accentdark transition">ncrontab-explain <span class="text-accent dark:text-accentdark">Python</span> ↗</a>
+                        <a href="https://github.com/RockAutomaton/llm-token-cost" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-700 dark:text-neutral-300 hover:border-accent dark:hover:border-accentdark transition">llm-token-cost <span class="text-accent dark:text-accentdark">TS</span> ↗</a>
+                    </div>
+                    <a href="/tools.html" class="font-mono text-xs text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition whitespace-nowrap">
+                        Open browser tools →
+                    </a>
+                </div>
             </div>
 
             <!-- Interactive Developer Workbench -->
@@ -908,7 +926,7 @@
                 <div>
                     <h4 class="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 print-section-title">Languages &amp; AI</h4>
                     <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed print-prose">
-                        Python, C# / .NET, TypeScript, SQL, Bash, PowerShell, FastMCP, LangChain, LangGraph, RAG, FastAPI, Django, React / Next.js.
+                        Python, Go, C# / .NET, TypeScript, SQL, Bash, PowerShell, FastMCP, LangChain, LangGraph, RAG, FastAPI, Django, React / Next.js.
                     </p>
                 </div>
                 <div>
@@ -987,6 +1005,7 @@
                                 <span class="text-neutral-500 w-14">Stack</span>
                                 <button type="button" data-scope-group="stack" data-scope-val="Bicep / Terraform" aria-pressed="true" class="scope-btn px-2 py-0.5 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Bicep / TF</button>
                                 <button type="button" data-scope-group="stack" data-scope-val="Python / FastMCP" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Python</button>
+                                <button type="button" data-scope-group="stack" data-scope-val="Go" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Go</button>
                                 <button type="button" data-scope-group="stack" data-scope-val=".NET 10" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">.NET 10</button>
                                 <button type="button" data-scope-group="stack" data-scope-val="Mixed / Unsure" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Mixed</button>
                             </div>
@@ -1080,6 +1099,6 @@
     <!-- Toast Container -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none no-print"></div>
 
-    <script src="/assets/app.js?v=7ec52ce2" defer></script>
+    <script src="/assets/app.js?v=51bb81d8" defer></script>
 </body>
 </html>

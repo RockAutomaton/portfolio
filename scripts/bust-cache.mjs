@@ -10,12 +10,14 @@ const SITE_DIR = path.join(ROOT_DIR, 'site');
 const ASSETS = [
   'styles.css',
   'app.js',
+  'tools.js',
   'theme-init.js',
 ];
 
 const HTML_FILES = [
   path.join(SITE_DIR, 'index.html'),
   path.join(SITE_DIR, '404.html'),
+  path.join(SITE_DIR, 'tools.html'),
 ];
 
 async function hashFile(filePath) {
@@ -30,7 +32,7 @@ async function main() {
   }
 
   for (const htmlPath of HTML_FILES) {
-    let content = await fs.readFile(htmlPath, 'utf8');
+    const content = await fs.readFile(htmlPath, 'utf8');
     let updated = content;
 
     for (const name of ASSETS) {

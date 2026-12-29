@@ -44,7 +44,9 @@
 
 @source "../site/index.html";
 @source "../site/404.html";
+@source "../site/tools.html";
 @source "../site/assets/app.js";
+@source "../site/assets/tools.js";
 
 @theme {
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;

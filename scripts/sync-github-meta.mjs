@@ -11,6 +11,10 @@ const TARGET_REPOS = [
   'azure-entra-fastmcp-starter',
   'azure-entra-mcp-dotnet-starter',
   'portfolio',
+  'entra-jwt-inspect',
+  'azure-caf-namer',
+  'ncrontab-explain',
+  'llm-token-cost',
 ];
 
 async function fileExists(filePath) {

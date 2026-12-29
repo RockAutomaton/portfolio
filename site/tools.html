@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free DevOps &amp; Azure Tools — ROCK AUTOMATON · ETHAN C</title>
+    <meta name="description" content="Client-side developer utilities by Rock Automaton: Entra ID JWT Inspector, Azure CAF Resource Namer, Cron &amp; NCRONTAB Explainer, LLM Token &amp; Cost Estimator, and DevOps Pocket Knife.">
+    <link rel="canonical" href="https://yellow-water-08d0f590f.5.azurestaticapps.net/tools.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles.css?v=16f9edef">
+    <script src="/assets/theme-init.js?v=b46da18b"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
+    <a href="#tools-main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3.5 focus:py-2 focus:rounded-md focus:bg-ink focus:text-paper dark:focus:bg-[#E8E6DF] dark:focus:text-charcoal focus:font-mono focus:text-xs">
+        Skip to tools
+    </a>
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 border-b border-stoneborder dark:border-darkborder bg-paper/90 dark:bg-charcoal/90 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+            <a href="/" class="font-mono text-sm font-medium uppercase tracking-widest hover:opacity-75 transition">
+                <span class="text-accent dark:text-accentdark">ROCK AUTOMATON</span><span class="text-neutral-500 dark:text-neutral-400"> · ETHAN C</span>
+            </a>
+
+            <nav class="hidden sm:flex items-center gap-7 text-sm text-neutral-600 dark:text-neutral-400" aria-label="Primary">
+                <a href="/#services" class="hover:text-ink dark:hover:text-white transition">Services</a>
+                <a href="/#work" class="hover:text-ink dark:hover:text-white transition">Work</a>
+                <a href="/tools.html" aria-current="page" class="text-accent dark:text-accentdark font-medium">Tools</a>
+                <a href="/#cv" class="hover:text-ink dark:hover:text-white transition">CV</a>
+                <a href="/#contact" class="text-ink dark:text-white font-medium hover:opacity-75 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" type="button" aria-label="Toggle colour theme" class="px-2.5 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                    <span id="theme-label">Dark</span>
+                </button>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="sm:hidden px-2.5 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400">
+                    Menu
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden sm:hidden border-t border-stoneborder dark:border-darkborder bg-paper dark:bg-charcoal px-5 py-3 space-y-1 text-sm">
+            <a href="/#services" class="block py-2">Services</a>
+            <a href="/#work" class="block py-2">Work</a>
+            <a href="/tools.html" class="block py-2 font-medium text-accent dark:text-accentdark">Tools</a>
+            <a href="/#cv" class="block py-2">CV</a>
+            <a href="/#contact" class="block py-2 font-medium">Contact</a>
+        </div>
+    </header>
+
+    <main id="tools-main" class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <!-- Header -->
+        <section class="mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-accent dark:text-accentdark mb-2.5">
+                        Rock Automaton · Engineering Toolbox
+                    </p>
+                    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">
+                        Azure, AI &amp; DevOps Utilities
+                    </h1>
+                </div>
+                <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                    100% client-side · Zero data leaves your browser · Companion CLIs on GitHub
+                </p>
+            </div>
+        </section>
+
+        <!-- Tool Tabs -->
+        <div class="flex flex-wrap gap-1.5 p-1.5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] mb-6 font-mono text-xs" role="tablist" aria-label="Developer tools">
+            <button type="button" role="tab" id="tool-tab-jwt" data-tool-tab="jwt" aria-selected="true" aria-controls="tool-panel-jwt" class="tool-tab-btn px-3 py-2 rounded-md bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal transition">
+                01 · Entra JWT
+            </button>
+            <button type="button" role="tab" id="tool-tab-caf" data-tool-tab="caf" aria-selected="false" aria-controls="tool-panel-caf" class="tool-tab-btn px-3 py-2 rounded-md text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                02 · Azure CAF Namer
+            </button>
+            <button type="button" role="tab" id="tool-tab-cron" data-tool-tab="cron" aria-selected="false" aria-controls="tool-panel-cron" class="tool-tab-btn px-3 py-2 rounded-md text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                03 · Cron &amp; NCRONTAB
+            </button>
+            <button type="button" role="tab" id="tool-tab-tokens" data-tool-tab="tokens" aria-selected="false" aria-controls="tool-panel-tokens" class="tool-tab-btn px-3 py-2 rounded-md text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                04 · LLM Token Cost
+            </button>
+            <button type="button" role="tab" id="tool-tab-knife" data-tool-tab="knife" aria-selected="false" aria-controls="tool-panel-knife" class="tool-tab-btn px-3 py-2 rounded-md text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                05 · Pocket Knife
+            </button>
+        </div>
+
+        <!-- Panel 1: Entra ID / JWT Inspector -->
+        <section id="tool-panel-jwt" role="tabpanel" aria-labelledby="tool-tab-jwt" class="space-y-5">
+            <div class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-semibold">Entra ID / JWT Inspector</h2>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">Decode header &amp; payload offline, evaluate <code>exp</code>/<code>nbf</code>, and highlight Entra claims (<code>tid</code>, <code>oid</code>, <code>scp</code>, <code>roles</code>).</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">Go CLI</span>
+                        <a href="https://github.com/RockAutomaton/entra-jwt-inspect" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">entra-jwt-inspect ↗</a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="jwt-sample-btn" type="button" class="px-3 py-1.5 rounded-md font-mono text-xs bg-accent text-paper dark:bg-accentdark dark:text-charcoal hover:opacity-90 transition">
+                            Load Sample Entra Token
+                        </button>
+                        <button id="jwt-clear-btn" type="button" class="px-3 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                            Clear
+                        </button>
+                        <button id="jwt-install-btn" type="button" data-copy-cmd="go install github.com/RockAutomaton/entra-jwt-inspect/cmd/entra-jwt-inspect@latest" class="px-3 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                            Copy go install
+                        </button>
+                    </div>
+                    <label class="inline-flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                        <span>Require scope</span>
+                        <input id="jwt-req-scope" type="text" value="mcp.invoke" class="w-32 px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                    </label>
+                </div>
+
+                <textarea id="jwt-input" rows="3" placeholder="Paste any JWT (with or without 'Bearer ' prefix) — decoded 100% locally in your browser…" class="code-scroll w-full p-3 rounded-md font-mono text-xs bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark break-all"></textarea>
+
+                <div id="jwt-status-row" class="flex flex-wrap items-center gap-2 font-mono text-xs"></div>
+
+                <div id="jwt-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div>
+                        <div class="px-3 py-1.5 rounded-t-md bg-[#1F1F1C] border border-b-0 border-darkborder font-mono text-[11px] text-neutral-400">Header</div>
+                        <pre id="jwt-header-out" class="code-scroll p-3.5 rounded-b-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-auto max-h-64 border border-darkborder"></pre>
+                    </div>
+                    <div>
+                        <div class="px-3 py-1.5 rounded-t-md bg-[#1F1F1C] border border-b-0 border-darkborder font-mono text-[11px] text-neutral-400">Payload Claims (signature NOT verified)</div>
+                        <pre id="jwt-payload-out" class="code-scroll p-3.5 rounded-b-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-auto max-h-80 border border-darkborder"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel 2: Azure CAF Resource Naming Generator -->
+        <section id="tool-panel-caf" role="tabpanel" aria-labelledby="tool-tab-caf" class="hidden space-y-5">
+            <div class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-semibold">Azure CAF Resource Naming Generator</h2>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">Generate Microsoft Cloud Adoption Framework names across 12 Azure resource types with automatic length &amp; alphanumeric sanitisation.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">.NET 10 CLI</span>
+                        <a href="https://github.com/RockAutomaton/azure-caf-namer" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-caf-namer ↗</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+                    <label class="space-y-1">
+                        <span class="block text-neutral-500 dark:text-neutral-400">Workload</span>
+                        <input id="caf-workload" type="text" value="payments" class="w-full px-3 py-2 rounded-md bg-white dark:bg-charcoal border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                    </label>
+                    <label class="space-y-1">
+                        <span class="block text-neutral-500 dark:text-neutral-400">Environment</span>
+                        <select id="caf-env" class="w-full px-3 py-2 rounded-md bg-white dark:bg-charcoal border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                            <option value="prod">prod</option>
+                            <option value="stg">stg</option>
+                            <option value="uat">uat</option>
+                            <option value="dev">dev</option>
+                        </select>
+                    </label>
+                    <label class="space-y-1">
+                        <span class="block text-neutral-500 dark:text-neutral-400">Region</span>
+                        <select id="caf-region" class="w-full px-3 py-2 rounded-md bg-white dark:bg-charcoal border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                            <option value="uksouth">uksouth (uks)</option>
+                            <option value="ukwest">ukwest (ukw)</option>
+                            <option value="westeurope">westeurope (weu)</option>
+                            <option value="northeurope">northeurope (neu)</option>
+                            <option value="eastus2">eastus2 (eus2)</option>
+                            <option value="westus2">westus2 (wus2)</option>
+                        </select>
+                    </label>
+                    <label class="space-y-1">
+                        <span class="block text-neutral-500 dark:text-neutral-400">Instance</span>
+                        <input id="caf-instance" type="text" value="001" maxlength="4" class="w-full px-3 py-2 rounded-md bg-white dark:bg-charcoal border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-7 overflow-x-auto rounded-md border border-stoneborder dark:border-darkborder">
+                        <table class="w-full text-left font-mono text-xs">
+                            <thead class="bg-paper dark:bg-[#1F1F1C] border-b border-stoneborder dark:border-darkborder text-[11px] text-neutral-500 dark:text-neutral-400">
+                                <tr>
+                                    <th class="px-3 py-2 font-medium">Resource</th>
+                                    <th class="px-3 py-2 font-medium">CAF Name</th>
+                                    <th class="px-3 py-2 font-medium">Len</th>
+                                    <th class="px-3 py-2 font-medium text-right">Copy</th>
+                                </tr>
+                            </thead>
+                            <tbody id="caf-table-body" class="divide-y divide-stoneborder/70 dark:divide-darkborder/70"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col">
+                        <div class="flex items-center justify-between px-3 py-2 rounded-t-md bg-[#1F1F1C] border border-b-0 border-darkborder font-mono text-[11px] text-neutral-400">
+                            <span>Bicep var block</span>
+                            <button id="caf-copy-bicep-btn" type="button" class="text-accentdark underline underline-offset-4 hover:opacity-80">Copy Bicep</button>
+                        </div>
+                        <pre id="caf-bicep-out" class="code-scroll flex-1 p-3.5 rounded-b-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-auto border border-darkborder"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel 3: Cron & Azure NCRONTAB Explainer -->
+        <section id="tool-panel-cron" role="tabpanel" aria-labelledby="tool-tab-cron" class="hidden space-y-5">
+            <div class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-semibold">Cron &amp; Azure NCRONTAB Explainer</h2>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">Supports 5-field cron (GitHub Actions/Linux) and 6-field Azure Functions NCRONTAB with DST-aware <strong>Europe/London</strong> run times.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">Python CLI</span>
+                        <a href="https://github.com/RockAutomaton/ncrontab-explain" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">ncrontab-explain ↗</a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <input id="cron-input" type="text" value="0 */15 * * * *" aria-label="Cron or NCRONTAB expression" class="flex-1 min-w-56 px-3.5 py-2 rounded-md font-mono text-sm bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                        <button type="button" data-cron-preset="0 */15 * * * *" class="cron-preset-btn px-2.5 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Every 15m (6-field)</button>
+                        <button type="button" data-cron-preset="30 8 * * 1-5" class="cron-preset-btn px-2.5 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Weekdays 08:30</button>
+                        <button type="button" data-cron-preset="0 * * * *" class="cron-preset-btn px-2.5 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Hourly</button>
+                        <button type="button" data-cron-preset="0 0 2 * * *" class="cron-preset-btn px-2.5 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Nightly 02:00</button>
+                    </div>
+                </div>
+
+                <div id="cron-summary-card" class="p-4 rounded-md border border-stoneborder dark:border-darkborder bg-paper/70 dark:bg-[#171715] flex flex-wrap items-center justify-between gap-2">
+                    <span id="cron-description" class="text-sm font-medium"></span>
+                    <span id="cron-format-pill" class="font-mono text-[11px] px-2 py-0.5 rounded bg-accent/15 text-accent dark:text-accentdark"></span>
+                </div>
+
+                <div class="overflow-x-auto rounded-md border border-stoneborder dark:border-darkborder">
+                    <table class="w-full text-left font-mono text-xs">
+                        <thead class="bg-paper dark:bg-[#1F1F1C] border-b border-stoneborder dark:border-darkborder text-[11px] text-neutral-500 dark:text-neutral-400">
+                            <tr>
+                                <th class="px-3 py-2 font-medium">#</th>
+                                <th class="px-3 py-2 font-medium">UTC</th>
+                                <th class="px-3 py-2 font-medium">Europe/London (BST / GMT)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cron-runs-body" class="divide-y divide-stoneborder/70 dark:divide-darkborder/70"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel 4: LLM Token & API Cost Estimator -->
+        <section id="tool-panel-tokens" role="tabpanel" aria-labelledby="tool-tab-tokens" class="hidden space-y-5">
+            <div class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-semibold">LLM Token &amp; API Cost Estimator</h2>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">Live character, word, and token estimate (~4 chars/token) with scaling cost comparisons across frontier and mini models.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">TypeScript CLI</span>
+                        <a href="https://github.com/RockAutomaton/llm-token-cost" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">llm-token-cost ↗</a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button id="tok-sample-btn" type="button" class="px-3 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                        Load sample system prompt
+                    </button>
+                    <label class="inline-flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                        <span>Avg output tokens / call</span>
+                        <input id="tok-output" type="number" min="0" max="32000" step="50" value="300" class="w-24 px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                    </label>
+                </div>
+
+                <textarea id="tok-input" rows="5" placeholder="Paste a system prompt, RAG chunk, or tool schema to estimate token usage and cost…" class="code-scroll w-full p-3 rounded-md font-mono text-xs bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark"></textarea>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+                    <div class="p-3 rounded-md border border-stoneborder dark:border-darkborder bg-paper/70 dark:bg-[#171715]">
+                        <div class="text-[10px] uppercase tracking-wider text-neutral-500">Characters</div>
+                        <div id="tok-chars" class="text-lg font-semibold mt-0.5">0</div>
+                    </div>
+                    <div class="p-3 rounded-md border border-stoneborder dark:border-darkborder bg-paper/70 dark:bg-[#171715]">
+                        <div class="text-[10px] uppercase tracking-wider text-neutral-500">Words</div>
+                        <div id="tok-words" class="text-lg font-semibold mt-0.5">0</div>
+                    </div>
+                    <div class="p-3 rounded-md border border-stoneborder dark:border-darkborder bg-paper/70 dark:bg-[#171715]">
+                        <div class="text-[10px] uppercase tracking-wider text-neutral-500">Est. Input Tokens</div>
+                        <div id="tok-count" class="text-lg font-semibold text-accent dark:text-accentdark mt-0.5">~0</div>
+                    </div>
+                    <div class="p-3 rounded-md border border-stoneborder dark:border-darkborder bg-paper/70 dark:bg-[#171715]">
+                        <div class="text-[10px] uppercase tracking-wider text-neutral-500">128k Context Used</div>
+                        <div id="tok-ctx-pct" class="text-lg font-semibold mt-0.5">0.00%</div>
+                    </div>
+                </div>
+
+                <div class="h-2 rounded-full bg-stoneborder/70 dark:bg-darkborder overflow-hidden" aria-hidden="true">
+                    <div id="tok-ctx-bar" class="h-full bg-accent dark:bg-accentdark transition-all w-0"></div>
+                </div>
+
+                <div class="overflow-x-auto rounded-md border border-stoneborder dark:border-darkborder">
+                    <table class="w-full text-left font-mono text-xs">
+                        <thead class="bg-paper dark:bg-[#1F1F1C] border-b border-stoneborder dark:border-darkborder text-[11px] text-neutral-500 dark:text-neutral-400">
+                            <tr>
+                                <th class="px-3 py-2 font-medium">Model (Indicative USD)</th>
+                                <th class="px-3 py-2 font-medium">Context %</th>
+                                <th class="px-3 py-2 font-medium">1K calls</th>
+                                <th class="px-3 py-2 font-medium">10K calls</th>
+                                <th class="px-3 py-2 font-medium">100K calls</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tok-table-body" class="divide-y divide-stoneborder/70 dark:divide-darkborder/70"></tbody>
+                    </table>
+                </div>
+                <p class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                    Token counts use ~4 chars/token heuristic; pricing is indicative USD per 1M tokens — verify vendor rate cards before budgeting.
+                </p>
+            </div>
+        </section>
+
+        <!-- Panel 5: DevOps Pocket Knife -->
+        <section id="tool-panel-knife" role="tabpanel" aria-labelledby="tool-tab-knife" class="hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- JSON Formatter -->
+                <div class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm font-semibold">JSON Formatter &amp; Validator</h2>
+                        <span id="json-status" class="font-mono text-[11px] text-neutral-500">Ready</span>
+                    </div>
+                    <textarea id="json-input" rows="7" placeholder='{"service":"mcp","region":"uksouth"}' class="code-scroll w-full p-3 rounded-md font-mono text-xs bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark"></textarea>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <button id="json-format-btn" type="button" class="px-3 py-1.5 rounded bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal hover:opacity-90 transition">Format</button>
+                        <button id="json-minify-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">Minify</button>
+                        <button id="json-copy-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">Copy</button>
+                    </div>
+                </div>
+
+                <!-- Base64 + Crypto Generators -->
+                <div class="space-y-5">
+                    <div class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="text-sm font-semibold">Base64 Encode / Decode (UTF-8)</h2>
+                            <span id="b64-status" class="font-mono text-[11px] text-neutral-500">Ready</span>
+                        </div>
+                        <textarea id="b64-input" rows="3" placeholder="Text or Base64 string (e.g. Kubernetes Secret / Key Vault value)…" class="code-scroll w-full p-3 rounded-md font-mono text-xs bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark"></textarea>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <button id="b64-encode-btn" type="button" class="px-3 py-1.5 rounded bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal hover:opacity-90 transition">Encode</button>
+                            <button id="b64-decode-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">Decode</button>
+                            <button id="b64-copy-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="text-sm font-semibold">Crypto-Secure Generator</h2>
+                            <span class="font-mono text-[11px] text-neutral-500">crypto.getRandomValues</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <button id="gen-uuid-btn" type="button" class="px-3 py-1.5 rounded bg-accent text-paper dark:bg-accentdark dark:text-charcoal hover:opacity-90 transition">UUIDv4</button>
+                            <button id="gen-hex-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">256-bit Hex Key</button>
+                            <button id="gen-b64url-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">Base64URL Secret</button>
+                            <button id="gen-pw-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">24-Char Password</button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="gen-output" type="text" readonly aria-label="Generated value" class="flex-1 px-3 py-2 rounded-md font-mono text-xs bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder">
+                            <button id="gen-copy-btn" type="button" class="px-3 py-2 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-stoneborder dark:border-darkborder py-8">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-1 text-center sm:text-left">
+                <span><span class="uppercase tracking-wider text-accent dark:text-accentdark">ROCK AUTOMATON</span> · ETHAN C</span>
+                <a href="/" class="underline underline-offset-4 hover:text-ink dark:hover:text-white transition">Back to portfolio</a>
+            </div>
+            <span>All tools run 100% locally in your browser</span>
+        </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none"></div>
+
+    <script src="/assets/tools.js?v=facc97ea" defer></script>
+</body>
+</html>
