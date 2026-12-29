@@ -94,19 +94,22 @@
 
   .print-role {
     font-family: var(--font-mono) !important;
-    font-size: 8.5pt !important;
+    font-size: 8.2pt !important;
     font-weight: 500 !important;
     color: #9A6324 !important;
     margin: 4px 0 0 0 !important;
     letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
   }
 
   .print-contact {
     font-family: var(--font-mono) !important;
-    font-size: 7.4pt !important;
+    font-size: 7.2pt !important;
     line-height: 1.55 !important;
     color: #4A4945 !important;
     text-align: right !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
   }
 
   .print-summary {
