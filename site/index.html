@@ -11,55 +11,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
-                    },
-                    colors: {
-                        paper: '#F7F6F2',
-                        charcoal: '#111110',
-                        ink: '#171715',
-                        stoneborder: '#E5E2D9',
-                        darkborder: '#262623',
-                        accent: '#9A6324',
-                        accentdark: '#D4A36A'
-                    }
-                }
-            }
-        };
-    </script>
+    <!-- SEO, Canonical & Social Preview -->
+    <link rel="canonical" href="https://yellow-water-08d0f590f.5.azurestaticapps.net/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ethan C — AI Engineer, Cloud Developer &amp; DevOps (UK)">
+    <meta property="og:description" content="Production MCP servers, LangGraph agents, .NET &amp; Python automation, and Azure IaC (Bicep/Terraform) for UK engineering teams.">
+    <meta property="og:url" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/">
+    <meta property="og:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ethan C — AI Engineer, Cloud Developer &amp; DevOps (UK)">
+    <meta name="twitter:description" content="Production MCP servers, LangGraph agents, .NET &amp; Python automation, and Azure IaC (Bicep/Terraform).">
+    <meta name="twitter:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-card.png">
 
-    <style>
-        /* Clean editorial selection & print layout */
-        ::selection {
-            background-color: #9A6324;
-            color: #F7F6F2;
-        }
-        @media print {
-            body {
-                background: #ffffff !important;
-                color: #111111 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-avoid-break {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-            a {
-                text-decoration: none !important;
-                color: #111111 !important;
-            }
-        }
-    </style>
+    <!-- Compiled Tailwind CSS v4 & zero-FOUC theme init -->
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/theme-init.js"></script>
 </head>
 <body class="bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
 
@@ -117,6 +84,10 @@
                 Dilton Marsh, Wiltshire, UK &nbsp;·&nbsp; github.com/RockAutomaton &nbsp;·&nbsp; Direct contact details available on request
             </p>
 
+            <p class="font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-6 no-print">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-2 align-middle" aria-hidden="true"></span>Available for fixed-fee sprints &amp; retainers · UK &amp; EU remote
+            </p>
+
             <!-- Direct Utility Links -->
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm no-print">
                 <a href="#contact" class="font-mono text-ink dark:text-white underline underline-offset-4 decoration-neutral-400 hover:decoration-accent dark:hover:decoration-accentdark transition py-1">
@@ -151,6 +122,9 @@
                     </div>
                     <div class="md:col-span-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                         Full audit of your Azure subscriptions, Log Analytics ingestion waste, RBAC gaps, and missing alerts—delivered with clean Bicep/Terraform alerting modules and a prioritised remediation plan.
+                        <div class="mt-2 font-mono text-xs">
+                            <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">azure-alerts-bicep-kit ↗</a>
+                        </div>
                     </div>
                     <div class="md:col-span-2 md:text-right">
                         <button type="button" data-offer="Azure Alerting, IaC & Health Check" class="offer-select-btn font-mono text-xs underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white py-1">
@@ -167,6 +141,10 @@
                     </div>
                     <div class="md:col-span-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                         Connect Claude, Copilot, or internal AI agents safely to SQL Server, SharePoint, or internal APIs. Built in Python (FastMCP) or .NET, deployed to Azure Container Apps with Entra ID auth and structured audit logging.
+                        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
+                            <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">Python FastMCP starter ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">.NET 10 MCP starter ↗</a>
+                        </div>
                     </div>
                     <div class="md:col-span-2 md:text-right">
                         <button type="button" data-offer="Production Entra-Secured MCP Server" class="offer-select-btn font-mono text-xs underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white py-1">
@@ -288,6 +266,11 @@
                         <p class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-5">
                             Public reference templates and CLI utilities built for real-world Azure teams—covering Bicep alerting baselines, Entra-ready FastMCP/.NET server scaffolding, and automated NuGet commercial-license PR checks.
                         </p>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs mb-5 no-print">
+                            <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-alerts-bicep-kit ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-fastmcp-starter ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-mcp-dotnet-starter ↗</a>
+                        </div>
                     </div>
                     <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-3 border-t border-stoneborder dark:border-darkborder">
                         Bicep · .NET · Python · FastMCP · GitHub Actions
@@ -492,219 +475,13 @@
     <footer class="border-t border-stoneborder dark:border-darkborder py-8 no-print">
         <div class="max-w-4xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">
             <span>© <span id="year">2026</span> Ethan C</span>
-            <span>Wiltshire, UK · Hosted on Azure</span>
+            <span>Wiltshire, UK · Hosted on Azure Static Web Apps</span>
         </div>
     </footer>
 
     <!-- Toast Container -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none no-print"></div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Paste your free Formspree (https://formspree.io) or Web3Forms endpoint here
-            // so your real email address NEVER appears in the page source.
-            const FORM_ENDPOINT = "/api/contact";
-
-            // 1. Dynamic copyright year
-            const yearEl = document.getElementById('year');
-            if (yearEl) {
-                yearEl.textContent = String(new Date().getFullYear());
-            }
-
-            // 2. Dark / Light mode toggle (sandbox-safe)
-            const html = document.documentElement;
-            const themeBtn = document.getElementById('theme-toggle');
-            const themeLabel = document.getElementById('theme-label');
-
-            function updateThemeLabel() {
-                if (themeLabel) {
-                    themeLabel.textContent = html.classList.contains('dark') ? 'Light' : 'Dark';
-                }
-            }
-
-            try {
-                const saved = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (saved === 'dark' || (!saved && prefersDark)) {
-                    html.classList.add('dark');
-                }
-            } catch {
-                // Ignore storage access errors in restricted iframes
-            }
-            updateThemeLabel();
-
-            if (themeBtn) {
-                themeBtn.addEventListener('click', () => {
-                    html.classList.toggle('dark');
-                    try {
-                        localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-                    } catch {
-                        // Ignore storage errors
-                    }
-                    updateThemeLabel();
-                });
-            }
-
-            // 3. Mobile navigation toggle
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (menuBtn && mobileMenu) {
-                menuBtn.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.toggle('hidden');
-                    menuBtn.setAttribute('aria-expanded', String(!isHidden));
-                });
-
-                mobileMenu.querySelectorAll('a').forEach((link) => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        menuBtn.setAttribute('aria-expanded', 'false');
-                    });
-                });
-            }
-
-            // 4. Print / Save CV buttons
-            ['print-cv-btn', 'print-cv-btn-secondary'].forEach((id) => {
-                const btn = document.getElementById(id);
-                if (btn) {
-                    btn.addEventListener('click', () => window.print());
-                }
-            });
-
-            // 5. Toast notification helper
-            let toastTimer = null;
-            function showToast(message) {
-                const toast = document.getElementById('toast');
-                if (!toast) return;
-                toast.textContent = message;
-                toast.classList.remove('opacity-0');
-                toast.classList.add('opacity-100');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove('opacity-100');
-                    toast.classList.add('opacity-0');
-                }, 3200);
-            }
-
-            // 6. iFrame-safe clipboard copy
-            function copyToClipboard(text, successMsg) {
-                try {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    ta.setAttribute('readonly', '');
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                    showToast(successMsg);
-                } catch {
-                    showToast('Unable to copy automatically.');
-                }
-            }
-
-            // 7. Service row "Enquire" buttons -> pre-select topic & scroll to form
-            document.querySelectorAll('.offer-select-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const offerName = btn.getAttribute('data-offer') || '';
-                    const offerSelect = document.getElementById('offer');
-                    if (offerSelect && offerName) {
-                        const match = Array.from(offerSelect.options).find(
-                            (opt) => opt.value === offerName || opt.textContent.trim() === offerName
-                        );
-                        if (match) offerSelect.value = match.value;
-                    }
-                    const contactSection = document.getElementById('contact');
-                    if (contactSection) {
-                        contactSection.scrollIntoView({ behavior: 'smooth' });
-                    }
-                    const nameInput = document.getElementById('name');
-                    if (nameInput) nameInput.focus({ preventScroll: true });
-                });
-            });
-
-            // 8. Project category filter tabs
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const projectCards = document.querySelectorAll('.project-card');
-            if (filterButtons.length && projectCards.length) {
-                const activeClasses = ['bg-ink', 'text-paper', 'dark:bg-[#E8E6DF]', 'dark:text-charcoal'];
-                const inactiveClasses = ['text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];
-
-                filterButtons.forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        const filter = btn.getAttribute('data-filter') || 'all';
-
-                        filterButtons.forEach((b) => {
-                            b.classList.remove(...activeClasses);
-                            b.classList.add(...inactiveClasses);
-                        });
-                        btn.classList.remove(...inactiveClasses);
-                        btn.classList.add(...activeClasses);
-
-                        projectCards.forEach((card) => {
-                            const category = card.getAttribute('data-category');
-                            card.classList.toggle('hidden', filter !== 'all' && category !== filter);
-                        });
-                    });
-                });
-            }
-
-            // 9. Spam-safe form submission (Formspree / Web3Forms JSON POST)
-            const contactForm = document.getElementById('contact-form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const honeypot = contactForm.querySelector('input[name="_gotcha"]');
-                    if (honeypot && honeypot.value) return;
-
-                    const name = (document.getElementById('name')?.value || '').trim();
-                    const email = (document.getElementById('email')?.value || '').trim();
-                    const offer = document.getElementById('offer')?.value || '';
-                    const message = (document.getElementById('message')?.value || '').trim();
-                    const statusEl = document.getElementById('form-status');
-                    const submitBtn = document.getElementById('submit-btn');
-
-                    if (!FORM_ENDPOINT) {
-                        const brief = `Name: ${name}\nEmail: ${email}\nTopic: ${offer}\n\n${message}`;
-                        copyToClipboard(brief, 'Form endpoint not set yet — brief copied to clipboard.');
-                        if (statusEl) {
-                            statusEl.textContent = 'Add a Formspree/Web3Forms URL to FORM_ENDPOINT to enable live sending.';
-                        }
-                        return;
-                    }
-
-                    if (submitBtn) {
-                        submitBtn.disabled = true;
-                        submitBtn.textContent = 'Sending...';
-                    }
-
-                    try {
-                        const res = await fetch(FORM_ENDPOINT, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                            body: JSON.stringify({ name, email, offer, message, _gotcha: honeypot ? honeypot.value : '' })
-                        });
-
-                        if (res.ok) {
-                            contactForm.reset();
-                            if (statusEl) statusEl.textContent = "Message sent. I'll reply within one UK working day.";
-                            showToast('Message sent.');
-                        } else {
-                            if (statusEl) statusEl.textContent = 'Could not send right now. Please try again shortly.';
-                            showToast('Submission failed — please retry.');
-                        }
-                    } catch {
-                        if (statusEl) statusEl.textContent = 'Network error. Please try again shortly.';
-                        showToast('Network error.');
-                    } finally {
-                        if (submitBtn) {
-                            submitBtn.disabled = false;
-                            submitBtn.textContent = 'Send message →';
-                        }
-                    }
-                });
-            }
-        });
-    </script>
+    <script src="/assets/app.js" defer></script>
 </body>
 </html>

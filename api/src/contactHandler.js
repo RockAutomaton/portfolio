@@ -15,6 +15,35 @@ function sanitizeHeaderValue(value) {
   return String(value).replace(/[\r\n]+/g, ' ').trim();
 }
 
+function createRateLimiter({ windowMs = 10 * 60 * 1000, maxRequests = 5, now = Date.now } = {}) {
+  const buckets = new Map();
+
+  return function check(key) {
+    const id = key || 'unknown';
+    const ts = now();
+    const cutoff = ts - windowMs;
+    const recent = (buckets.get(id) || []).filter((t) => t > cutoff);
+
+    if (recent.length >= maxRequests) {
+      buckets.set(id, recent);
+      return { allowed: false, remaining: 0 };
+    }
+
+    recent.push(ts);
+    buckets.set(id, recent);
+
+    if (buckets.size > 1000) {
+      for (const [entryKey, times] of buckets.entries()) {
+        if (times.every((t) => t <= cutoff)) {
+          buckets.delete(entryKey);
+        }
+      }
+    }
+
+    return { allowed: true, remaining: maxRequests - recent.length };
+  };
+}
+
 function validateContactPayload(body) {
   if (!body || typeof body !== 'object') {
     return { ok: false, error: 'Request body must be a JSON object.' };
@@ -52,7 +81,25 @@ function validateContactPayload(body) {
   return { ok: true, spam: false, data: { name, email, offer, message } };
 }
 
-async function handleContactSubmission({ body, config, sendEmail, log }) {
+async function handleContactSubmission({
+  body,
+  config,
+  sendEmail,
+  storeLead,
+  rateLimiter,
+  clientId,
+  log,
+}) {
+  if (typeof rateLimiter === 'function') {
+    const rate = rateLimiter(clientId);
+    if (!rate.allowed) {
+      return {
+        status: 429,
+        jsonBody: { error: 'Too many requests. Please wait a few minutes and try again.' },
+      };
+    }
+  }
+
   const validation = validateContactPayload(body);
   if (!validation.ok) {
     return { status: 400, jsonBody: { error: validation.error } };
@@ -62,12 +109,24 @@ async function handleContactSubmission({ body, config, sendEmail, log }) {
     return { status: 200, jsonBody: { ok: true } };
   }
 
+  const { name, email, offer, message } = validation.data;
+  const submittedAt = new Date().toISOString();
+
+  if (typeof storeLead === 'function') {
+    try {
+      await storeLead({ name, email, offer, message, submittedAt });
+    } catch (err) {
+      if (typeof log === 'function') {
+        log(`Lead backup storage failed: ${err && err.message ? err.message : 'unknown error'}`);
+      }
+    }
+  }
+
   const { connectionString, senderAddress, recipientEmail } = config || {};
   if (!connectionString || !senderAddress || !recipientEmail) {
     return { status: 503, jsonBody: { error: 'Contact form is not configured.' } };
   }
 
-  const { name, email, offer, message } = validation.data;
   const subject = `Portfolio enquiry: ${offer} (${name})`;
   const plainText = [
     `Name: ${name}`,
@@ -113,6 +172,7 @@ async function handleContactSubmission({ body, config, sendEmail, log }) {
 module.exports = {
   escapeHtml,
   sanitizeHeaderValue,
+  createRateLimiter,
   validateContactPayload,
   handleContactSubmission,
 };

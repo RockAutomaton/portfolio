@@ -1,7 +1,7 @@
 {
   "name": "portfolio-contact-api",
   "version": "0.1.0",
-  "description": "Azure Static Web Apps Managed Function contact form endpoint backed by Azure Communication Services Email.",
+  "description": "Azure Static Web Apps Managed Function contact form endpoint backed by Azure Table Storage and Azure Communication Services Email.",
   "main": "src/index.js",
   "scripts": {
     "start": "func start",
@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@azure/communication-email": "^1.1.0",
+    "@azure/data-tables": "^13.3.0",
     "@azure/functions": "^4.7.0"
   },
   "engines": {

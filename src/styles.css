@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../site/index.html";
+@source "../site/assets/app.js";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-paper: #F7F6F2;
+  --color-charcoal: #111110;
+  --color-ink: #171715;
+  --color-stoneborder: #E5E2D9;
+  --color-darkborder: #262623;
+  --color-accent: #9A6324;
+  --color-accentdark: #D4A36A;
+}
+
+::selection {
+  background-color: #9A6324;
+  color: #F7F6F2;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  a {
+    text-decoration: none !important;
+    color: #111111 !important;
+  }
+}

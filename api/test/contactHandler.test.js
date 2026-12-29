@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const {
   escapeHtml,
   sanitizeHeaderValue,
+  createRateLimiter,
   handleContactSubmission,
 } = require('../src/contactHandler.js');
 
@@ -22,7 +23,8 @@ test('sanitizeHeaderValue strips CR and LF characters', () => {
   assert.equal(sanitizeHeaderValue('Alice\r\nBcc: evil@example.com'), 'Alice Bcc: evil@example.com');
 });
 
-test('valid submission sends escaped HTML email with replyTo and returns 200', async () => {
+test('valid submission stores lead backup, sends escaped HTML email with replyTo, and returns 200', async () => {
+  let stored = null;
   let captured = null;
   const result = await handleContactSubmission({
     body: {
@@ -32,6 +34,9 @@ test('valid submission sends escaped HTML email with replyTo and returns 200', a
       message: 'Hello <team>\nSecond line',
     },
     config: VALID_CONFIG,
+    storeLead: async (lead) => {
+      stored = lead;
+    },
     sendEmail: async (msg) => {
       captured = msg;
     },
@@ -39,6 +44,8 @@ test('valid submission sends escaped HTML email with replyTo and returns 200', a
 
   assert.equal(result.status, 200);
   assert.deepEqual(result.jsonBody, { ok: true });
+  assert.ok(stored);
+  assert.equal(stored.email, 'jane@company.co.uk');
   assert.ok(captured);
   assert.equal(captured.senderAddress, VALID_CONFIG.senderAddress);
   assert.deepEqual(captured.recipients.to, [{ address: VALID_CONFIG.recipientEmail }]);
@@ -48,7 +55,8 @@ test('valid submission sends escaped HTML email with replyTo and returns 200', a
   assert.ok(captured.content.html.includes('&lt;team&gt;<br>Second line'));
 });
 
-test('honeypot returns 200 silently without sending email', async () => {
+test('honeypot returns 200 silently without storing lead or sending email', async () => {
+  let stored = false;
   let called = false;
   const result = await handleContactSubmission({
     body: {
@@ -58,6 +66,9 @@ test('honeypot returns 200 silently without sending email', async () => {
       _gotcha: 'filled',
     },
     config: VALID_CONFIG,
+    storeLead: async () => {
+      stored = true;
+    },
     sendEmail: async () => {
       called = true;
     },
@@ -65,7 +76,52 @@ test('honeypot returns 200 silently without sending email', async () => {
 
   assert.equal(result.status, 200);
   assert.deepEqual(result.jsonBody, { ok: true });
+  assert.equal(stored, false);
   assert.equal(called, false);
+});
+
+test('lead backup failure does not block email delivery', async () => {
+  let logged = '';
+  let sent = false;
+  const result = await handleContactSubmission({
+    body: { name: 'Jane', email: 'jane@example.com', message: 'Hello' },
+    config: VALID_CONFIG,
+    storeLead: async () => {
+      throw new Error('table unavailable');
+    },
+    sendEmail: async () => {
+      sent = true;
+    },
+    log: (msg) => {
+      logged = msg;
+    },
+  });
+
+  assert.equal(result.status, 200);
+  assert.equal(sent, true);
+  assert.ok(logged.includes('table unavailable'));
+});
+
+test('lead backup still runs when email delivery fails with 502', async () => {
+  let stored = false;
+  let logged = '';
+  const result = await handleContactSubmission({
+    body: { name: 'Jane', email: 'jane@example.com', message: 'Hello' },
+    config: VALID_CONFIG,
+    storeLead: async () => {
+      stored = true;
+    },
+    sendEmail: async () => {
+      throw new Error('upstream timeout');
+    },
+    log: (msg) => {
+      logged = msg;
+    },
+  });
+
+  assert.equal(stored, true);
+  assert.equal(result.status, 502);
+  assert.ok(logged.includes('upstream timeout'));
 });
 
 test('invalid and oversized payloads return 400', async () => {
@@ -100,19 +156,22 @@ test('missing config returns 503', async () => {
   assert.equal(result.status, 503);
 });
 
-test('ACS send failure returns 502 and logs error message', async () => {
-  let logged = '';
-  const result = await handleContactSubmission({
+test('rate limiter allows up to maxRequests, returns 429 on burst, and resets after window', async () => {
+  let clock = 1000;
+  const limiter = createRateLimiter({ windowMs: 10000, maxRequests: 2, now: () => clock });
+
+  const req = {
     body: { name: 'Jane', email: 'jane@example.com', message: 'Hello' },
     config: VALID_CONFIG,
-    sendEmail: async () => {
-      throw new Error('upstream timeout');
-    },
-    log: (msg) => {
-      logged = msg;
-    },
-  });
+    rateLimiter: limiter,
+    clientId: '203.0.113.10',
+    sendEmail: async () => {},
+  };
 
-  assert.equal(result.status, 502);
-  assert.ok(logged.includes('upstream timeout'));
+  assert.equal((await handleContactSubmission(req)).status, 200);
+  assert.equal((await handleContactSubmission(req)).status, 200);
+  assert.equal((await handleContactSubmission(req)).status, 429);
+
+  clock += 10001;
+  assert.equal((await handleContactSubmission(req)).status, 200);
 });

@@ -1,8 +1,20 @@
 'use strict';
 
+const crypto = require('node:crypto');
 const { app } = require('@azure/functions');
 const { EmailClient } = require('@azure/communication-email');
-const { handleContactSubmission } = require('../contactHandler.js');
+const { TableClient } = require('@azure/data-tables');
+const { createRateLimiter, handleContactSubmission } = require('../contactHandler.js');
+
+const rateLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, maxRequests: 5 });
+
+function getClientId(request) {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) {
+    return forwarded.split(',')[0].trim();
+  }
+  return request.headers.get('x-ms-client-principal-id') || 'unknown';
+}
 
 app.http('contact', {
   methods: ['POST'],
@@ -23,11 +35,36 @@ app.http('contact', {
       connectionString: process.env.COMMUNICATION_SERVICES_CONNECTION_STRING,
       senderAddress: process.env.ACS_SENDER_ADDRESS,
       recipientEmail: process.env.CONTACT_RECIPIENT_EMAIL,
+      storageConnectionString: process.env.CONTACT_LEADS_STORAGE_CONNECTION_STRING,
+      tableName: process.env.CONTACT_LEADS_TABLE_NAME || 'contactleads',
     };
 
-    const result = await handleContactSubmission({
+    const storeLead = config.storageConnectionString
+      ? async (lead) => {
+          const tableClient = TableClient.fromConnectionString(
+            config.storageConnectionString,
+            config.tableName
+          );
+          const partitionKey = lead.submittedAt.slice(0, 7);
+          const rowKey = `${Date.now()}-${crypto.randomUUID()}`;
+          await tableClient.createEntity({
+            partitionKey,
+            rowKey,
+            name: lead.name,
+            email: lead.email,
+            offer: lead.offer,
+            message: lead.message,
+            submittedAt: lead.submittedAt,
+          });
+        }
+      : undefined;
+
+    return handleContactSubmission({
       body,
       config,
+      rateLimiter,
+      clientId: getClientId(request),
+      storeLead,
       sendEmail: async (emailMessage) => {
         const client = new EmailClient(config.connectionString);
         const poller = await client.beginSend(emailMessage);
@@ -38,7 +75,5 @@ app.http('contact', {
       },
       log: (msg) => context.error(msg),
     });
-
-    return result;
   },
 });

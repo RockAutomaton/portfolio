@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   validate:
-    name: Test contact API, check HTML, and lint Bicep
+    name: Build CSS, test API, check site, and lint Bicep
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,7 +21,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: api/package-lock.json
+
+      - name: Install root CSS tooling
+        run: npm ci
 
       - name: Install API dependencies
         working-directory: api
