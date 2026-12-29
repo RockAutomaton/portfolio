@@ -28,6 +28,11 @@ jobs:
           npm ci
           npm run build:css
 
+      - name: Sync public GitHub repository metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-github-meta.mjs
+
       - name: Install contact API deps & run unit tests
         working-directory: api
         run: |
@@ -46,6 +51,7 @@ jobs:
           test -s site/og-card.png
           test -s site/404.html
           test -s site/Rock-Automaton-Ethan-C-CV.pdf
+          test -s site/assets/repos.json
           for f in \
             site/assets/fonts/ibm-plex-sans-latin-400-normal.woff2 \
             site/assets/fonts/ibm-plex-sans-latin-500-normal.woff2 \

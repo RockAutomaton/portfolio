@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-29T12:09:37.754Z",
+  "owner": "RockAutomaton",
+  "repos": {
+    "azure-alerts-bicep-kit": {
+      "name": "azure-alerts-bicep-kit",
+      "url": "https://github.com/RockAutomaton/azure-alerts-bicep-kit",
+      "description": "Modular, opinionated, production-ready Azure Monitor alert rules in Bicep (Container Apps, Service Bus DLQ, Log Analytics KQL ingestion spikes, and Action Groups)",
+      "language": "Bicep",
+      "stars": 0,
+      "forks": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-28T14:12:16Z"
+    },
+    "azure-entra-fastmcp-starter": {
+      "name": "azure-entra-fastmcp-starter",
+      "url": "https://github.com/RockAutomaton/azure-entra-fastmcp-starter",
+      "description": "Minimal containerised FastMCP server (Python) with Microsoft Entra ID JWT validation, structured JSON audit logging, /healthz, and Azure Container Apps Bicep.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-28T21:05:42Z"
+    },
+    "azure-entra-mcp-dotnet-starter": {
+      "name": "azure-entra-mcp-dotnet-starter",
+      "url": "https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter",
+      "description": "Minimal containerised ASP.NET Core MCP server (.NET 10) with Microsoft Entra ID JWT validation, structured JSON audit logging, /healthz, and Azure Container Apps Bicep.",
+      "language": "C#",
+      "stars": 0,
+      "forks": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-28T20:56:01Z"
+    },
+    "portfolio": {
+      "name": "portfolio",
+      "url": "https://github.com/RockAutomaton/portfolio",
+      "description": "Personal portfolio and CV hosted on Azure Static Web Apps with Managed Functions and Azure Communication Services Email.",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-29T11:14:59Z"
+    }
+  }
+}

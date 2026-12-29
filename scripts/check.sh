@@ -28,6 +28,7 @@ test -s site/favicon.svg
 test -s site/og-card.png
 test -s site/404.html
 test -s site/Rock-Automaton-Ethan-C-CV.pdf
+test -s site/assets/repos.json
 
 for font_file in \
   site/assets/fonts/ibm-plex-sans-latin-400-normal.woff2 \

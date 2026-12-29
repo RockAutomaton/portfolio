@@ -125,6 +125,9 @@
 
             <!-- Right Controls -->
             <div class="flex items-center gap-2">
+                <button id="cmdk-open-btn" type="button" title="Open command palette (⌘K / Ctrl+K)" aria-label="Open command palette" class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                    <span>⌘K</span>
+                </button>
                 <button id="theme-toggle" type="button" aria-label="Toggle colour theme" class="px-2.5 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
                     <span id="theme-label">Dark</span>
                 </button>
@@ -399,6 +402,10 @@
                                 </ul>
                             </div>
                         </details>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs mb-4 no-print">
+                            <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-fastmcp-starter ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-mcp-dotnet-starter ↗</a>
+                        </div>
                     </div>
                     <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-3 border-t border-stoneborder dark:border-darkborder">
                         Python · FastMCP · LangGraph · Azure Container Apps
@@ -451,6 +458,9 @@
                                 </ul>
                             </div>
                         </details>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs mb-4 no-print">
+                            <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-alerts-bicep-kit ↗</a>
+                        </div>
                     </div>
                     <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-3 border-t border-stoneborder dark:border-darkborder">
                         Azure Monitor · Bicep · KQL · .NET · Python
@@ -506,6 +516,214 @@
                         Bicep · .NET · Python · FastMCP · GitHub Actions
                     </p>
                 </article>
+            </div>
+
+            <!-- Open-Source Repositories -->
+            <div id="opensource" class="mt-14 pt-12 border-t border-stoneborder dark:border-darkborder no-print">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                        Open-Source Repositories
+                    </h3>
+                    <a href="https://github.com/RockAutomaton?tab=repositories" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white underline underline-offset-4 transition">
+                        View all on GitHub ↗
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Repo 1: azure-alerts-bicep-kit -->
+                    <article class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5 font-mono text-[11px]">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">Bicep</span>
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400">MIT</span>
+                                </div>
+                                <span data-repo-meta="azure-alerts-bicep-kit" class="text-neutral-500 dark:text-neutral-400">Updated Dec 2026</span>
+                            </div>
+                            <h4 class="font-mono text-sm font-medium text-ink dark:text-[#E8E6DF] mb-1.5">
+                                <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accentdark transition">azure-alerts-bicep-kit ↗</a>
+                            </h4>
+                            <p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
+                                17 modular Azure Monitor Bicep templates covering Container Apps, Service Bus DLQ, SQL, Key Vault, AKS, Log Analytics KQL, and Action Groups.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 text-neutral-600 dark:text-neutral-400">
+                                <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">Repo ↗</a>
+                                <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit/tree/main/modules" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">modules/ ↗</a>
+                                <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit#readme" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">README ↗</a>
+                            </div>
+                            <button type="button" data-copy-cmd="git clone https://github.com/RockAutomaton/azure-alerts-bicep-kit.git" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                                Copy clone
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Repo 2: azure-entra-fastmcp-starter -->
+                    <article class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5 font-mono text-[11px]">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">Python</span>
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400">MIT</span>
+                                </div>
+                                <span data-repo-meta="azure-entra-fastmcp-starter" class="text-neutral-500 dark:text-neutral-400">Updated Dec 2026</span>
+                            </div>
+                            <h4 class="font-mono text-sm font-medium text-ink dark:text-[#E8E6DF] mb-1.5">
+                                <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accentdark transition">azure-entra-fastmcp-starter ↗</a>
+                            </h4>
+                            <p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
+                                Containerised FastMCP server with pure-ASGI Entra ID JWT validation, structured JSON audit logging, /healthz, uv/ruff/ty, and Container Apps Bicep.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 text-neutral-600 dark:text-neutral-400">
+                                <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">Repo ↗</a>
+                                <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter/blob/main/src/entra_fastmcp/auth.py" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">auth.py ↗</a>
+                                <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter/blob/main/infra/main.bicep" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">main.bicep ↗</a>
+                            </div>
+                            <button type="button" data-copy-cmd="git clone https://github.com/RockAutomaton/azure-entra-fastmcp-starter.git" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                                Copy clone
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Repo 3: azure-entra-mcp-dotnet-starter -->
+                    <article class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5 font-mono text-[11px]">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">C# / .NET 10</span>
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400">MIT</span>
+                                </div>
+                                <span data-repo-meta="azure-entra-mcp-dotnet-starter" class="text-neutral-500 dark:text-neutral-400">Updated Dec 2026</span>
+                            </div>
+                            <h4 class="font-mono text-sm font-medium text-ink dark:text-[#E8E6DF] mb-1.5">
+                                <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accentdark transition">azure-entra-mcp-dotnet-starter ↗</a>
+                            </h4>
+                            <p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
+                                ASP.NET Core MCP server (.NET 10) with Entra ID JwtBearer auth, scope/role authorization, call-tool audit filter, and Container Apps Bicep.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 text-neutral-600 dark:text-neutral-400">
+                                <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">Repo ↗</a>
+                                <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter/blob/main/src/EntraMcpStarter/Auth/EntraJwtSetup.cs" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">EntraJwtSetup.cs ↗</a>
+                                <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter/blob/main/infra/main.bicep" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">main.bicep ↗</a>
+                            </div>
+                            <button type="button" data-copy-cmd="git clone https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter.git" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                                Copy clone
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Repo 4: portfolio -->
+                    <article class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5 font-mono text-[11px]">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">Bicep · Node 22</span>
+                                    <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400">MIT</span>
+                                </div>
+                                <span data-repo-meta="portfolio" class="text-neutral-500 dark:text-neutral-400">Updated Dec 2026</span>
+                            </div>
+                            <h4 class="font-mono text-sm font-medium text-ink dark:text-[#E8E6DF] mb-1.5">
+                                <a href="https://github.com/RockAutomaton/portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accentdark transition">portfolio ↗</a>
+                            </h4>
+                            <p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
+                                This site: self-hosted fonts, strict CSP, Azure Static Web Apps, Node 22 API, UK Table Storage rate limiter, ACS Email, and Monitor alerts.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 text-neutral-600 dark:text-neutral-400">
+                                <a href="https://github.com/RockAutomaton/portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">Repo ↗</a>
+                                <a href="https://github.com/RockAutomaton/portfolio/blob/main/infra/main.bicep" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">main.bicep ↗</a>
+                                <a href="https://github.com/RockAutomaton/portfolio/blob/main/api/src/functions/contact.js" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-white underline underline-offset-4">/api/contact ↗</a>
+                            </div>
+                            <button type="button" data-copy-cmd="git clone https://github.com/RockAutomaton/portfolio.git" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                                Copy clone
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Interactive Demos -->
+            <div id="labs" class="mt-14 pt-12 border-t border-stoneborder dark:border-darkborder no-print">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                        Interactive Demos
+                    </h3>
+                    <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                        Inspect the actual middleware &amp; Bicep patterns before cloning
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Lab 1: Entra MCP Auth & Audit Log Simulator -->
+                    <div id="mcp-simulator" class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h4 class="text-sm font-semibold">Entra MCP Auth &amp; Audit Log Simulator</h4>
+                                <span id="sim-status-badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">200 OK</span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-2.5 font-mono text-[11px]" role="group" aria-label="MCP runtime stack">
+                                <button type="button" data-sim-stack="python" aria-pressed="true" class="sim-stack-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Python · FastMCP</button>
+                                <button type="button" data-sim-stack="dotnet" aria-pressed="false" class="sim-stack-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">.NET 10 · ASP.NET Core</button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-3.5 font-mono text-[11px]" role="group" aria-label="Authentication scenario">
+                                <button type="button" data-sim-scenario="valid" aria-pressed="true" class="sim-scenario-btn px-2.5 py-1 rounded border border-accent/60 text-accent dark:border-accentdark/70 dark:text-accentdark bg-accent/5 dark:bg-accentdark/10 transition">Valid Entra JWT</button>
+                                <button type="button" data-sim-scenario="expired" aria-pressed="false" class="sim-scenario-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Expired Token</button>
+                                <button type="button" data-sim-scenario="scope" aria-pressed="false" class="sim-scenario-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Missing Scope</button>
+                            </div>
+
+                            <p id="sim-verdict" class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mb-3">
+                                Signature, issuer, audience, and mcp.invoke scope verified via Entra JWKS. Tool call executed and structured audit event emitted.
+                            </p>
+
+                            <pre id="sim-output" class="p-3 rounded-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-x-auto border border-darkborder"></pre>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
+                            <span class="text-neutral-500 dark:text-neutral-400">Simulated payload · Zero network calls</span>
+                            <a id="sim-source-link" href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter/blob/main/src/entra_fastmcp/auth.py" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">View middleware source ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Lab 2: Azure Alert Coverage Builder -->
+                    <div id="bicep-builder" class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h4 class="text-sm font-semibold">Azure Alert Coverage Builder</h4>
+                                <span id="bicep-count-badge" class="font-mono text-[11px] px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">3 modules</span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-3 font-mono text-[11px]" role="group" aria-label="Select Azure services">
+                                <button type="button" data-bicep-svc="container-apps" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Container Apps</button>
+                                <button type="button" data-bicep-svc="service-bus" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Service Bus DLQ</button>
+                                <button type="button" data-bicep-svc="log-analytics" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Log Analytics</button>
+                                <button type="button" data-bicep-svc="key-vault" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Key Vault</button>
+                                <button type="button" data-bicep-svc="sql" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">SQL Database</button>
+                                <button type="button" data-bicep-svc="aks" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">AKS</button>
+                            </div>
+
+                            <div id="bicep-module-links" class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] mb-3 text-neutral-600 dark:text-neutral-400"></div>
+
+                            <pre id="bicep-output" class="p-3 rounded-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-x-auto max-h-44 border border-darkborder"></pre>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
+                            <button id="bicep-copy-btn" type="button" class="px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                                Copy Bicep
+                            </button>
+                            <button id="bicep-enquire-btn" type="button" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">
+                                Use in enquiry →
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -684,8 +902,42 @@
                     </div>
                 </div>
 
-                <!-- Minimal Brief Form (Serverless endpoint ready + honeypot) -->
-                <div class="md:col-span-7">
+                <!-- Quick Scope Builder + Minimal Brief Form -->
+                <div class="md:col-span-7 space-y-5">
+                    <div id="scope-builder" class="p-4 rounded-lg border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Quick Scope Builder</span>
+                            <span id="scope-estimate" class="font-mono text-xs text-accent dark:text-accentdark">£2,500 fixed · 1–2 weeks</span>
+                        </div>
+                        <div class="space-y-2 text-[11px] font-mono">
+                            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Engagement goal">
+                                <span class="text-neutral-500 w-14">Need</span>
+                                <button type="button" data-scope-group="need" data-scope-val="Azure Alerting, IaC & Health Check" aria-pressed="true" class="scope-btn px-2 py-0.5 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Alerting &amp; IaC</button>
+                                <button type="button" data-scope-group="need" data-scope-val="Production Entra-Secured MCP Server" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">MCP Server</button>
+                                <button type="button" data-scope-group="need" data-scope-val="Internal Ops Tooling & Automation" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Automation</button>
+                                <button type="button" data-scope-group="need" data-scope-val="Async CloudOps & AI Retainer" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Retainer</button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preferred stack">
+                                <span class="text-neutral-500 w-14">Stack</span>
+                                <button type="button" data-scope-group="stack" data-scope-val="Bicep / Terraform" aria-pressed="true" class="scope-btn px-2 py-0.5 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Bicep / TF</button>
+                                <button type="button" data-scope-group="stack" data-scope-val="Python / FastMCP" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Python</button>
+                                <button type="button" data-scope-group="stack" data-scope-val=".NET 10" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">.NET 10</button>
+                                <button type="button" data-scope-group="stack" data-scope-val="Mixed / Unsure" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Mixed</button>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Target timeline">
+                                    <span class="text-neutral-500 w-14">When</span>
+                                    <button type="button" data-scope-group="timeline" data-scope-val="This Month" aria-pressed="true" class="scope-btn px-2 py-0.5 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">This Month</button>
+                                    <button type="button" data-scope-group="timeline" data-scope-val="Next 1–2 Months" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">1–2 Months</button>
+                                    <button type="button" data-scope-group="timeline" data-scope-val="Flexible" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Flexible</button>
+                                </div>
+                                <button id="scope-draft-btn" type="button" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">
+                                    Draft brief ↓
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <form id="contact-form" class="space-y-4">
                         <!-- Anti-spam honeypot field (hidden from humans) -->
                         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
@@ -732,10 +984,33 @@
     <!-- Footer -->
     <footer class="border-t border-stoneborder dark:border-darkborder py-8 no-print">
         <div class="max-w-4xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-            <span>© <span id="year">2026</span> <span class="uppercase tracking-wider text-accent dark:text-accentdark">ROCK AUTOMATON</span> · ETHAN C</span>
-            <span>Wiltshire, UK · Hosted on Azure Static Web Apps · Monitored via Bicep Alerts</span>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+                <span>© <span id="year">2026</span> <span class="uppercase tracking-wider text-accent dark:text-accentdark">ROCK AUTOMATON</span> · ETHAN C</span>
+                <span class="hidden sm:inline text-neutral-400 dark:text-neutral-600">·</span>
+                <a href="https://github.com/RockAutomaton/portfolio" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-ink dark:hover:text-white transition">View source ↗</a>
+            </div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
+                <span id="api-health-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-stoneborder dark:border-darkborder text-[11px]">
+                    <span id="api-health-dot" class="w-1.5 h-1.5 rounded-full bg-neutral-400" aria-hidden="true"></span>
+                    <span id="api-health-text">Checking API…</span>
+                </span>
+                <span>Azure Static Web Apps · Bicep Alerts</span>
+            </div>
         </div>
     </footer>
+
+    <!-- Command Palette (⌘K / Ctrl+K) -->
+    <div id="cmdk-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 no-print" role="dialog" aria-modal="true" aria-labelledby="cmdk-input">
+        <div id="cmdk-backdrop" class="fixed inset-0 bg-ink/45 dark:bg-black/65 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-lg rounded-lg border border-stoneborder dark:border-darkborder bg-paper dark:bg-charcoal shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-2 px-4 py-3 border-b border-stoneborder dark:border-darkborder">
+                <span class="font-mono text-xs text-accent dark:text-accentdark" aria-hidden="true">&gt;</span>
+                <input id="cmdk-input" type="text" autocomplete="off" placeholder="Jump to section, open repo, copy clone cmd…" aria-label="Command search" class="w-full bg-transparent text-sm text-ink dark:text-[#E8E6DF] placeholder:text-neutral-400 focus:outline-none">
+                <button id="cmdk-close-btn" type="button" class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 hover:text-ink dark:hover:text-white">Esc</button>
+            </div>
+            <ul id="cmdk-list" class="max-h-72 overflow-y-auto py-1.5 font-mono text-xs" role="listbox"></ul>
+        </div>
+    </div>
 
     <!-- Toast Container -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none no-print"></div>
