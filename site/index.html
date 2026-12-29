@@ -67,8 +67,28 @@
 
     <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8">
 
-        <!-- HERO -->
-        <section class="pt-14 pb-14 sm:pt-20 sm:pb-16 border-b border-stoneborder dark:border-darkborder">
+        <!-- PRINT-ONLY CV MASTHEAD -->
+        <section class="hidden print:block print-masthead">
+            <div class="print-accent-bar"></div>
+            <div class="print-masthead-top">
+                <div>
+                    <h1 class="print-name">Ethan Cundick</h1>
+                    <p class="print-role">AI Engineer, Cloud Developer &amp; DevOps Engineer</p>
+                </div>
+                <div class="print-contact">
+                    <div>Wiltshire, UK · Remote (UK &amp; EU)</div>
+                    <div>github.com/RockAutomaton</div>
+                    <div>yellow-water-08d0f590f.5.azurestaticapps.net</div>
+                    <div>Direct contact details available on request</div>
+                </div>
+            </div>
+            <p class="print-summary">
+                12+ years across cloud infrastructure, automation, and software engineering. Specialises in production MCP servers and agentic AI workflows (Python &amp; .NET), Azure alerting and IaC (Bicep/Terraform), and pragmatic internal operational tooling.
+            </p>
+        </section>
+
+        <!-- HERO (Web only) -->
+        <section class="pt-14 pb-14 sm:pt-20 sm:pb-16 border-b border-stoneborder dark:border-darkborder no-print">
             <p class="font-mono text-xs uppercase tracking-widest text-accent dark:text-accentdark mb-4">
                 Wiltshire, UK · AI, Cloud &amp; DevOps Engineer
             </p>
@@ -187,8 +207,8 @@
             </div>
         </section>
 
-        <!-- 02 / SELECTED WORK -->
-        <section id="work" class="py-14 sm:py-16 border-b border-stoneborder dark:border-darkborder">
+        <!-- 02 / SELECTED WORK (Web only — print uses compact Selected Projects block inside #cv) -->
+        <section id="work" class="py-14 sm:py-16 border-b border-stoneborder dark:border-darkborder no-print">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
                 <h2 class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
                     02 / Selected Work &amp; Tooling
@@ -281,24 +301,25 @@
 
         <!-- 03 / CV & EXPERIENCE -->
         <section id="cv" class="py-14 sm:py-16 border-b border-stoneborder dark:border-darkborder">
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10">
-                <h2 class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10 print-section-header">
+                <h2 class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 no-print">
                     03 / Experience &amp; Credentials
                 </h2>
+                <h2 class="hidden print:block print-section-title">Experience</h2>
                 <button id="print-cv-btn-secondary" type="button" class="font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white underline underline-offset-4 no-print self-start sm:self-auto">
                     Save as PDF ↓
                 </button>
             </div>
 
             <!-- Career Timeline -->
-            <div class="space-y-9 mb-14">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-avoid-break">
-                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1">
+            <div class="space-y-9 mb-14 print-timeline">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-role-row print-avoid-break">
+                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1 print-date">
                         Aug 2024 – Present
                     </div>
                     <div class="md:col-span-9">
-                        <h3 class="font-semibold text-base">DevOps Support Developer · Grosvenor Technology</h3>
-                        <ul class="mt-2.5 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-4 leading-relaxed">
+                        <h3 class="font-semibold text-base print-job-title">DevOps Support Developer <span class="print-company">· Grosvenor Technology</span></h3>
+                        <ul class="mt-2.5 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-4 leading-relaxed print-bullets">
                             <li>Built customer-facing MCP servers and autonomous AI agents using FastMCP, LangChain, and LangGraph, plus an external tool-calling chatbot for automated customer data retrieval.</li>
                             <li>Architected containerised AI infrastructure and an observability dashboard tracking token usage, prompt patterns, response times, and agent success rates.</li>
                             <li>Overhauled cloud alerting from minimal coverage to standardised Bicep IaC deployments, alongside dead-letter queue management tools, operational dashboards, and proactive AI log-analysis agents.</li>
@@ -306,51 +327,51 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-avoid-break">
-                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-role-row print-avoid-break">
+                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1 print-date">
                         Jul 2022 – Aug 2024
                     </div>
                     <div class="md:col-span-9">
-                        <h3 class="font-semibold text-base">Automation Engineer · Six Degrees</h3>
-                        <ul class="mt-2.5 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-4 leading-relaxed">
+                        <h3 class="font-semibold text-base print-job-title">Automation Engineer <span class="print-company">· Six Degrees</span></h3>
+                        <ul class="mt-2.5 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-4 leading-relaxed print-bullets">
                             <li>Designed and delivered automation across SIEM, OS patching, and operational business workflows.</li>
                             <li>Built internal web applications in Python (FastAPI, Django) integrated with cloud services, PowerShell, IaC templates, and CI/CD pipelines.</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-avoid-break">
-                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-role-row print-avoid-break">
+                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1 print-date">
                         Aug 2018 – Jul 2022
                     </div>
                     <div class="md:col-span-9">
-                        <h3 class="font-semibold text-base">Technical Support Consultant → Platform Engineer · Capita PLC</h3>
-                        <ul class="mt-2.5 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-4 leading-relaxed">
+                        <h3 class="font-semibold text-base print-job-title">Technical Support Consultant → Platform Engineer <span class="print-company">· Capita PLC</span></h3>
+                        <ul class="mt-2.5 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-4 leading-relaxed print-bullets">
                             <li>Provisioned new cloud environments using Terraform/IaC and automated operations via Python serverless functions, Azure Automation runbooks, Logic Apps, and Log Analytics KQL.</li>
                             <li>Managed Linux (RHEL), Windows Server, Apache Tomcat, Ingres, and MSSQL environments across customer migrations and upgrades.</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-avoid-break">
-                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-role-row print-avoid-break">
+                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1 print-date">
                         Feb 2014 – Dec 2017
                     </div>
                     <div class="md:col-span-9">
-                        <h3 class="font-semibold text-base">1st Line → Infrastructure Engineer · Cloud Direct</h3>
-                        <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                        <h3 class="font-semibold text-base print-job-title">1st Line → Infrastructure Engineer <span class="print-company">· Cloud Direct</span></h3>
+                        <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed print-prose">
                             Progressed from 1st Line to Infrastructure Specialist, migrating customer workloads from on-premises Windows Server and Linux (Ubuntu/RHEL) environments to cloud platforms.
                         </p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-avoid-break">
-                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 print-role-row print-avoid-break">
+                    <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-1 print-date">
                         Mar 2012 – Jan 2014
                     </div>
                     <div class="md:col-span-9">
-                        <h3 class="font-semibold text-base">Systems Administrator · Digital Box</h3>
-                        <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                        <h3 class="font-semibold text-base print-job-title">Systems Administrator <span class="print-company">· Digital Box</span></h3>
+                        <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed print-prose">
                             Built core domain, AWS, Windows Server 2012, CentOS Linux, and VLAN/switching infrastructure for a growing startup environment.
                         </p>
                     </div>
@@ -358,24 +379,24 @@
             </div>
 
             <!-- Certifications & Education -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-stoneborder dark:border-darkborder mb-10 print-avoid-break">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-stoneborder dark:border-darkborder mb-10 print-two-col print-avoid-break">
                 <div>
-                    <h3 class="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3 print-section-title">
                         Microsoft Certifications
                     </h3>
-                    <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                        <li>Azure AI Engineer Associate <span class="font-mono text-xs text-neutral-500">(AI-102)</span></li>
-                        <li>Azure Developer Associate <span class="font-mono text-xs text-neutral-500">(AZ-204)</span></li>
-                        <li>Azure Data Engineer Associate <span class="font-mono text-xs text-neutral-500">(DP-203)</span></li>
-                        <li>Azure Database Administrator Associate <span class="font-mono text-xs text-neutral-500">(DP-300)</span></li>
+                    <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 print-list">
+                        <li>Azure AI Engineer Associate <span class="font-mono text-xs text-neutral-500 print-muted">(AI-102)</span></li>
+                        <li>Azure Developer Associate <span class="font-mono text-xs text-neutral-500 print-muted">(AZ-204)</span></li>
+                        <li>Azure Data Engineer Associate <span class="font-mono text-xs text-neutral-500 print-muted">(DP-203)</span></li>
+                        <li>Azure Database Administrator Associate <span class="font-mono text-xs text-neutral-500 print-muted">(DP-300)</span></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3 print-section-title">
                         Education &amp; Development
                     </h3>
-                    <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                        <li>Master's in Artificial Intelligence <span class="font-mono text-xs text-neutral-500">(In progress)</span></li>
+                    <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 print-list">
+                        <li>Master's in Artificial Intelligence <span class="font-mono text-xs text-neutral-500 print-muted">(In progress)</span></li>
                         <li>MIT Applied AI &amp; Data Science Program</li>
                         <li>Software Development Diploma — Code Institute</li>
                         <li>Linux Essentials</li>
@@ -384,24 +405,46 @@
             </div>
 
             <!-- Technical Stack -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-stoneborder dark:border-darkborder text-sm print-avoid-break">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-stoneborder dark:border-darkborder text-sm print-three-col print-avoid-break">
                 <div>
-                    <h4 class="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400 mb-2">Languages &amp; AI</h4>
-                    <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                    <h4 class="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400 mb-2 print-section-title">Languages &amp; AI</h4>
+                    <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed print-prose">
                         Python, C# / .NET, TypeScript, SQL, Bash, PowerShell, FastMCP, LangChain, LangGraph, RAG, FastAPI, Django, React / Next.js.
                     </p>
                 </div>
                 <div>
-                    <h4 class="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400 mb-2">Cloud &amp; DevOps</h4>
-                    <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                    <h4 class="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400 mb-2 print-section-title">Cloud &amp; DevOps</h4>
+                    <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed print-prose">
                         Microsoft Azure, GCP, Container Apps, Serverless, Terraform, Bicep, ARM, Docker, GitHub Actions, Azure DevOps, n8n.
                     </p>
                 </div>
                 <div>
-                    <h4 class="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400 mb-2">Data &amp; Systems</h4>
-                    <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                    <h4 class="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400 mb-2 print-section-title">Data &amp; Systems</h4>
+                    <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed print-prose">
                         PostgreSQL, MSSQL, MySQL, KQL, Linux (Ubuntu/RHEL), Windows Server, CI/CD Governance.
                     </p>
+                </div>
+            </div>
+
+            <!-- Print-only Selected Open-Source Projects -->
+            <div class="hidden print:block print-oss print-avoid-break">
+                <h3 class="print-section-title">Selected Open-Source Projects</h3>
+                <div class="print-oss-grid">
+                    <div>
+                        <div class="print-oss-name">azure-alerts-bicep-kit</div>
+                        <p class="print-oss-desc">Modular Azure Monitor alert rules in Bicep (Container Apps, Service Bus DLQ, Log Analytics KQL, Action Groups).</p>
+                        <a class="print-oss-url" href="https://github.com/RockAutomaton/azure-alerts-bicep-kit">github.com/RockAutomaton/<wbr>azure-alerts-bicep-kit</a>
+                    </div>
+                    <div>
+                        <div class="print-oss-name">azure-entra-fastmcp-starter</div>
+                        <p class="print-oss-desc">Containerised Python FastMCP server with Entra ID JWT auth, JSON audit logs, and Azure Container Apps Bicep.</p>
+                        <a class="print-oss-url" href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter">github.com/RockAutomaton/<wbr>azure-entra-fastmcp-starter</a>
+                    </div>
+                    <div>
+                        <div class="print-oss-name">azure-entra-mcp-dotnet-starter</div>
+                        <p class="print-oss-desc">.NET 10 ASP.NET Core MCP server with Entra ID JwtBearer auth, audit filter, and Azure Container Apps Bicep.</p>
+                        <a class="print-oss-url" href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter">github.com/RockAutomaton/<wbr>azure-entra-mcp-dotnet-starter</a>
+                    </div>
                 </div>
             </div>
         </section>

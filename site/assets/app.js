@@ -48,7 +48,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Print / Save CV buttons
+  // 4. Print / Save CV buttons (ensure light mode while printing)
+  let wasDarkBeforePrint = false;
+  window.addEventListener('beforeprint', () => {
+    wasDarkBeforePrint = html.classList.contains('dark');
+    if (wasDarkBeforePrint) {
+      html.classList.remove('dark');
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    if (wasDarkBeforePrint) {
+      html.classList.add('dark');
+      wasDarkBeforePrint = false;
+    }
+  });
+
   ['print-cv-btn', 'print-cv-btn-secondary'].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) {
