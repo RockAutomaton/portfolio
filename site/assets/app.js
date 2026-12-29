@@ -201,94 +201,348 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
-  // 10. Interactive Lab 1: Entra MCP Auth & Audit Log Simulator
-  const simOutput = document.getElementById('sim-output');
+  // 9b. Pure-DOM syntax highlighters (zero innerHTML, strict-CSP safe)
+  function appendTok(parent, text, cls) {
+    if (!cls) {
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    const span = document.createElement('span');
+    span.className = cls;
+    span.textContent = text;
+    parent.appendChild(span);
+  }
+
+  function renderJsonHighlighted(el, obj) {
+    if (!el) return;
+    const text = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+    el.textContent = '';
+    const tokenRe = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g;
+    let last = 0;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > last) {
+        appendTok(el, text.slice(last, match.index), null);
+      }
+      if (match[1] !== undefined) {
+        if (match[2]) {
+          appendTok(el, match[1], 'tok-key');
+          appendTok(el, match[2], null);
+        } else {
+          appendTok(el, match[1], 'tok-str');
+        }
+      } else if (match[3] !== undefined) {
+        appendTok(el, match[3], 'tok-bool');
+      } else {
+        appendTok(el, match[0], 'tok-num');
+      }
+      last = tokenRe.lastIndex;
+    }
+    if (last < text.length) appendTok(el, text.slice(last), null);
+  }
+
+  function renderBicepHighlighted(el, code) {
+    if (!el) return;
+    el.textContent = '';
+    const tokenRe = /(\/\/[^\n]*)|('(?:\\.|[^'\\])*')|\b(module|param|var|resource|output|true|false)\b|\b(\d+)\b/g;
+    let last = 0;
+    let match;
+    while ((match = tokenRe.exec(code)) !== null) {
+      if (match.index > last) {
+        appendTok(el, code.slice(last, match.index), null);
+      }
+      if (match[1]) appendTok(el, match[1], 'tok-cmt');
+      else if (match[2]) appendTok(el, match[2], 'tok-str');
+      else if (match[3]) appendTok(el, match[3], 'tok-kw');
+      else if (match[4]) appendTok(el, match[4], 'tok-num');
+      last = tokenRe.lastIndex;
+    }
+    if (last < code.length) appendTok(el, code.slice(last), null);
+  }
+
+  function renderKqlHighlighted(el, query) {
+    if (!el) return;
+    el.textContent = '';
+    const tokenRe = /("(?:\\.|[^"\\])*")|\b(where|extend|project|order|by|desc|asc|has|parse_json|tostring|todouble|toint)\b/g;
+    let last = 0;
+    let match;
+    while ((match = tokenRe.exec(query)) !== null) {
+      if (match.index > last) {
+        appendTok(el, query.slice(last, match.index), null);
+      }
+      if (match[1]) appendTok(el, match[1], 'tok-str');
+      else if (match[2]) appendTok(el, match[2], 'tok-kw');
+      last = tokenRe.lastIndex;
+    }
+    if (last < query.length) appendTok(el, query.slice(last), null);
+  }
+
+  // 10. Workbench Tabs + Live Entra MCP Pipeline Inspector
+  const labTabBtns = document.querySelectorAll('.lab-tab-btn');
+  const labPanels = {
+    mcp: document.getElementById('lab-panel-mcp'),
+    alerts: document.getElementById('lab-panel-alerts'),
+  };
+  if (labTabBtns.length) {
+    const ltActive = ['bg-ink', 'text-paper', 'dark:bg-[#E8E6DF]', 'dark:text-charcoal'];
+    const ltInactive = ['text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];
+    labTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-lab-tab');
+        labTabBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.remove(...(active ? ltInactive : ltActive));
+          b.classList.add(...(active ? ltActive : ltInactive));
+        });
+        Object.entries(labPanels).forEach(([key, panel]) => {
+          if (panel) panel.classList.toggle('hidden', key !== target);
+        });
+      });
+    });
+  }
+
+  const simPipelineEl = document.getElementById('sim-pipeline');
+  const simRequestCode = document.getElementById('sim-request-code');
+  const simResponseCode = document.getElementById('sim-response-code');
   const simStatusBadge = document.getElementById('sim-status-badge');
+  const simExecBadge = document.getElementById('sim-exec-badge');
+  const simSigPill = document.getElementById('sim-sig-pill');
   const simVerdict = document.getElementById('sim-verdict');
+  const simQuota = document.getElementById('sim-quota');
+  const simRunBtn = document.getElementById('sim-run-btn');
+  const simToolSelect = document.getElementById('sim-tool-select');
   const simSourceLink = document.getElementById('sim-source-link');
   const simStackBtns = document.querySelectorAll('.sim-stack-btn');
   const simScenarioBtns = document.querySelectorAll('.sim-scenario-btn');
+  const simViewBtns = document.querySelectorAll('.sim-view-btn');
 
-  if (simOutput && simStatusBadge && simVerdict && simSourceLink) {
-    const simState = { stack: 'python', scenario: 'valid' };
-    const STACK_META = {
-      python: {
-        runtime: 'python-fastmcp',
-        sourceUrl: `${GH_ORG_URL}/azure-entra-fastmcp-starter/blob/main/src/entra_fastmcp/auth.py`,
-      },
-      dotnet: {
-        runtime: 'dotnet10-aspnetcore-mcp',
-        sourceUrl: `${GH_ORG_URL}/azure-entra-mcp-dotnet-starter/blob/main/src/EntraMcpStarter/Auth/EntraJwtSetup.cs`,
-      },
+  if (simPipelineEl && simRequestCode && simResponseCode && simRunBtn) {
+    const MCP_DEMO_ENDPOINT = '/api/mcp-demo';
+    const simState = {
+      stack: 'python',
+      scenario: 'valid',
+      tool: 'get_service_health',
+      view: 'response',
+      lastPayload: null,
+      cooldown: false,
     };
-    const SCENARIOS = {
-      valid: {
-        badge: '200 OK',
-        badgeClasses: ['bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300'],
-        verdict:
-          'Signature, issuer, audience, and mcp.invoke scope verified via Entra JWKS. Tool call executed and structured audit event emitted.',
-        event: {
-          event: 'mcp_tool_call',
-          user_sub: 'entra-oid-7f4c2a1b-91d4',
-          tool_name: 'get_service_status',
-          latency_ms: 42.6,
-          token_count: 184,
-          status: 'ok',
-          error_type: null,
-        },
-      },
-      expired: {
-        badge: '401 Unauthorized',
-        badgeClasses: ['bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300'],
-        verdict:
-          'Middleware rejected the bearer token before reaching the MCP tool handler because the exp claim is in the past. WWW-Authenticate header returned.',
-        event: {
-          event: 'mcp_auth_rejected',
-          user_sub: 'unauthenticated',
-          tool_name: 'mcp_endpoint',
-          latency_ms: 1.8,
-          token_count: 0,
-          status: 'unauthorized',
-          error_type: 'TokenExpiredError',
-        },
-      },
-      scope: {
-        badge: '403 Forbidden',
-        badgeClasses: ['bg-amber-500/15', 'text-amber-700', 'dark:text-amber-300'],
-        verdict:
-          'JWT signature is valid for this tenant, but neither required scp (mcp.invoke) nor roles claim is present. Request blocked and audited.',
-        event: {
-          event: 'mcp_authz_denied',
-          user_sub: 'entra-oid-3b91e04c-22a8',
-          tool_name: 'get_service_status',
-          latency_ms: 3.1,
-          token_count: 0,
-          status: 'forbidden',
-          error_type: 'InsufficientScopeError',
-        },
-      },
+
+    const STACK_SOURCES = {
+      python: `${GH_ORG_URL}/azure-entra-fastmcp-starter/blob/main/src/entra_fastmcp/auth.py`,
+      dotnet: `${GH_ORG_URL}/azure-entra-mcp-dotnet-starter/blob/main/src/EntraMcpStarter/Auth/EntraJwtSetup.cs`,
     };
+
+    const INITIAL_PIPELINE = [
+      { id: 'bearer', label: '1. Bearer JWT', status: 'idle', detail: 'Authorization header' },
+      { id: 'signature_exp', label: '2. Signature & Exp', status: 'idle', detail: 'HS256 + exp claim' },
+      { id: 'scope_role', label: '3. Scope / Role', status: 'idle', detail: 'scp: mcp.invoke' },
+      { id: 'tool_audit', label: '4. Tool & Audit', status: 'idle', detail: 'JSON-RPC + audit log' },
+    ];
+
+    const TOOL_ARGS = {
+      get_service_health: { region: 'uksouth' },
+      check_dlq_backlog: { namespace: 'sb-prod-uksouth', maxItems: 5 },
+      list_expiring_secrets: { vault: 'kv-prod-uksouth', withinDays: 30 },
+    };
+
+    const DEFAULT_KQL = [
+      'ContainerAppConsoleLogs_CL',
+      '| where Log_s has "mcp_"',
+      '| extend audit = parse_json(Log_s)',
+      '| project TimeGenerated, user_sub = tostring(audit.user_sub), tool_name = tostring(audit.tool_name),',
+      '    latency_ms = todouble(audit.latency_ms), token_count = toint(audit.token_count), status = tostring(audit.status)',
+      '| order by TimeGenerated desc',
+    ].join('\n');
+
+    function renderPipeline(stages) {
+      simPipelineEl.textContent = '';
+      stages.forEach((stage) => {
+        const card = document.createElement('div');
+        let borderCls = 'border-stoneborder dark:border-darkborder bg-paper/60 dark:bg-white/[0.02]';
+        let dotCls = 'bg-neutral-400';
+        let statusText = 'ready';
+        if (stage.status === 'pass') {
+          borderCls = 'border-emerald-500/50 bg-emerald-500/5 dark:bg-emerald-500/10';
+          dotCls = 'bg-emerald-500';
+          statusText = 'pass';
+        } else if (stage.status === 'fail') {
+          borderCls = 'border-rose-500/60 bg-rose-500/5 dark:bg-rose-500/10';
+          dotCls = 'bg-rose-500';
+          statusText = 'blocked';
+        } else if (stage.status === 'skipped') {
+          borderCls = 'border-stoneborder/60 dark:border-darkborder/60 opacity-55';
+          dotCls = 'bg-neutral-500';
+          statusText = 'skipped';
+        }
+        card.className = `px-3 py-2 rounded-md border transition-colors ${borderCls}`;
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-1.5 font-mono text-[11px] font-medium';
+        const left = document.createElement('span');
+        left.className = 'flex items-center gap-1.5';
+        const dot = document.createElement('span');
+        dot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${dotCls}`;
+        const lbl = document.createElement('span');
+        lbl.textContent = stage.label;
+        left.appendChild(dot);
+        left.appendChild(lbl);
+        const st = document.createElement('span');
+        st.className = 'text-[10px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400';
+        st.textContent = statusText;
+        top.appendChild(left);
+        top.appendChild(st);
+        const detail = document.createElement('div');
+        detail.className = 'mt-1 font-mono text-[10px] text-neutral-500 dark:text-neutral-400 truncate';
+        detail.textContent = stage.detail;
+        card.appendChild(top);
+        card.appendChild(detail);
+        simPipelineEl.appendChild(card);
+      });
+    }
+
+    function renderRequestPreview() {
+      const preview = {
+        authorization: simState.scenario === 'expired' ? 'Bearer <expired-jwt>' : 'Bearer <entra-jwt>',
+        decoded_claims: {
+          aud: 'api://rock-automaton-mcp',
+          oid: simState.scenario === 'scope' ? '3b91e04c-22a8-4f10-8a11' : '7f4c2a1b-91d4-4e20-9c31',
+          scp: simState.scenario === 'scope' ? 'user.read' : 'mcp.invoke',
+          exp: simState.scenario === 'expired' ? '<past>' : '<+59m>',
+        },
+        mcp_request: {
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'tools/call',
+          params: {
+            name: simState.tool,
+            arguments: TOOL_ARGS[simState.tool] || {},
+          },
+        },
+      };
+      renderJsonHighlighted(simRequestCode, preview);
+      if (simSourceLink) simSourceLink.href = STACK_SOURCES[simState.stack] || STACK_SOURCES.python;
+    }
+
+    function renderResponsePane() {
+      const p = simState.lastPayload;
+      if (!p) {
+        if (simState.view === 'kql') {
+          renderKqlHighlighted(simResponseCode, DEFAULT_KQL);
+        } else if (simState.view === 'audit') {
+          renderJsonHighlighted(simResponseCode, {
+            hint: 'Click "Run Live Request" to execute real JWT validation on Azure Functions and inspect the emitted audit event.',
+          });
+        } else {
+          renderJsonHighlighted(simResponseCode, {
+            hint: 'Click "Run Live Request" to execute POST /api/mcp-demo (rate-capped at 15 runs / 10m per IP).',
+          });
+        }
+        return;
+      }
+
+      if (simState.view === 'audit') {
+        renderJsonHighlighted(simResponseCode, p.auditEvent);
+      } else if (simState.view === 'kql') {
+        renderKqlHighlighted(simResponseCode, p.kqlQuery);
+      } else {
+        const display = p.wwwAuthenticate
+          ? { 'www-authenticate': p.wwwAuthenticate, body: p.mcpResponse }
+          : p.mcpResponse;
+        renderJsonHighlighted(simResponseCode, display);
+      }
+    }
+
+    function setStatusBadge(code, text) {
+      if (!simStatusBadge) return;
+      const allCls = [
+        'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300',
+        'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300',
+        'bg-amber-500/15', 'text-amber-700', 'dark:text-amber-300',
+      ];
+      simStatusBadge.classList.remove(...allCls);
+      if (code === 200) simStatusBadge.classList.add('bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+      else if (code === 401) simStatusBadge.classList.add('bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+      else simStatusBadge.classList.add('bg-amber-500/15', 'text-amber-700', 'dark:text-amber-300');
+      simStatusBadge.textContent = `${code} ${text}`;
+    }
+
+    async function runLiveDemo() {
+      if (simState.cooldown) return;
+      simState.cooldown = true;
+      simRunBtn.disabled = true;
+      simRunBtn.textContent = 'Running…';
+      if (simExecBadge) simExecBadge.textContent = 'Executing…';
+
+      try {
+        const t0 = performance.now();
+        const res = await fetch(MCP_DEMO_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            stack: simState.stack,
+            scenario: simState.scenario,
+            tool: simState.tool,
+          }),
+        });
+        const elapsed = Math.round(performance.now() - t0);
+        const payload = await res.json();
+
+        if (res.status === 429) {
+          setStatusBadge(429, 'Rate Limited');
+          if (simVerdict) simVerdict.textContent = payload.error || 'Demo rate limit reached. Try again shortly.';
+          if (simQuota) simQuota.textContent = '0 / 15 runs · wait 10m';
+          if (simExecBadge) simExecBadge.textContent = 'Locked (429)';
+          return;
+        }
+        if (!res.ok) {
+          throw new Error(payload.error || `HTTP ${res.status}`);
+        }
+
+        simState.lastPayload = payload;
+        renderJsonHighlighted(simRequestCode, {
+          authorization: 'Bearer <signed-hs256-jwt>',
+          header: payload.jwt.header,
+          claims: payload.jwt.claims,
+          mcp_request: payload.mcpRequest,
+        });
+        if (simSigPill) {
+          simSigPill.textContent = payload.jwt.signatureVerified ? 'HS256 · sig valid' : 'HS256 · invalid';
+        }
+        if (simSourceLink && payload.sourceUrl) simSourceLink.href = payload.sourceUrl;
+        setStatusBadge(payload.simulatedStatus, payload.simulatedStatusText);
+        if (simVerdict) simVerdict.textContent = payload.verdict;
+        if (simExecBadge) simExecBadge.textContent = `Live Azure Function · ${elapsed}ms`;
+        if (simQuota && payload.rateLimit) {
+          simQuota.textContent = `${payload.rateLimit.remaining} / ${payload.rateLimit.limit} runs · ${payload.rateLimit.windowMinutes}m limit`;
+        }
+        renderResponsePane();
+
+        // Animate 4-stage pipeline lighting up sequentially
+        const stages = payload.pipeline || [];
+        renderPipeline(INITIAL_PIPELINE);
+        stages.forEach((_, idx) => {
+          setTimeout(() => {
+            renderPipeline(
+              stages.map((s, i) => (i <= idx ? s : INITIAL_PIPELINE[i]))
+            );
+          }, (idx + 1) * 90);
+        });
+      } catch (err) {
+        if (simVerdict) simVerdict.textContent = `Could not reach /api/mcp-demo: ${err.message || 'network error'}`;
+        if (simExecBadge) simExecBadge.textContent = 'Offline';
+      } finally {
+        setTimeout(() => {
+          simState.cooldown = false;
+          simRunBtn.disabled = false;
+          simRunBtn.textContent = 'Run Live Request →';
+        }, 800);
+      }
+    }
 
     const stackActive = ['border-ink', 'bg-ink', 'text-paper', 'dark:border-[#E8E6DF]', 'dark:bg-[#E8E6DF]', 'dark:text-charcoal'];
     const stackInactive = ['border-stoneborder', 'dark:border-darkborder', 'text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];
     const scenActive = ['border-accent/60', 'text-accent', 'dark:border-accentdark/70', 'dark:text-accentdark', 'bg-accent/5', 'dark:bg-accentdark/10'];
     const scenInactive = ['border-stoneborder', 'dark:border-darkborder', 'text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];
-    const allBadgeClasses = [
-      'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300',
-      'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300',
-      'bg-amber-500/15', 'text-amber-700', 'dark:text-amber-300',
-    ];
-
-    function renderSim() {
-      const stack = STACK_META[simState.stack];
-      const sc = SCENARIOS[simState.scenario];
-      simStatusBadge.textContent = sc.badge;
-      simStatusBadge.classList.remove(...allBadgeClasses);
-      simStatusBadge.classList.add(...sc.badgeClasses);
-      simVerdict.textContent = sc.verdict;
-      simSourceLink.href = stack.sourceUrl;
-      simOutput.textContent = JSON.stringify({ ...sc.event, runtime: stack.runtime }, null, 2);
-    }
 
     simStackBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -299,7 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
           b.classList.remove(...(active ? stackInactive : stackActive));
           b.classList.add(...(active ? stackActive : stackInactive));
         });
-        renderSim();
+        renderRequestPreview();
       });
     });
 
@@ -312,89 +566,218 @@ document.addEventListener('DOMContentLoaded', () => {
           b.classList.remove(...(active ? scenInactive : scenActive));
           b.classList.add(...(active ? scenActive : scenInactive));
         });
-        renderSim();
+        renderRequestPreview();
       });
     });
 
-    renderSim();
+    if (simToolSelect) {
+      simToolSelect.addEventListener('change', () => {
+        simState.tool = simToolSelect.value || 'get_service_health';
+        renderRequestPreview();
+      });
+    }
+
+    simViewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        simState.view = btn.getAttribute('data-sim-view') || 'response';
+        simViewBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('bg-white/10', active);
+          b.classList.toggle('text-[#E8E6DF]', active);
+          b.classList.toggle('text-neutral-400', !active);
+        });
+        renderResponsePane();
+      });
+    });
+
+    simRunBtn.addEventListener('click', runLiveDemo);
+
+    // Initial passive render (0 Azure Function executions on page load)
+    renderPipeline(INITIAL_PIPELINE);
+    renderRequestPreview();
+    renderResponsePane();
+    if (simVerdict) {
+      simVerdict.textContent =
+        'Pick a stack, token scenario, and tool — then click Run Live Request to execute real HS256 JWT validation on Azure Functions.';
+    }
   }
 
-  // 11. Interactive Lab 2: Azure Alert Coverage Builder
+  // 11. Workbench Tab 2: Azure Alerting Matrix & Bicep Builder
   const bicepBtns = document.querySelectorAll('.bicep-svc-btn');
   const bicepOutput = document.getElementById('bicep-output');
-  const bicepLinks = document.getElementById('bicep-module-links');
+  const bicepRulesList = document.getElementById('bicep-rules-list');
   const bicepCount = document.getElementById('bicep-count-badge');
+  const bicepModCount = document.getElementById('bicep-mod-count');
+  const bicepSevSummary = document.getElementById('bicep-sev-summary');
   const bicepCopyBtn = document.getElementById('bicep-copy-btn');
   const bicepEnquireBtn = document.getElementById('bicep-enquire-btn');
 
-  if (bicepBtns.length && bicepOutput && bicepLinks && bicepCount) {
+  if (bicepBtns.length && bicepOutput && bicepRulesList && bicepCount) {
     const BICEP_MODULES = {
       'container-apps': {
         label: 'Container Apps',
         modName: 'containerAppsAlerts',
         file: 'container-apps-alerts.bicep',
+        estMonthlyGbp: 0.40,
+        rules: [
+          { sev: 1, title: 'Container Restarts (Crash Loop / OOM)', desc: 'Restarts >= threshold in 15m' },
+          { sev: 1, title: 'HTTP 5xx Responses', desc: 'Elevated 5xx error count over 5m' },
+          { sev: 1, title: 'Replicas Below Minimum', desc: 'Avg replicas < minReplicas over 5m' },
+          { sev: 2, title: 'High CPU Utilization', desc: 'Avg CPU > threshold over 5m' },
+          { sev: 2, title: 'High Memory Utilization', desc: 'Avg memory > threshold over 5m' },
+        ],
       },
       'service-bus': {
         label: 'Service Bus DLQ',
         modName: 'serviceBusDlqAlerts',
         file: 'service-bus-dlq-alerts.bicep',
+        estMonthlyGbp: 0.32,
+        rules: [
+          { sev: 1, title: 'DLQ Critical Backlog', desc: 'Dead-lettered messages >= critical threshold (5m)' },
+          { sev: 1, title: 'Namespace Server Errors', desc: 'Server errors >= threshold over 5m' },
+          { sev: 2, title: 'DLQ Warning', desc: 'Any dead-lettered message detected (5m)' },
+          { sev: 2, title: 'Throttled Requests', desc: 'Throttling spikes over 15m' },
+        ],
       },
       'log-analytics': {
         label: 'Log Analytics',
         modName: 'logAnalyticsAlerts',
         file: 'log-analytics-ingestion-alerts.bicep',
+        estMonthlyGbp: 1.10,
+        rules: [
+          { sev: 1, title: 'Daily Cap FinOps Guardrail', desc: '24h billable ingestion hits GB budget cap' },
+          { sev: 2, title: 'Ingestion Spike (KQL)', desc: 'Hourly volume >= multiplier vs 47h rolling avg' },
+        ],
       },
       'key-vault': {
         label: 'Key Vault',
         modName: 'keyVaultAlerts',
         file: 'key-vault-alerts.bicep',
+        estMonthlyGbp: 0.24,
+        rules: [
+          { sev: 1, title: 'Availability Drop', desc: 'Avg availability < minAvailability (5m)' },
+          { sev: 2, title: 'Vault Saturation', desc: 'Approaching throttling limits (5m)' },
+          { sev: 2, title: 'High API Latency', desc: 'Service API latency > threshold (15m)' },
+        ],
       },
       sql: {
         label: 'SQL Database',
         modName: 'sqlDatabaseAlerts',
         file: 'sql-database-alerts.bicep',
+        estMonthlyGbp: 0.40,
+        rules: [
+          { sev: 1, title: 'Storage Near Limit', desc: 'Max storage % >= threshold (15m)' },
+          { sev: 1, title: 'Failed Connections', desc: 'System connection failures over 5m' },
+          { sev: 2, title: 'High CPU / DTU', desc: 'Avg CPU or DTU > threshold (5m)' },
+          { sev: 2, title: 'Database Deadlocks', desc: 'Deadlocks >= threshold over 5m' },
+        ],
       },
       aks: {
         label: 'AKS',
         modName: 'aksAlerts',
         file: 'aks-alerts.bicep',
+        estMonthlyGbp: 0.32,
+        rules: [
+          { sev: 1, title: 'Unhealthy Pods', desc: 'Pods stuck in Failed / Pending (15m)' },
+          { sev: 1, title: 'Node Disk Usage', desc: 'Avg node disk % > threshold (15m)' },
+          { sev: 2, title: 'Node CPU Usage', desc: 'Avg node CPU % > threshold (5m)' },
+          { sev: 2, title: 'Node Memory Usage', desc: 'Working-set memory % > threshold (5m)' },
+        ],
       },
     };
+
     const selected = new Set(['container-apps', 'service-bus', 'log-analytics']);
     const btnActive = ['border-ink', 'bg-ink', 'text-paper', 'dark:border-[#E8E6DF]', 'dark:bg-[#E8E6DF]', 'dark:text-charcoal'];
     const btnInactive = ['border-stoneborder', 'dark:border-darkborder', 'text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];
     let currentSnippet = '';
 
-    function renderBicep() {
+    function renderBicep(lastAddedKey = null) {
       const keys = Object.keys(BICEP_MODULES).filter((k) => selected.has(k));
-      bicepCount.textContent = `${keys.length} ${keys.length === 1 ? 'module' : 'modules'}`;
+      let totalRules = 0;
+      let sev1Count = 0;
+      let sev2Count = 0;
+      let estCost = 0;
 
-      bicepLinks.textContent = '';
+      bicepRulesList.textContent = '';
+
       if (!keys.length) {
-        bicepLinks.textContent = 'Select at least one Azure service above.';
+        const empty = document.createElement('p');
+        empty.className = 'text-xs text-neutral-500 font-mono py-4 text-center';
+        empty.textContent = 'Select one or more Azure services above.';
+        bicepRulesList.appendChild(empty);
+        bicepCount.textContent = '0 rules';
+        if (bicepModCount) bicepModCount.textContent = '0 modules';
+        if (bicepSevSummary) bicepSevSummary.textContent = '';
         currentSnippet = '// Select one or more Azure services to generate modules';
-        bicepOutput.textContent = currentSnippet;
+        renderBicepHighlighted(bicepOutput, currentSnippet);
         return;
       }
 
       keys.forEach((k) => {
         const mod = BICEP_MODULES[k];
-        const a = document.createElement('a');
-        a.href = `${GH_ORG_URL}/azure-alerts-bicep-kit/blob/main/modules/${mod.file}`;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.className = 'underline underline-offset-4 hover:text-ink dark:hover:text-white transition';
-        a.textContent = `${mod.file} ↗`;
-        bicepLinks.appendChild(a);
+        totalRules += mod.rules.length;
+        estCost += mod.estMonthlyGbp;
+
+        const group = document.createElement('div');
+        group.className = 'pb-2.5 border-b border-stoneborder/70 dark:border-darkborder/70 last:border-b-0 last:pb-0';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2 mb-1.5 font-mono text-[11px]';
+        const name = document.createElement('span');
+        name.className = 'font-medium text-ink dark:text-[#E8E6DF]';
+        name.textContent = mod.label;
+        const link = document.createElement('a');
+        link.href = `${GH_ORG_URL}/azure-alerts-bicep-kit/blob/main/modules/${mod.file}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 truncate';
+        link.textContent = `${mod.file} ↗`;
+        header.appendChild(name);
+        header.appendChild(link);
+        group.appendChild(header);
+
+        const list = document.createElement('ul');
+        list.className = 'space-y-1';
+        mod.rules.forEach((r) => {
+          if (r.sev === 1) sev1Count += 1;
+          else sev2Count += 1;
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2 text-[11px] leading-snug';
+          const badge = document.createElement('span');
+          badge.className =
+            'shrink-0 px-1.5 py-0.5 rounded font-mono text-[10px] ' +
+            (r.sev === 1
+              ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+              : 'bg-amber-500/15 text-amber-700 dark:text-amber-300');
+          badge.textContent = `Sev ${r.sev}`;
+          const textWrap = document.createElement('span');
+          textWrap.className = 'text-neutral-700 dark:text-neutral-300';
+          const strong = document.createElement('strong');
+          strong.className = 'font-medium text-ink dark:text-[#E8E6DF]';
+          strong.textContent = r.title;
+          textWrap.appendChild(strong);
+          textWrap.appendChild(document.createTextNode(` — ${r.desc}`));
+          li.appendChild(badge);
+          li.appendChild(textWrap);
+          list.appendChild(li);
+        });
+        group.appendChild(list);
+        bicepRulesList.appendChild(group);
       });
 
+      bicepCount.textContent = `${totalRules} rules · ~£${estCost.toFixed(2)}/mo est.`;
+      if (bicepModCount) bicepModCount.textContent = `${keys.length} ${keys.length === 1 ? 'module' : 'modules'}`;
+      if (bicepSevSummary) bicepSevSummary.textContent = `${sev1Count} Sev 1 · ${sev2Count} Sev 2`;
+
       const lines = [
+        '// Deploy shared Action Group (Common Alert Schema)',
         "module ag './modules/action-group.bicep' = {",
         "  name: 'action-group'",
         '  params: {',
         "    name: 'ag-prod-ops'",
         "    groupShortName: 'ProdOps'",
-        '    emailReceivers: [{ name: \'ops\', emailAddress: alertEmail }]',
+        "    emailReceivers: [{ name: 'ops', emailAddress: alertEmail }]",
         '  }',
         '}',
       ];
@@ -403,6 +786,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const mod = BICEP_MODULES[k];
         lines.push(
           '',
+          `// ${mod.label} (${mod.rules.length} rules)`,
           `module ${mod.modName} './modules/${mod.file}' = {`,
           `  name: '${k}-alerts'`,
           '  params: {',
@@ -413,13 +797,18 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       currentSnippet = lines.join('\n');
-      bicepOutput.textContent = currentSnippet;
+      renderBicepHighlighted(bicepOutput, currentSnippet);
+
+      if (lastAddedKey) {
+        bicepOutput.scrollTo({ top: bicepOutput.scrollHeight, behavior: 'smooth' });
+      }
     }
 
     bicepBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const svc = btn.getAttribute('data-bicep-svc');
         if (!svc) return;
+        let added = null;
         if (selected.has(svc)) {
           selected.delete(svc);
           btn.setAttribute('aria-pressed', 'false');
@@ -427,11 +816,12 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.classList.add(...btnInactive);
         } else {
           selected.add(svc);
+          added = svc;
           btn.setAttribute('aria-pressed', 'true');
           btn.classList.remove(...btnInactive);
           btn.classList.add(...btnActive);
         }
-        renderBicep();
+        renderBicep(added);
       });
     });
 

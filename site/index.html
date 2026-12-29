@@ -98,7 +98,7 @@
     <meta name="twitter:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-card.png">
 
     <!-- Compiled Tailwind CSS v4 & zero-FOUC theme init -->
-    <link rel="stylesheet" href="/assets/styles.css?v=500987f7">
+    <link rel="stylesheet" href="/assets/styles.css?v=e05fe121">
     <script src="/assets/theme-init.js?v=b46da18b"></script>
 </head>
 <body class="bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
@@ -648,59 +648,105 @@
                 </div>
             </div>
 
-            <!-- Interactive Demos -->
+            <!-- Interactive Developer Workbench -->
             <div id="labs" class="mt-14 pt-12 border-t border-stoneborder dark:border-darkborder no-print">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
                     <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
                         Interactive Demos
                     </h3>
                     <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400">
-                        Inspect the actual middleware &amp; Bicep patterns before cloning
+                        Live Entra MCP middleware &amp; real Azure Monitor alert matrix
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Lab 1: Entra MCP Auth & Audit Log Simulator -->
-                    <div id="mcp-simulator" class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <h4 class="text-sm font-semibold">Entra MCP Auth &amp; Audit Log Simulator</h4>
-                                <span id="sim-status-badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">200 OK</span>
+                <div class="rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] overflow-hidden">
+                    <!-- Workbench Tab Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-stoneborder dark:border-darkborder bg-paper/70 dark:bg-white/[0.02]" role="tablist" aria-label="Interactive developer demos">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                            <button type="button" role="tab" id="lab-tab-mcp" data-lab-tab="mcp" aria-selected="true" aria-controls="lab-panel-mcp" class="lab-tab-btn px-3 py-1.5 rounded-md bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal transition">
+                                01 · Entra MCP Pipeline
+                            </button>
+                            <button type="button" role="tab" id="lab-tab-alerts" data-lab-tab="alerts" aria-selected="false" aria-controls="lab-panel-alerts" class="lab-tab-btn px-3 py-1.5 rounded-md text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                                02 · Azure Alerting Matrix
+                            </button>
+                        </div>
+                        <span class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                            Zero external APIs · Rate-capped
+                        </span>
+                    </div>
+
+                    <!-- Panel 1: Live Entra MCP Pipeline -->
+                    <div id="lab-panel-mcp" role="tabpanel" aria-labelledby="lab-tab-mcp" class="p-5 space-y-5">
+                        <!-- Controls Row -->
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 font-mono text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1" role="group" aria-label="MCP runtime stack">
+                                    <button type="button" data-sim-stack="python" aria-pressed="true" class="sim-stack-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Python · FastMCP</button>
+                                    <button type="button" data-sim-stack="dotnet" aria-pressed="false" class="sim-stack-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">.NET 10</button>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Authentication scenario">
+                                    <button type="button" data-sim-scenario="valid" aria-pressed="true" class="sim-scenario-btn px-2.5 py-1 rounded border border-accent/60 text-accent dark:border-accentdark/70 dark:text-accentdark bg-accent/5 dark:bg-accentdark/10 transition">Valid JWT</button>
+                                    <button type="button" data-sim-scenario="expired" aria-pressed="false" class="sim-scenario-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Expired (401)</button>
+                                    <button type="button" data-sim-scenario="scope" aria-pressed="false" class="sim-scenario-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">No Scope (403)</button>
+                                </div>
+                                <label class="inline-flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400">
+                                    <span>Tool</span>
+                                    <select id="sim-tool-select" class="px-2 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                                        <option value="get_service_health">get_service_health</option>
+                                        <option value="check_dlq_backlog">check_dlq_backlog</option>
+                                        <option value="list_expiring_secrets">list_expiring_secrets</option>
+                                    </select>
+                                </label>
                             </div>
 
-                            <div class="flex flex-wrap gap-1.5 mb-2.5 font-mono text-[11px]" role="group" aria-label="MCP runtime stack">
-                                <button type="button" data-sim-stack="python" aria-pressed="true" class="sim-stack-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Python · FastMCP</button>
-                                <button type="button" data-sim-stack="dotnet" aria-pressed="false" class="sim-stack-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">.NET 10 · ASP.NET Core</button>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span id="sim-quota" class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">15 / 15 runs · 10m limit</span>
+                                <button id="sim-run-btn" type="button" class="px-3.5 py-1.5 rounded-md font-mono text-xs font-medium bg-accent text-paper dark:bg-accentdark dark:text-charcoal hover:opacity-90 transition disabled:opacity-50">
+                                    Run Live Request →
+                                </button>
                             </div>
-
-                            <div class="flex flex-wrap gap-1.5 mb-3.5 font-mono text-[11px]" role="group" aria-label="Authentication scenario">
-                                <button type="button" data-sim-scenario="valid" aria-pressed="true" class="sim-scenario-btn px-2.5 py-1 rounded border border-accent/60 text-accent dark:border-accentdark/70 dark:text-accentdark bg-accent/5 dark:bg-accentdark/10 transition">Valid Entra JWT</button>
-                                <button type="button" data-sim-scenario="expired" aria-pressed="false" class="sim-scenario-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Expired Token</button>
-                                <button type="button" data-sim-scenario="scope" aria-pressed="false" class="sim-scenario-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Missing Scope</button>
-                            </div>
-
-                            <p id="sim-verdict" class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mb-3">
-                                Signature, issuer, audience, and mcp.invoke scope verified via Entra JWKS. Tool call executed and structured audit event emitted.
-                            </p>
-
-                            <pre id="sim-output" class="p-3 rounded-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-x-auto border border-darkborder"></pre>
                         </div>
 
-                        <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
-                            <span class="text-neutral-500 dark:text-neutral-400">Simulated payload · Zero network calls</span>
-                            <a id="sim-source-link" href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter/blob/main/src/entra_fastmcp/auth.py" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">View middleware source ↗</a>
+                        <!-- 4-Stage Pipeline Strip -->
+                        <div id="sim-pipeline" class="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="Authentication pipeline stages"></div>
+
+                        <!-- Verdict Line -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <p id="sim-verdict" class="text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-2xl"></p>
+                            <div class="flex items-center gap-2 font-mono text-[11px]">
+                                <span id="sim-exec-badge" class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400">Ready</span>
+                                <span id="sim-status-badge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">200 OK</span>
+                            </div>
+                        </div>
+
+                        <!-- 2-Column Syntax-Highlighted Inspector -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between px-3 py-2 rounded-t-md bg-[#1F1F1C] border border-b-0 border-darkborder font-mono text-[11px] text-neutral-400">
+                                    <span>Request · Decoded JWT + JSON-RPC</span>
+                                    <span id="sim-sig-pill" class="text-emerald-400">HS256</span>
+                                </div>
+                                <pre id="sim-request-code" class="code-scroll flex-1 p-3.5 rounded-b-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-auto max-h-72 border border-darkborder"></pre>
+                            </div>
+
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-t-md bg-[#1F1F1C] border border-b-0 border-darkborder font-mono text-[11px]">
+                                    <div class="flex items-center gap-1" role="tablist" aria-label="Output view">
+                                        <button type="button" data-sim-view="response" aria-selected="true" class="sim-view-btn px-2 py-0.5 rounded bg-white/10 text-[#E8E6DF] transition">MCP Response</button>
+                                        <button type="button" data-sim-view="audit" aria-selected="false" class="sim-view-btn px-2 py-0.5 rounded text-neutral-400 hover:text-[#E8E6DF] transition">Audit Log</button>
+                                        <button type="button" data-sim-view="kql" aria-selected="false" class="sim-view-btn px-2 py-0.5 rounded text-neutral-400 hover:text-[#E8E6DF] transition">KQL</button>
+                                    </div>
+                                    <a id="sim-source-link" href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter/blob/main/src/entra_fastmcp/auth.py" target="_blank" rel="noopener noreferrer" class="px-1.5 text-accentdark underline underline-offset-4 hover:opacity-80 transition">Source ↗</a>
+                                </div>
+                                <pre id="sim-response-code" class="code-scroll flex-1 p-3.5 rounded-b-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-auto max-h-72 border border-darkborder"></pre>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Lab 2: Azure Alert Coverage Builder -->
-                    <div id="bicep-builder" class="p-5 rounded-lg border border-stoneborder dark:border-darkborder bg-white/50 dark:bg-white/[0.02] flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <h4 class="text-sm font-semibold">Azure Alert Coverage Builder</h4>
-                                <span id="bicep-count-badge" class="font-mono text-[11px] px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">3 modules</span>
-                            </div>
-
-                            <div class="flex flex-wrap gap-1.5 mb-3 font-mono text-[11px]" role="group" aria-label="Select Azure services">
+                    <!-- Panel 2: Azure Alerting Coverage & Bicep Builder -->
+                    <div id="lab-panel-alerts" role="tabpanel" aria-labelledby="lab-tab-alerts" class="hidden p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]" role="group" aria-label="Select Azure services">
                                 <button type="button" data-bicep-svc="container-apps" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Container Apps</button>
                                 <button type="button" data-bicep-svc="service-bus" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Service Bus DLQ</button>
                                 <button type="button" data-bicep-svc="log-analytics" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Log Analytics</button>
@@ -708,16 +754,36 @@
                                 <button type="button" data-bicep-svc="sql" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">SQL Database</button>
                                 <button type="button" data-bicep-svc="aks" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">AKS</button>
                             </div>
-
-                            <div id="bicep-module-links" class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] mb-3 text-neutral-600 dark:text-neutral-400"></div>
-
-                            <pre id="bicep-output" class="p-3 rounded-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-x-auto max-h-44 border border-darkborder"></pre>
+                            <span id="bicep-count-badge" class="font-mono text-[11px] px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark self-start sm:self-auto whitespace-nowrap">11 rules · ~£1.10/mo est.</span>
                         </div>
 
-                        <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
-                            <button id="bicep-copy-btn" type="button" class="px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
-                                Copy Bicep
-                            </button>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                            <!-- Left: Real Alert Rules Matrix -->
+                            <div class="lg:col-span-6 flex flex-col">
+                                <div class="flex items-center justify-between px-3 py-2 rounded-t-md bg-paper dark:bg-[#1F1F1C] border border-b-0 border-stoneborder dark:border-darkborder font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                                    <span>Alert Rules Matrix (from azure-alerts-bicep-kit)</span>
+                                    <span id="bicep-sev-summary"></span>
+                                </div>
+                                <div id="bicep-rules-list" class="code-scroll flex-1 p-3 rounded-b-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-[#171715] overflow-y-auto max-h-80 space-y-2.5"></div>
+                            </div>
+
+                            <!-- Right: Generated Bicep -->
+                            <div class="lg:col-span-6 flex flex-col">
+                                <div class="flex items-center justify-between px-3 py-2 rounded-t-md bg-[#1F1F1C] border border-b-0 border-darkborder font-mono text-[11px] text-neutral-400">
+                                    <span>Generated main.bicep</span>
+                                    <span id="bicep-mod-count">3 modules</span>
+                                </div>
+                                <pre id="bicep-output" class="code-scroll flex-1 p-3.5 rounded-b-md bg-[#171715] text-[#E8E6DF] font-mono text-[11px] leading-relaxed overflow-auto max-h-80 border border-darkborder"></pre>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stoneborder dark:border-darkborder font-mono text-[11px]">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button id="bicep-copy-btn" type="button" class="px-3 py-1.5 rounded border border-stoneborder dark:border-darkborder text-neutral-700 dark:text-neutral-200 hover:border-ink dark:hover:border-neutral-400 transition">
+                                    Copy Bicep
+                                </button>
+                                <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit/tree/main/modules" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">Browse all 17 modules ↗</a>
+                            </div>
                             <button id="bicep-enquire-btn" type="button" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">
                                 Use in enquiry →
                             </button>
@@ -984,9 +1050,8 @@
     <!-- Footer -->
     <footer class="border-t border-stoneborder dark:border-darkborder py-8 no-print">
         <div class="max-w-4xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-1 text-center sm:text-left">
                 <span>© <span id="year">2026</span> <span class="uppercase tracking-wider text-accent dark:text-accentdark">ROCK AUTOMATON</span> · ETHAN C</span>
-                <span class="hidden sm:inline text-neutral-400 dark:text-neutral-600">·</span>
                 <a href="https://github.com/RockAutomaton/portfolio" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-ink dark:hover:text-white transition">View source ↗</a>
             </div>
             <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
@@ -1015,6 +1080,6 @@
     <!-- Toast Container -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none no-print"></div>
 
-    <script src="/assets/app.js?v=c300fdf0" defer></script>
+    <script src="/assets/app.js?v=7ec52ce2" defer></script>
 </body>
 </html>
