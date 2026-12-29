@@ -60,6 +60,10 @@ jobs:
             site/assets/fonts/ibm-plex-mono-latin-500-normal.woff2; do
             test -s "$f"
           done
+          grep -qE '/assets/styles\.css\?v=[a-f0-9]{8}' site/index.html
+          grep -qE '/assets/app\.js\?v=[a-f0-9]{8}' site/index.html
+          grep -qE '/assets/theme-init\.js\?v=[a-f0-9]{8}' site/index.html
+          grep -qE '/assets/styles\.css\?v=[a-f0-9]{8}' site/404.html
           python3 -c "import re, html; s = open('site/index.html').read(); offers = [html.unescape(x) for x in re.findall(r'data-offer=\"([^\"]+)\"', s)]; opts = [html.unescape(x) for x in re.findall(r'<option value=\"([^\"]+)\"', s)]; assert offers and all(o in opts for o in offers)"
 
       - name: Deploy Static Web App

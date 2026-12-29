@@ -40,6 +40,10 @@ for font_file in \
 done
 
 grep -q "const FORM_ENDPOINT = '/api/contact';" site/assets/app.js
+grep -qE '/assets/styles\.css\?v=[a-f0-9]{8}' site/index.html
+grep -qE '/assets/app\.js\?v=[a-f0-9]{8}' site/index.html
+grep -qE '/assets/theme-init\.js\?v=[a-f0-9]{8}' site/index.html
+grep -qE '/assets/styles\.css\?v=[a-f0-9]{8}' site/404.html
 
 python3 - <<'PY'
 import re, html

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Personal portfolio and CV site with compiled Tailwind CSS v4",
   "scripts": {
-    "build:css": "tailwindcss -i src/styles.css -o site/assets/styles.css --minify"
+    "build:css": "tailwindcss -i src/styles.css -o site/assets/styles.css --minify && node scripts/bust-cache.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.0.0",
