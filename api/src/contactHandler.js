@@ -127,7 +127,7 @@ async function handleContactSubmission({
     return { status: 503, jsonBody: { error: 'Contact form is not configured.' } };
   }
 
-  const subject = `Portfolio enquiry: ${offer} (${name})`;
+  const subject = `Rock Automaton enquiry: ${offer} (${name})`;
   const plainText = [
     `Name: ${name}`,
     `Email: ${email}`,
@@ -137,7 +137,7 @@ async function handleContactSubmission({
   ].join('\n');
 
   const html = [
-    '<h3>New portfolio enquiry</h3>',
+    '<h3>New Rock Automaton enquiry</h3>',
     `<p><strong>Name:</strong> ${escapeHtml(name)}</p>`,
     `<p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
     `<p><strong>Topic:</strong> ${escapeHtml(offer)}</p>`,

@@ -50,6 +50,7 @@ test('valid submission stores lead backup, sends escaped HTML email with replyTo
   assert.equal(captured.senderAddress, VALID_CONFIG.senderAddress);
   assert.deepEqual(captured.recipients.to, [{ address: VALID_CONFIG.recipientEmail }]);
   assert.deepEqual(captured.replyTo, [{ address: 'jane@company.co.uk', displayName: 'Jane Smith Injected' }]);
+  assert.ok(captured.content.subject.startsWith('Rock Automaton enquiry: '));
   assert.equal(captured.content.subject.includes('\r'), false);
   assert.equal(captured.content.subject.includes('\n'), false);
   assert.ok(captured.content.html.includes('&lt;team&gt;<br>Second line'));
