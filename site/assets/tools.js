@@ -589,15 +589,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const tokBody = document.getElementById('tok-table-body');
 
   let MODELS = [
-    { label: 'Claude Opus 4.6', contextWindow: 1_000_000, inputPerMillionUsd: 5.0, outputPerMillionUsd: 25.0, cacheReadPerMillionUsd: 0.5 },
-    { label: 'Claude Sonnet 4.6', contextWindow: 1_000_000, inputPerMillionUsd: 3.0, outputPerMillionUsd: 15.0, cacheReadPerMillionUsd: 0.3 },
-    { label: 'Claude Haiku 4.5', contextWindow: 200_000, inputPerMillionUsd: 1.0, outputPerMillionUsd: 5.0, cacheReadPerMillionUsd: 0.1 },
-    { label: 'GPT-5', contextWindow: 272_000, inputPerMillionUsd: 1.25, outputPerMillionUsd: 10.0, cacheReadPerMillionUsd: 0.125 },
-    { label: 'GPT-5 Mini', contextWindow: 272_000, inputPerMillionUsd: 0.25, outputPerMillionUsd: 2.0, cacheReadPerMillionUsd: 0.025 },
-    { label: 'GPT-4.1', contextWindow: 1_047_576, inputPerMillionUsd: 2.0, outputPerMillionUsd: 8.0, cacheReadPerMillionUsd: 0.5 },
-    { label: 'Gemini 2.5 Pro', contextWindow: 1_048_576, inputPerMillionUsd: 1.25, outputPerMillionUsd: 10.0, cacheReadPerMillionUsd: 0.125 },
-    { label: 'Gemini 2.5 Flash', contextWindow: 1_048_576, inputPerMillionUsd: 0.3, outputPerMillionUsd: 2.5, cacheReadPerMillionUsd: 0.03 },
+    { label: 'Gemini 4 Carbon', provider: 'Google', contextWindow: 1_048_576, inputPerMillionUsd: 4.0, outputPerMillionUsd: 20.0, cacheReadPerMillionUsd: 0.2 },
+    { label: 'Gemini 4 Neon', provider: 'Google', contextWindow: 1_048_576, inputPerMillionUsd: 3.0, outputPerMillionUsd: 15.0, cacheReadPerMillionUsd: 0.15 },
+    { label: 'Gemini 4 Hydrogen', provider: 'Google', contextWindow: 1_048_576, inputPerMillionUsd: 1.5, outputPerMillionUsd: 7.5, cacheReadPerMillionUsd: 0.075 },
+    { label: 'Gemini Helium', provider: 'Google', contextWindow: 1_048_576, inputPerMillionUsd: 1.5, outputPerMillionUsd: 7.5, cacheReadPerMillionUsd: 0.075 },
+    { label: 'Claude Mythos 5.2', provider: 'Anthropic', contextWindow: 1_000_000, inputPerMillionUsd: 8.0, outputPerMillionUsd: 40.0, cacheReadPerMillionUsd: 0.2 },
+    { label: 'Claude Opus 5.6', provider: 'Anthropic', contextWindow: 1_000_000, inputPerMillionUsd: 4.0, outputPerMillionUsd: 20.0, cacheReadPerMillionUsd: 0.2 },
+    { label: 'Claude Sonnet 5.6', provider: 'Anthropic', contextWindow: 1_000_000, inputPerMillionUsd: 2.0, outputPerMillionUsd: 10.0, cacheReadPerMillionUsd: 0.1 },
+    { label: 'Claude Haiku 5.5', provider: 'Anthropic', contextWindow: 1_000_000, inputPerMillionUsd: 0.1, outputPerMillionUsd: 0.5, cacheReadPerMillionUsd: 0.01 },
+    { label: 'GPT-6.3 Astra', provider: 'OpenAI', contextWindow: 922_000, inputPerMillionUsd: 8.0, outputPerMillionUsd: 40.0, cacheReadPerMillionUsd: 0.4 },
+    { label: 'GPT-6.2 Sol', provider: 'OpenAI', contextWindow: 922_000, inputPerMillionUsd: 2.0, outputPerMillionUsd: 10.0, cacheReadPerMillionUsd: 0.1 },
+    { label: 'GPT-6.1 Terra', provider: 'OpenAI', contextWindow: 922_000, inputPerMillionUsd: 1.0, outputPerMillionUsd: 5.0, cacheReadPerMillionUsd: 0.05 },
+    { label: 'GPT-6 Luna', provider: 'OpenAI', contextWindow: 922_000, inputPerMillionUsd: 0.1, outputPerMillionUsd: 0.5, cacheReadPerMillionUsd: 0.01 },
   ];
+  let selectedProvider = 'all';
+  const tokProviderBtns = document.querySelectorAll('.tok-provider-btn');
 
   // Token-aware zero-dep estimator (handles prose, numbers, and dense JSON/code punctuation)
   function estimateTokensSmart(text) {
@@ -641,7 +647,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tokCtxPct) tokCtxPct.textContent = `${pct200.toFixed(2)}%`;
     if (tokCtxBar) tokCtxBar.style.width = `${Math.max(inTok ? 1 : 0, pct200)}%`;
 
-    const rowsToShow = MODELS.slice();
+    const rowsToShow =
+      selectedProvider === 'all'
+        ? MODELS.slice()
+        : MODELS.filter((m) => m.provider === selectedProvider);
     const customInVal = tokCustomIn && tokCustomIn.value !== '' ? Number.parseFloat(tokCustomIn.value) : NaN;
     const customOutVal = tokCustomOut && tokCustomOut.value !== '' ? Number.parseFloat(tokCustomOut.value) : NaN;
     if (Number.isFinite(customInVal) && customInVal >= 0 && Number.isFinite(customOutVal) && customOutVal >= 0) {
@@ -698,6 +707,24 @@ document.addEventListener('DOMContentLoaded', () => {
   [tokInput, tokOutput, tokCachePct, tokCustomIn, tokCustomOut].forEach((el) => {
     el?.addEventListener('input', renderTokens);
   });
+
+  if (tokProviderBtns.length) {
+    const provActive = ['border-ink', 'bg-ink', 'text-paper', 'dark:border-[#E8E6DF]', 'dark:bg-[#E8E6DF]', 'dark:text-charcoal'];
+    const provInactive = ['border-stoneborder', 'dark:border-darkborder', 'text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];
+    tokProviderBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedProvider = btn.getAttribute('data-tok-provider') || 'all';
+        tokProviderBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.remove(...(active ? provInactive : provActive));
+          b.classList.add(...(active ? provActive : provInactive));
+        });
+        renderTokens();
+      });
+    });
+  }
+
   renderTokens();
 
   // Hydrate live pricing from build-time /assets/models.json (strict 'self' CSP)

@@ -1,79 +1,115 @@
 {
-  "syncedAt": "2026-12-29T15:36:02.329Z",
+  "syncedAt": "2026-12-29T16:23:01.618Z",
   "source": "BerriAI/litellm",
   "sourceUrl": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
   "models": [
     {
-      "id": "claude-opus-4-6",
-      "label": "Claude Opus 4.6",
-      "provider": "Anthropic",
-      "contextWindow": 1000000,
-      "inputPerMillionUsd": 5,
-      "outputPerMillionUsd": 25,
-      "cacheReadPerMillionUsd": 0.5
+      "id": "gemini/gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "provider": "Google",
+      "contextWindow": 1048576,
+      "inputPerMillionUsd": 4,
+      "outputPerMillionUsd": 20,
+      "cacheReadPerMillionUsd": 0.2
     },
     {
-      "id": "claude-sonnet-4-6",
-      "label": "Claude Sonnet 4.6",
-      "provider": "Anthropic",
-      "contextWindow": 1000000,
+      "id": "gemini/gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "provider": "Google",
+      "contextWindow": 1048576,
       "inputPerMillionUsd": 3,
       "outputPerMillionUsd": 15,
-      "cacheReadPerMillionUsd": 0.3
+      "cacheReadPerMillionUsd": 0.15
     },
     {
-      "id": "claude-haiku-4-5",
-      "label": "Claude Haiku 4.5",
+      "id": "gemini/gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "contextWindow": 1048576,
+      "inputPerMillionUsd": 1.5,
+      "outputPerMillionUsd": 7.5,
+      "cacheReadPerMillionUsd": 0.075
+    },
+    {
+      "id": "gemini/gemini-helium",
+      "label": "Gemini Helium",
+      "provider": "Google",
+      "contextWindow": 1048576,
+      "inputPerMillionUsd": 1.5,
+      "outputPerMillionUsd": 7.5,
+      "cacheReadPerMillionUsd": 0.075
+    },
+    {
+      "id": "claude-mythos-5-2",
+      "label": "Claude Mythos 5.2",
       "provider": "Anthropic",
-      "contextWindow": 200000,
-      "inputPerMillionUsd": 1,
-      "outputPerMillionUsd": 5,
+      "contextWindow": 1000000,
+      "inputPerMillionUsd": 8,
+      "outputPerMillionUsd": 40,
+      "cacheReadPerMillionUsd": 0.2
+    },
+    {
+      "id": "claude-opus-5-6",
+      "label": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "contextWindow": 1000000,
+      "inputPerMillionUsd": 4,
+      "outputPerMillionUsd": 20,
+      "cacheReadPerMillionUsd": 0.2
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "label": "Claude Sonnet 5.6",
+      "provider": "Anthropic",
+      "contextWindow": 1000000,
+      "inputPerMillionUsd": 2,
+      "outputPerMillionUsd": 10,
       "cacheReadPerMillionUsd": 0.1
     },
     {
-      "id": "gpt-5",
-      "label": "GPT-5",
-      "provider": "OpenAI",
-      "contextWindow": 272000,
-      "inputPerMillionUsd": 1.25,
-      "outputPerMillionUsd": 10,
-      "cacheReadPerMillionUsd": 0.125
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "contextWindow": 1000000,
+      "inputPerMillionUsd": 0.1,
+      "outputPerMillionUsd": 0.5,
+      "cacheReadPerMillionUsd": 0.01
     },
     {
-      "id": "gpt-5-mini",
-      "label": "GPT-5 Mini",
+      "id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
       "provider": "OpenAI",
-      "contextWindow": 272000,
-      "inputPerMillionUsd": 0.25,
-      "outputPerMillionUsd": 2,
-      "cacheReadPerMillionUsd": 0.025
+      "contextWindow": 922000,
+      "inputPerMillionUsd": 8,
+      "outputPerMillionUsd": 40,
+      "cacheReadPerMillionUsd": 0.4
     },
     {
-      "id": "gpt-4.1",
-      "label": "GPT-4.1",
+      "id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
       "provider": "OpenAI",
-      "contextWindow": 1047576,
+      "contextWindow": 922000,
       "inputPerMillionUsd": 2,
-      "outputPerMillionUsd": 8,
-      "cacheReadPerMillionUsd": 0.5
-    },
-    {
-      "id": "gemini/gemini-2.5-pro",
-      "label": "Gemini 2.5 Pro",
-      "provider": "Google",
-      "contextWindow": 1048576,
-      "inputPerMillionUsd": 1.25,
       "outputPerMillionUsd": 10,
-      "cacheReadPerMillionUsd": 0.125
+      "cacheReadPerMillionUsd": 0.1
     },
     {
-      "id": "gemini/gemini-2.5-flash",
-      "label": "Gemini 2.5 Flash",
-      "provider": "Google",
-      "contextWindow": 1048576,
-      "inputPerMillionUsd": 0.3,
-      "outputPerMillionUsd": 2.5,
-      "cacheReadPerMillionUsd": 0.03
+      "id": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "contextWindow": 922000,
+      "inputPerMillionUsd": 1,
+      "outputPerMillionUsd": 5,
+      "cacheReadPerMillionUsd": 0.05
+    },
+    {
+      "id": "gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "contextWindow": 922000,
+      "inputPerMillionUsd": 0.1,
+      "outputPerMillionUsd": 0.5,
+      "cacheReadPerMillionUsd": 0.01
     }
   ]
 }

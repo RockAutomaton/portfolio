@@ -322,6 +322,13 @@
                     <div id="tok-ctx-bar" class="h-full bg-accent dark:bg-accentdark transition-all w-0"></div>
                 </div>
 
+                <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]" role="group" aria-label="Filter models by provider">
+                    <button type="button" data-tok-provider="all" aria-pressed="true" class="tok-provider-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">All (12)</button>
+                    <button type="button" data-tok-provider="Google" aria-pressed="false" class="tok-provider-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Google</button>
+                    <button type="button" data-tok-provider="Anthropic" aria-pressed="false" class="tok-provider-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Anthropic</button>
+                    <button type="button" data-tok-provider="OpenAI" aria-pressed="false" class="tok-provider-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">OpenAI</button>
+                </div>
+
                 <div class="overflow-x-auto rounded-md border border-stoneborder dark:border-darkborder">
                     <table class="w-full text-left font-mono text-xs">
                         <thead class="bg-paper dark:bg-[#1F1F1C] border-b border-stoneborder dark:border-darkborder text-[11px] text-neutral-500 dark:text-neutral-400">
@@ -409,6 +416,6 @@
 
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none"></div>
 
-    <script src="/assets/tools.js?v=f3b98548" defer></script>
+    <script src="/assets/tools.js?v=e0e835c3" defer></script>
 </body>
 </html>
