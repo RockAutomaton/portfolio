@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/styles.css?v=16f9edef">
+    <link rel="stylesheet" href="/assets/styles.css?v=d1dffa8f">
     <script src="/assets/theme-init.js?v=b46da18b"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
@@ -17,12 +17,16 @@
             <a href="/" class="font-mono text-sm font-medium uppercase tracking-widest hover:opacity-75 transition">
                 <span class="text-accent dark:text-accentdark">ROCK AUTOMATON</span><span class="text-neutral-500 dark:text-neutral-400"> · ETHAN C</span>
             </a>
-            <nav class="flex items-center gap-6 text-sm text-neutral-600 dark:text-neutral-400" aria-label="Primary">
-                <a href="/#services" class="hover:text-ink dark:hover:text-white transition">Services</a>
-                <a href="/#work" class="hover:text-ink dark:hover:text-white transition">Work</a>
-                <a href="/tools.html" class="hover:text-ink dark:hover:text-white transition">Tools</a>
-                <a href="/#contact" class="hover:text-ink dark:hover:text-white transition">Contact</a>
-            </nav>
+            <div class="flex items-center gap-6">
+                <nav class="flex items-center gap-6 text-sm text-neutral-600 dark:text-neutral-400" aria-label="Primary">
+                    <a href="/#services" class="hover:text-ink dark:hover:text-white transition">Services</a>
+                    <a href="/#work" class="hover:text-ink dark:hover:text-white transition">Work</a>
+                    <a href="/#contact" class="hover:text-ink dark:hover:text-white transition">Contact</a>
+                </nav>
+                <a href="/tools.html" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-md font-mono text-xs border border-accent/40 dark:border-accentdark/40 text-accent dark:text-accentdark hover:border-accent dark:hover:border-accentdark transition">
+                    Tools
+                </a>
+            </div>
         </div>
     </header>
 

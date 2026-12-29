@@ -100,7 +100,7 @@
     <meta name="twitter:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-card.png">
 
     <!-- Compiled Tailwind CSS v4 & zero-FOUC theme init -->
-    <link rel="stylesheet" href="/assets/styles.css?v=16f9edef">
+    <link rel="stylesheet" href="/assets/styles.css?v=d1dffa8f">
     <script src="/assets/theme-init.js?v=b46da18b"></script>
 </head>
 <body class="bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
@@ -121,13 +121,15 @@
             <nav class="hidden sm:flex items-center gap-7 text-sm text-neutral-600 dark:text-neutral-400" aria-label="Primary">
                 <a href="#services" class="hover:text-ink dark:hover:text-white transition">Services</a>
                 <a href="#work" class="hover:text-ink dark:hover:text-white transition">Work</a>
-                <a href="/tools.html" class="hover:text-ink dark:hover:text-white transition">Tools</a>
                 <a href="#cv" class="hover:text-ink dark:hover:text-white transition">CV</a>
                 <a href="#contact" class="hover:text-ink dark:hover:text-white transition">Contact</a>
             </nav>
 
             <!-- Right Controls -->
             <div class="flex items-center gap-2">
+                <a href="/tools.html" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-md font-mono text-xs border border-accent/40 dark:border-accentdark/40 text-accent dark:text-accentdark hover:border-accent dark:hover:border-accentdark transition">
+                    Tools
+                </a>
                 <button id="cmdk-open-btn" type="button" title="Open command palette (⌘K / Ctrl+K)" aria-label="Open command palette" class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
                     <span>⌘K</span>
                 </button>
@@ -144,9 +146,11 @@
         <div id="mobile-menu" class="hidden sm:hidden border-t border-stoneborder dark:border-darkborder bg-paper dark:bg-charcoal px-5 py-3 space-y-1 text-sm">
             <a href="#services" class="block py-2">Services</a>
             <a href="#work" class="block py-2">Work</a>
-            <a href="/tools.html" class="block py-2">Tools</a>
             <a href="#cv" class="block py-2">CV</a>
             <a href="#contact" class="block py-2">Contact</a>
+            <div class="border-t border-stoneborder dark:border-darkborder mt-1 pt-2">
+                <a href="/tools.html" class="block py-2 font-mono text-xs text-accent dark:text-accentdark">Tools →</a>
+            </div>
         </div>
     </header>
 
