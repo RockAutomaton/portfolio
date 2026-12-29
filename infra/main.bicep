@@ -1,6 +1,6 @@
 targetScope = 'resourceGroup'
 
-@description('Azure region for the Static Web App (closest supported region to UK is westeurope).')
+@description('Azure region for the Static Web App control plane (static assets are served globally from edge nodes).')
 @allowed([
   'westeurope'
   'eastus2'
@@ -8,7 +8,7 @@ targetScope = 'resourceGroup'
   'westus2'
   'eastasia'
 ])
-param location string = 'westeurope'
+param location string = 'eastus2'
 
 @description('Name of the Azure Static Web App.')
 param siteName string = 'swa-ethan-portfolio'
@@ -36,7 +36,7 @@ param contactRecipientEmail string
 @description('Optional resource tags applied to all resources.')
 param tags object = {}
 
-resource emailService 'Microsoft.Communication/emailServices@2025-05-01' = {
+resource emailService 'Microsoft.Communication/emailServices@2025-09-01' = {
   name: emailServiceName
   location: 'global'
   tags: tags
@@ -45,7 +45,7 @@ resource emailService 'Microsoft.Communication/emailServices@2025-05-01' = {
   }
 }
 
-resource emailDomain 'Microsoft.Communication/emailServices/domains@2025-05-01' = {
+resource emailDomain 'Microsoft.Communication/emailServices/domains@2025-09-01' = {
   parent: emailService
   name: 'AzureManagedDomain'
   location: 'global'
@@ -56,7 +56,7 @@ resource emailDomain 'Microsoft.Communication/emailServices/domains@2025-05-01' 
   }
 }
 
-resource acs 'Microsoft.Communication/communicationServices@2025-05-01' = {
+resource acs 'Microsoft.Communication/communicationServices@2025-09-01' = {
   name: acsName
   location: 'global'
   tags: tags

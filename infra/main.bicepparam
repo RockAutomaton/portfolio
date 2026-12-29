@@ -1,6 +1,6 @@
 using './main.bicep'
 
-param location = 'westeurope'
+param location = 'eastus2'
 param siteName = 'swa-ethan-portfolio'
 param acsName = 'acs-ethan-portfolio-uk'
 param emailServiceName = 'acsemail-ethan-portfolio-uk'
