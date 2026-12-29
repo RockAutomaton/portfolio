@@ -16,12 +16,39 @@ if grep -q 'cdn.tailwindcss.com' site/index.html; then
   echo "ERROR: Tailwind CDN script should not be present in site/index.html"
   exit 1
 fi
+if grep -qE 'fonts\.googleapis\.com|fonts\.gstatic\.com' site/index.html site/staticwebapp.config.json; then
+  echo "ERROR: External Google Fonts reference found; fonts should be self-hosted."
+  exit 1
+fi
+
 test -s site/assets/styles.css
 test -s site/assets/app.js
 test -s site/assets/theme-init.js
 test -s site/favicon.svg
 test -s site/og-card.png
+test -s site/404.html
+test -s site/Rock-Automaton-Ethan-C-CV.pdf
+
+for font_file in \
+  site/assets/fonts/ibm-plex-sans-latin-400-normal.woff2 \
+  site/assets/fonts/ibm-plex-sans-latin-500-normal.woff2 \
+  site/assets/fonts/ibm-plex-sans-latin-600-normal.woff2 \
+  site/assets/fonts/ibm-plex-mono-latin-400-normal.woff2 \
+  site/assets/fonts/ibm-plex-mono-latin-500-normal.woff2; do
+  test -s "$font_file"
+done
+
 grep -q "const FORM_ENDPOINT = '/api/contact';" site/assets/app.js
+
+python3 - <<'PY'
+import re, html
+s = open('site/index.html', encoding='utf-8').read()
+offers = [html.unescape(x) for x in re.findall(r'data-offer="([^"]+)"', s)]
+opts = [html.unescape(x) for x in re.findall(r'<option value="([^"]+)"', s)]
+assert offers, 'No data-offer attributes found'
+assert all(o in opts for o in offers), f'data-offer mismatch: {offers} not in {opts}'
+print(f"Verified {len(offers)} data-offer bindings match <select id='offer'>.")
+PY
 
 echo "==> Validating Bicep templates"
 if command -v az >/dev/null 2>&1 && az bicep version >/dev/null 2>&1; then

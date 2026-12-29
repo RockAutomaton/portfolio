@@ -4,9 +4,15 @@ const crypto = require('node:crypto');
 const { app } = require('@azure/functions');
 const { EmailClient } = require('@azure/communication-email');
 const { TableClient } = require('@azure/data-tables');
-const { createRateLimiter, handleContactSubmission } = require('../contactHandler.js');
+const {
+  createRateLimiter,
+  createTableRateLimiter,
+  handleContactSubmission,
+} = require('../contactHandler.js');
 
-const rateLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, maxRequests: 5 });
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUESTS = 5;
+const fallbackRateLimiter = createRateLimiter({ windowMs: WINDOW_MS, maxRequests: MAX_REQUESTS });
 
 function getClientId(request) {
   const forwarded = request.headers.get('x-forwarded-for');
@@ -37,7 +43,22 @@ app.http('contact', {
       recipientEmail: process.env.CONTACT_RECIPIENT_EMAIL,
       storageConnectionString: process.env.CONTACT_LEADS_STORAGE_CONNECTION_STRING,
       tableName: process.env.CONTACT_LEADS_TABLE_NAME || 'contactleads',
+      rateLimitTableName: process.env.CONTACT_RATE_LIMIT_TABLE_NAME || 'ratelimits',
+      enableAutoReply: process.env.ENABLE_AUTO_REPLY !== 'false',
     };
+
+    const rateLimiter = config.storageConnectionString
+      ? createTableRateLimiter({
+          tableClient: TableClient.fromConnectionString(
+            config.storageConnectionString,
+            config.rateLimitTableName
+          ),
+          windowMs: WINDOW_MS,
+          maxRequests: MAX_REQUESTS,
+          fallbackLimiter: fallbackRateLimiter,
+          log: (msg) => context.warn(msg),
+        })
+      : fallbackRateLimiter;
 
     const storeLead = config.storageConnectionString
       ? async (lead) => {
@@ -59,20 +80,22 @@ app.http('contact', {
         }
       : undefined;
 
+    const emailClient = config.connectionString ? new EmailClient(config.connectionString) : null;
+    const sendEmail = async (emailMessage) => {
+      const poller = await emailClient.beginSend(emailMessage);
+      const response = await poller.pollUntilDone();
+      if (response.status && response.status !== 'Succeeded') {
+        throw new Error(`Delivery status: ${response.status}`);
+      }
+    };
+
     return handleContactSubmission({
       body,
       config,
       rateLimiter,
       clientId: getClientId(request),
       storeLead,
-      sendEmail: async (emailMessage) => {
-        const client = new EmailClient(config.connectionString);
-        const poller = await client.beginSend(emailMessage);
-        const response = await poller.pollUntilDone();
-        if (response.status && response.status !== 'Succeeded') {
-          throw new Error(`Delivery status: ${response.status}`);
-        }
-      },
+      sendEmail,
       log: (msg) => context.error(msg),
     });
   },

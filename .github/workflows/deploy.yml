@@ -11,14 +11,14 @@ permissions:
 
 jobs:
   deploy:
-    name: Build CSS and deploy site + contact API
+    name: Test, build CSS, and deploy site + contact API
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -27,6 +27,34 @@ jobs:
         run: |
           npm ci
           npm run build:css
+
+      - name: Install contact API deps & run unit tests
+        working-directory: api
+        run: |
+          npm ci
+          npm test
+
+      - name: Verify site invariants
+        run: |
+          ! grep -q '(2:1)' site/index.html
+          ! grep -q 'cdn.tailwindcss.com' site/index.html
+          ! grep -qE 'fonts\.googleapis\.com|fonts\.gstatic\.com' site/index.html site/staticwebapp.config.json
+          test -s site/assets/styles.css
+          test -s site/assets/app.js
+          test -s site/assets/theme-init.js
+          test -s site/favicon.svg
+          test -s site/og-card.png
+          test -s site/404.html
+          test -s site/Rock-Automaton-Ethan-C-CV.pdf
+          for f in \
+            site/assets/fonts/ibm-plex-sans-latin-400-normal.woff2 \
+            site/assets/fonts/ibm-plex-sans-latin-500-normal.woff2 \
+            site/assets/fonts/ibm-plex-sans-latin-600-normal.woff2 \
+            site/assets/fonts/ibm-plex-mono-latin-400-normal.woff2 \
+            site/assets/fonts/ibm-plex-mono-latin-500-normal.woff2; do
+            test -s "$f"
+          done
+          python3 -c "import re, html; s = open('site/index.html').read(); offers = [html.unescape(x) for x in re.findall(r'data-offer=\"([^\"]+)\"', s)]; opts = [html.unescape(x) for x in re.findall(r'<option value=\"([^\"]+)\"', s)]; assert offers and all(o in opts for o in offers)"
 
       - name: Deploy Static Web App
         uses: Azure/static-web-apps-deploy@v1

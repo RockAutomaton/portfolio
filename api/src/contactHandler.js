@@ -1,5 +1,7 @@
 'use strict';
 
+const crypto = require('node:crypto');
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function escapeHtml(value) {
@@ -13,6 +15,10 @@ function escapeHtml(value) {
 
 function sanitizeHeaderValue(value) {
   return String(value).replace(/[\r\n]+/g, ' ').trim();
+}
+
+function defaultHashKey(value) {
+  return crypto.createHash('sha256').update(String(value || 'unknown')).digest('hex').slice(0, 32);
 }
 
 function createRateLimiter({ windowMs = 10 * 60 * 1000, maxRequests = 5, now = Date.now } = {}) {
@@ -41,6 +47,66 @@ function createRateLimiter({ windowMs = 10 * 60 * 1000, maxRequests = 5, now = D
     }
 
     return { allowed: true, remaining: maxRequests - recent.length };
+  };
+}
+
+function createTableRateLimiter({
+  tableClient,
+  windowMs = 10 * 60 * 1000,
+  maxRequests = 5,
+  fallbackLimiter = createRateLimiter({ windowMs, maxRequests }),
+  hashKey = defaultHashKey,
+  now = Date.now,
+  log,
+} = {}) {
+  return async function check(key) {
+    if (!tableClient) {
+      return fallbackLimiter(key);
+    }
+
+    const rowKey = hashKey(key || 'unknown');
+    const ts = now();
+    const cutoff = ts - windowMs;
+
+    try {
+      let existing = [];
+      try {
+        const entity = await tableClient.getEntity('rl', rowKey);
+        if (entity && typeof entity.timestampsJson === 'string') {
+          const parsed = JSON.parse(entity.timestampsJson);
+          if (Array.isArray(parsed)) {
+            existing = parsed.filter((t) => typeof t === 'number' && Number.isFinite(t));
+          }
+        }
+      } catch (err) {
+        if (!err || err.statusCode !== 404) {
+          throw err;
+        }
+      }
+
+      const recent = existing.filter((t) => t > cutoff);
+      if (recent.length >= maxRequests) {
+        return { allowed: false, remaining: 0 };
+      }
+
+      recent.push(ts);
+      await tableClient.upsertEntity(
+        {
+          partitionKey: 'rl',
+          rowKey,
+          timestampsJson: JSON.stringify(recent),
+          updatedAt: new Date(ts).toISOString(),
+        },
+        'Replace'
+      );
+
+      return { allowed: true, remaining: maxRequests - recent.length };
+    } catch (err) {
+      if (typeof log === 'function') {
+        log(`Table rate limiter unavailable, using memory fallback: ${err && err.message ? err.message : 'unknown error'}`);
+      }
+      return fallbackLimiter(key);
+    }
   };
 }
 
@@ -85,18 +151,25 @@ async function handleContactSubmission({
   body,
   config,
   sendEmail,
+  sendAutoReply,
   storeLead,
   rateLimiter,
   clientId,
   log,
 }) {
   if (typeof rateLimiter === 'function') {
-    const rate = rateLimiter(clientId);
-    if (!rate.allowed) {
-      return {
-        status: 429,
-        jsonBody: { error: 'Too many requests. Please wait a few minutes and try again.' },
-      };
+    try {
+      const rate = await rateLimiter(clientId);
+      if (rate && rate.allowed === false) {
+        return {
+          status: 429,
+          jsonBody: { error: 'Too many requests. Please wait a few minutes and try again.' },
+        };
+      }
+    } catch (err) {
+      if (typeof log === 'function') {
+        log(`Rate limiter check failed (failing open): ${err && err.message ? err.message : 'unknown error'}`);
+      }
     }
   }
 
@@ -122,7 +195,7 @@ async function handleContactSubmission({
     }
   }
 
-  const { connectionString, senderAddress, recipientEmail } = config || {};
+  const { connectionString, senderAddress, recipientEmail, enableAutoReply } = config || {};
   if (!connectionString || !senderAddress || !recipientEmail) {
     return { status: 503, jsonBody: { error: 'Contact form is not configured.' } };
   }
@@ -160,19 +233,57 @@ async function handleContactSubmission({
 
   try {
     await sendEmail(emailMessage);
-    return { status: 200, jsonBody: { ok: true } };
   } catch (err) {
     if (typeof log === 'function') {
       log(`ACS email delivery failed: ${err && err.message ? err.message : 'unknown error'}`);
     }
     return { status: 502, jsonBody: { error: 'Unable to deliver message right now.' } };
   }
+
+  if (enableAutoReply !== false) {
+    const autoReplySender = typeof sendAutoReply === 'function' ? sendAutoReply : sendEmail;
+    const ackMessage = {
+      senderAddress,
+      recipients: {
+        to: [{ address: email, displayName: name }],
+      },
+      content: {
+        subject: `Thanks for getting in touch — Rock Automaton (${offer})`,
+        plainText: [
+          `Hi ${name},`,
+          '',
+          `Thanks for your message regarding "${offer}".`,
+          'I reply within one UK working day with a straight answer on scope, availability, and whether I can help.',
+          '',
+          '— Ethan C · Rock Automaton',
+          'Wiltshire, UK · https://github.com/RockAutomaton',
+        ].join('\n'),
+        html: [
+          `<p>Hi ${escapeHtml(name)},</p>`,
+          `<p>Thanks for your message regarding <strong>${escapeHtml(offer)}</strong>.</p>`,
+          '<p>I reply within one UK working day with a straight answer on scope, availability, and whether I can help.</p>',
+          '<p>— Ethan C · Rock Automaton<br><span style="color:#666">Wiltshire, UK · github.com/RockAutomaton</span></p>',
+        ].join('\n'),
+      },
+    };
+
+    try {
+      await autoReplySender(ackMessage);
+    } catch (err) {
+      if (typeof log === 'function') {
+        log(`Auto-reply delivery failed: ${err && err.message ? err.message : 'unknown error'}`);
+      }
+    }
+  }
+
+  return { status: 200, jsonBody: { ok: true } };
 }
 
 module.exports = {
   escapeHtml,
   sanitizeHeaderValue,
   createRateLimiter,
+  createTableRateLimiter,
   validateContactPayload,
   handleContactSubmission,
 };

@@ -51,6 +51,11 @@ param contactRecipientEmail string
 param tags object = {}
 
 var tableName = 'contactleads'
+var rateLimitTableName = 'ratelimits'
+var siteEndpoint = 'https://${staticWebApp.properties.defaultHostname}/'
+var hiddenLinkTag = {
+  'hidden-link:${appInsights.id}': 'Resource'
+}
 
 resource emailService 'Microsoft.Communication/emailServices@2025-09-01' = {
   name: emailServiceName
@@ -109,6 +114,11 @@ resource leadsTable 'Microsoft.Storage/storageAccounts/tableServices/tables@2025
   name: tableName
 }
 
+resource rateLimitsTable 'Microsoft.Storage/storageAccounts/tableServices/tables@2025-01-01' = {
+  parent: tableService
+  name: rateLimitTableName
+}
+
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2025-07-01' = {
   name: logAnalyticsName
   location: rgLocation
@@ -157,7 +167,118 @@ resource staticWebAppSettings 'Microsoft.Web/staticSites/config@2025-03-01' = {
     CONTACT_RECIPIENT_EMAIL: contactRecipientEmail
     CONTACT_LEADS_STORAGE_CONNECTION_STRING: storageConnectionString
     CONTACT_LEADS_TABLE_NAME: leadsTable.name
+    CONTACT_RATE_LIMIT_TABLE_NAME: rateLimitsTable.name
     APPLICATIONINSIGHTS_CONNECTION_STRING: appInsights.properties.ConnectionString
+  }
+}
+
+resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
+  name: 'ag-ethan-portfolio'
+  location: 'global'
+  tags: tags
+  properties: {
+    groupShortName: 'RockAuto'
+    enabled: true
+    emailReceivers: [
+      {
+        name: 'owner-email'
+        emailAddress: contactRecipientEmail
+        useCommonAlertSchema: true
+      }
+    ]
+  }
+}
+
+resource contactApiFailureAlert 'Microsoft.Insights/metricAlerts@2026-01-01' = {
+  name: 'alert-contact-api-failures'
+  location: 'global'
+  tags: tags
+  properties: {
+    description: 'Fires when failed requests recorded in Application Insights exceed 2 over 5 minutes.'
+    severity: 2
+    enabled: true
+    scopes: [
+      appInsights.id
+    ]
+    evaluationFrequency: 'PT5M'
+    windowSize: 'PT5M'
+    criteria: {
+      'odata.type': 'Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria'
+      allOf: [
+        {
+          name: 'FailedRequests'
+          criterionType: 'StaticThresholdCriterion'
+          metricName: 'requests/failed'
+          operator: 'GreaterThan'
+          threshold: 2
+          timeAggregation: 'Count'
+        }
+      ]
+    }
+    actions: [
+      {
+        actionGroupId: actionGroup.id
+      }
+    ]
+  }
+}
+
+resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
+  name: 'webtest-portfolio-availability'
+  location: rgLocation
+  tags: union(tags, hiddenLinkTag)
+  kind: 'standard'
+  properties: {
+    SyntheticMonitorId: 'webtest-portfolio-availability'
+    Name: 'Rock Automaton Portfolio Availability'
+    Description: 'Checks HTTPS availability of the public portfolio homepage from UK South and West Europe every 15 minutes.'
+    Enabled: true
+    Frequency: 900
+    Timeout: 30
+    Kind: 'standard'
+    RetryEnabled: true
+    Locations: [
+      { Id: 'emea-gb-db3-azr' }
+      { Id: 'emea-nl-ams-azr' }
+    ]
+    Request: {
+      RequestUrl: siteEndpoint
+      HttpVerb: 'GET'
+      ParseDependentRequests: false
+    }
+    ValidationRules: {
+      ExpectedHttpStatusCode: 200
+      SSLCheck: true
+      SSLCertRemainingLifetimeCheck: 7
+    }
+  }
+}
+
+resource availabilityAlert 'Microsoft.Insights/metricAlerts@2026-01-01' = {
+  name: 'alert-portfolio-availability'
+  location: 'global'
+  tags: tags
+  properties: {
+    description: 'Fires when portfolio availability drops below 100% over 15 minutes.'
+    severity: 1
+    enabled: true
+    scopes: [
+      appInsights.id
+      availabilityTest.id
+    ]
+    evaluationFrequency: 'PT5M'
+    windowSize: 'PT15M'
+    criteria: {
+      'odata.type': 'Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria'
+      webTestId: availabilityTest.id
+      componentId: appInsights.id
+      failedLocationCount: 2
+    }
+    actions: [
+      {
+        actionGroupId: actionGroup.id
+      }
+    ]
   }
 }
 
@@ -184,3 +305,9 @@ output appInsightsName string = appInsights.name
 
 @description('Log Analytics workspace resource ID.')
 output logAnalyticsWorkspaceId string = logAnalytics.id
+
+@description('Azure Monitor Action Group name for portfolio alerts.')
+output actionGroupName string = actionGroup.name
+
+@description('Application Insights availability test name.')
+output webTestName string = availabilityTest.name

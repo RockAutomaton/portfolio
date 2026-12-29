@@ -119,9 +119,11 @@ document.addEventListener('DOMContentLoaded', () => {
         filterButtons.forEach((b) => {
           b.classList.remove(...activeClasses);
           b.classList.add(...inactiveClasses);
+          b.setAttribute('aria-pressed', 'false');
         });
         btn.classList.remove(...inactiveClasses);
         btn.classList.add(...activeClasses);
+        btn.setAttribute('aria-pressed', 'true');
 
         projectCards.forEach((card) => {
           const category = card.getAttribute('data-category');
