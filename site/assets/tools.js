@@ -577,49 +577,110 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Tool 4: LLM Token & API Cost Estimator ---
   const tokInput = document.getElementById('tok-input');
   const tokOutput = document.getElementById('tok-output');
+  const tokCachePct = document.getElementById('tok-cache-pct');
+  const tokCustomIn = document.getElementById('tok-custom-in');
+  const tokCustomOut = document.getElementById('tok-custom-out');
+  const tokSyncBadge = document.getElementById('tok-sync-badge');
   const tokChars = document.getElementById('tok-chars');
   const tokWords = document.getElementById('tok-words');
   const tokCount = document.getElementById('tok-count');
   const tokCtxPct = document.getElementById('tok-ctx-pct');
   const tokCtxBar = document.getElementById('tok-ctx-bar');
   const tokBody = document.getElementById('tok-table-body');
-  const MODELS = [
-    { name: 'Claude Sonnet (Frontier)', ctx: 200_000, inUsd: 3.0, outUsd: 15.0 },
-    { name: 'GPT Flagship', ctx: 128_000, inUsd: 2.5, outUsd: 10.0 },
-    { name: 'GPT Mini', ctx: 128_000, inUsd: 0.15, outUsd: 0.6 },
-    { name: 'Gemini Pro', ctx: 1_000_000, inUsd: 1.25, outUsd: 10.0 },
-    { name: 'Gemini Flash', ctx: 1_000_000, inUsd: 0.1, outUsd: 0.4 },
+
+  let MODELS = [
+    { label: 'Claude Opus 4.6', contextWindow: 1_000_000, inputPerMillionUsd: 5.0, outputPerMillionUsd: 25.0, cacheReadPerMillionUsd: 0.5 },
+    { label: 'Claude Sonnet 4.6', contextWindow: 1_000_000, inputPerMillionUsd: 3.0, outputPerMillionUsd: 15.0, cacheReadPerMillionUsd: 0.3 },
+    { label: 'Claude Haiku 4.5', contextWindow: 200_000, inputPerMillionUsd: 1.0, outputPerMillionUsd: 5.0, cacheReadPerMillionUsd: 0.1 },
+    { label: 'GPT-5', contextWindow: 272_000, inputPerMillionUsd: 1.25, outputPerMillionUsd: 10.0, cacheReadPerMillionUsd: 0.125 },
+    { label: 'GPT-5 Mini', contextWindow: 272_000, inputPerMillionUsd: 0.25, outputPerMillionUsd: 2.0, cacheReadPerMillionUsd: 0.025 },
+    { label: 'GPT-4.1', contextWindow: 1_047_576, inputPerMillionUsd: 2.0, outputPerMillionUsd: 8.0, cacheReadPerMillionUsd: 0.5 },
+    { label: 'Gemini 2.5 Pro', contextWindow: 1_048_576, inputPerMillionUsd: 1.25, outputPerMillionUsd: 10.0, cacheReadPerMillionUsd: 0.125 },
+    { label: 'Gemini 2.5 Flash', contextWindow: 1_048_576, inputPerMillionUsd: 0.3, outputPerMillionUsd: 2.5, cacheReadPerMillionUsd: 0.03 },
   ];
+
+  // Token-aware zero-dep estimator (handles prose, numbers, and dense JSON/code punctuation)
+  function estimateTokensSmart(text) {
+    if (!text.trim()) return 0;
+    const chunks = text.match(/[A-Za-z]+|\d+|[^\sA-Za-z\d]/g) || [];
+    let total = 0;
+    for (const ch of chunks) {
+      if (/^[A-Za-z]+$/.test(ch)) {
+        total += ch.length <= 5 ? 1 : Math.ceil(ch.length / 4.2);
+      } else if (/^\d+$/.test(ch)) {
+        total += Math.ceil(ch.length / 2.5);
+      } else {
+        total += 0.85;
+      }
+    }
+    return Math.max(1, Math.round(total));
+  }
+
+  function fmtRate(v) {
+    if (typeof v !== 'number' || !Number.isFinite(v)) return '—';
+    return v < 0.1 ? `$${v.toFixed(3)}` : `$${v.toFixed(2)}`;
+  }
+
+  function fmtMoney(v) {
+    return v < 10 ? `$${v.toFixed(2)}` : `$${v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
 
   function renderTokens() {
     if (!tokInput || !tokOutput || !tokBody) return;
     const text = tokInput.value;
     const chars = text.length;
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-    const inTok = text.trim() ? Math.max(1, Math.ceil(chars / 4)) : 0;
+    const inTok = estimateTokensSmart(text);
     const outTok = Math.max(0, Number.parseInt(tokOutput.value || '0', 10) || 0);
-    const pct128 = Math.min(100, (inTok / 128_000) * 100);
+    const cacheFrac = Math.min(0.95, Math.max(0, (Number.parseFloat(tokCachePct?.value || '0') || 0) / 100));
+    const pct200 = Math.min(100, (inTok / 200_000) * 100);
 
     if (tokChars) tokChars.textContent = chars.toLocaleString('en-GB');
     if (tokWords) tokWords.textContent = words.toLocaleString('en-GB');
     if (tokCount) tokCount.textContent = `~${inTok.toLocaleString('en-GB')}`;
-    if (tokCtxPct) tokCtxPct.textContent = `${pct128.toFixed(2)}%`;
-    if (tokCtxBar) tokCtxBar.style.width = `${Math.max(inTok ? 1 : 0, pct128)}%`;
+    if (tokCtxPct) tokCtxPct.textContent = `${pct200.toFixed(2)}%`;
+    if (tokCtxBar) tokCtxBar.style.width = `${Math.max(inTok ? 1 : 0, pct200)}%`;
+
+    const rowsToShow = MODELS.slice();
+    const customInVal = tokCustomIn && tokCustomIn.value !== '' ? Number.parseFloat(tokCustomIn.value) : NaN;
+    const customOutVal = tokCustomOut && tokCustomOut.value !== '' ? Number.parseFloat(tokCustomOut.value) : NaN;
+    if (Number.isFinite(customInVal) && customInVal >= 0 && Number.isFinite(customOutVal) && customOutVal >= 0) {
+      rowsToShow.unshift({
+        label: 'Custom Rate',
+        contextWindow: 200_000,
+        inputPerMillionUsd: customInVal,
+        outputPerMillionUsd: customOutVal,
+        cacheReadPerMillionUsd: null,
+        isCustom: true,
+      });
+    }
 
     tokBody.textContent = '';
-    MODELS.forEach((m) => {
-      const perCall = (inTok / 1e6) * m.inUsd + (outTok / 1e6) * m.outUsd;
+    rowsToShow.forEach((m) => {
+      const cacheRate = typeof m.cacheReadPerMillionUsd === 'number' ? m.cacheReadPerMillionUsd : m.inputPerMillionUsd;
+      const effectiveInRate = m.inputPerMillionUsd * (1 - cacheFrac) + cacheRate * cacheFrac;
+      const perCall = (inTok / 1e6) * effectiveInRate + (outTok / 1e6) * m.outputPerMillionUsd;
       const tr = document.createElement('tr');
+      if (m.isCustom) {
+        tr.className = 'bg-accent/5 dark:bg-accentdark/10';
+      }
       const cells = [
-        m.name,
-        `${((inTok / m.ctx) * 100).toFixed(2)}%`,
-        `$${(perCall * 1_000).toFixed(2)}`,
-        `$${(perCall * 10_000).toFixed(2)}`,
-        `$${(perCall * 100_000).toFixed(2)}`,
+        m.label,
+        `${fmtRate(m.inputPerMillionUsd)} / ${fmtRate(m.cacheReadPerMillionUsd)} / ${fmtRate(m.outputPerMillionUsd)}`,
+        `${((inTok / m.contextWindow) * 100).toFixed(2)}%`,
+        fmtMoney(perCall * 1_000),
+        fmtMoney(perCall * 10_000),
+        fmtMoney(perCall * 100_000),
       ];
       cells.forEach((val, idx) => {
         const td = document.createElement('td');
-        td.className = `px-3 py-2 ${idx === 0 ? 'text-ink dark:text-[#E8E6DF]' : 'text-neutral-600 dark:text-neutral-300'}`;
+        td.className = `px-3 py-2 whitespace-nowrap ${
+          idx === 0
+            ? m.isCustom
+              ? 'text-accent dark:text-accentdark font-medium'
+              : 'text-ink dark:text-[#E8E6DF]'
+            : 'text-neutral-600 dark:text-neutral-300'
+        }`;
         td.textContent = val;
         tr.appendChild(td);
       });
@@ -634,9 +695,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     renderTokens();
   });
-  tokInput?.addEventListener('input', renderTokens);
-  tokOutput?.addEventListener('input', renderTokens);
+  [tokInput, tokOutput, tokCachePct, tokCustomIn, tokCustomOut].forEach((el) => {
+    el?.addEventListener('input', renderTokens);
+  });
   renderTokens();
+
+  // Hydrate live pricing from build-time /assets/models.json (strict 'self' CSP)
+  (async () => {
+    try {
+      const res = await fetch('/assets/models.json', { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (Array.isArray(data.models) && data.models.length > 0) {
+        MODELS = data.models;
+        renderTokens();
+      }
+      if (tokSyncBadge && data.syncedAt) {
+        const d = new Date(data.syncedAt);
+        const label = Number.isNaN(d.getTime())
+          ? 'Synced'
+          : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        tokSyncBadge.textContent = `Pricing synced ${label}`;
+      }
+    } catch {
+      if (tokSyncBadge) tokSyncBadge.textContent = 'Bundled pricing';
+    }
+  })();
 
   // --- Tool 5: DevOps Pocket Knife ---
   const jsonInput = document.getElementById('json-input');

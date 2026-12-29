@@ -31,6 +31,7 @@ test -s site/tools.html
 test -s site/assets/tools.js
 test -s site/Rock-Automaton-Ethan-C-CV.pdf
 test -s site/assets/repos.json
+test -s site/assets/models.json
 
 for font_file in \
   site/assets/fonts/ibm-plex-sans-latin-400-normal.woff2 \

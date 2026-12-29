@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +35,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-github-meta.mjs
 
+      - name: Sync LLM model pricing from LiteLLM
+        run: node scripts/sync-model-pricing.mjs
+
       - name: Install contact API deps & run unit tests
         working-directory: api
         run: |
@@ -54,6 +59,7 @@ jobs:
           test -s site/assets/tools.js
           test -s site/Rock-Automaton-Ethan-C-CV.pdf
           test -s site/assets/repos.json
+          test -s site/assets/models.json
           for f in \
             site/assets/fonts/ibm-plex-sans-latin-400-normal.woff2 \
             site/assets/fonts/ibm-plex-sans-latin-500-normal.woff2 \

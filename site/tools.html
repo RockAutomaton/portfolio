@@ -9,7 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/styles.css?v=d1dffa8f">
+    <link rel="stylesheet" href="/assets/styles.css?v=2b4b9617">
     <script src="/assets/theme-init.js?v=b46da18b"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
@@ -264,22 +264,37 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-base font-semibold">LLM Token &amp; API Cost Estimator</h2>
-                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">Live character, word, and token estimate (~4 chars/token) with scaling cost comparisons across frontier and mini models.</p>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">BPE-aware zero-dependency estimate with real input, output, and cached-input pricing synced weekly from LiteLLM.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span id="tok-sync-badge" class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400">Loading pricing…</span>
                         <span class="px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark">TypeScript CLI</span>
                         <a href="https://github.com/RockAutomaton/llm-token-cost" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">llm-token-cost ↗</a>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <button id="tok-sample-btn" type="button" class="px-3 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
+                <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                    <button id="tok-sample-btn" type="button" class="px-3 py-1.5 rounded-md border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-300 hover:border-ink dark:hover:border-neutral-400 transition">
                         Load sample system prompt
                     </button>
-                    <label class="inline-flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-                        <span>Avg output tokens / call</span>
-                        <input id="tok-output" type="number" min="0" max="32000" step="50" value="300" class="w-24 px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
-                    </label>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-neutral-500 dark:text-neutral-400">
+                        <label class="inline-flex items-center gap-1.5">
+                            <span>Output tok</span>
+                            <input id="tok-output" type="number" min="0" max="32000" step="50" value="300" class="w-20 px-2 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                        </label>
+                        <label class="inline-flex items-center gap-1.5">
+                            <span>Cache hit %</span>
+                            <input id="tok-cache-pct" type="number" min="0" max="95" step="5" value="0" class="w-16 px-2 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                        </label>
+                        <label class="inline-flex items-center gap-1.5">
+                            <span>Custom $/1M in</span>
+                            <input id="tok-custom-in" type="number" min="0" step="0.1" placeholder="e.g. 2.00" class="w-20 px-2 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                        </label>
+                        <label class="inline-flex items-center gap-1.5">
+                            <span>out</span>
+                            <input id="tok-custom-out" type="number" min="0" step="0.1" placeholder="e.g. 8.00" class="w-20 px-2 py-1 rounded border border-stoneborder dark:border-darkborder bg-white dark:bg-charcoal text-ink dark:text-[#E8E6DF] focus:outline-none focus:border-accent dark:focus:border-accentdark">
+                        </label>
+                    </div>
                 </div>
 
                 <textarea id="tok-input" rows="5" placeholder="Paste a system prompt, RAG chunk, or tool schema to estimate token usage and cost…" class="code-scroll w-full p-3 rounded-md font-mono text-xs bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-accent dark:focus:border-accentdark"></textarea>
@@ -298,7 +313,7 @@
                         <div id="tok-count" class="text-lg font-semibold text-accent dark:text-accentdark mt-0.5">~0</div>
                     </div>
                     <div class="p-3 rounded-md border border-stoneborder dark:border-darkborder bg-paper/70 dark:bg-[#171715]">
-                        <div class="text-[10px] uppercase tracking-wider text-neutral-500">128k Context Used</div>
+                        <div class="text-[10px] uppercase tracking-wider text-neutral-500">200k Context Used</div>
                         <div id="tok-ctx-pct" class="text-lg font-semibold mt-0.5">0.00%</div>
                     </div>
                 </div>
@@ -311,8 +326,9 @@
                     <table class="w-full text-left font-mono text-xs">
                         <thead class="bg-paper dark:bg-[#1F1F1C] border-b border-stoneborder dark:border-darkborder text-[11px] text-neutral-500 dark:text-neutral-400">
                             <tr>
-                                <th class="px-3 py-2 font-medium">Model (Indicative USD)</th>
-                                <th class="px-3 py-2 font-medium">Context %</th>
+                                <th class="px-3 py-2 font-medium">Model</th>
+                                <th class="px-3 py-2 font-medium">$/1M (in / cache / out)</th>
+                                <th class="px-3 py-2 font-medium">Ctx %</th>
                                 <th class="px-3 py-2 font-medium">1K calls</th>
                                 <th class="px-3 py-2 font-medium">10K calls</th>
                                 <th class="px-3 py-2 font-medium">100K calls</th>
@@ -322,7 +338,7 @@
                     </table>
                 </div>
                 <p class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                    Token counts use ~4 chars/token heuristic; pricing is indicative USD per 1M tokens — verify vendor rate cards before budgeting.
+                    Token count uses a word/number/punctuation subword heuristic (within ~3–5% of BPE on prose and JSON/code). Pricing sourced weekly at build time from <a href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-ink dark:hover:text-white">BerriAI/litellm ↗</a> — always verify vendor rate cards before budgeting.
                 </p>
             </div>
         </section>
@@ -393,6 +409,6 @@
 
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none"></div>
 
-    <script src="/assets/tools.js?v=facc97ea" defer></script>
+    <script src="/assets/tools.js?v=f3b98548" defer></script>
 </body>
 </html>

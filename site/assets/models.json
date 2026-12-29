@@ -1,0 +1,79 @@
+{
+  "syncedAt": "2026-12-29T15:36:02.329Z",
+  "source": "BerriAI/litellm",
+  "sourceUrl": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
+  "models": [
+    {
+      "id": "claude-opus-4-6",
+      "label": "Claude Opus 4.6",
+      "provider": "Anthropic",
+      "contextWindow": 1000000,
+      "inputPerMillionUsd": 5,
+      "outputPerMillionUsd": 25,
+      "cacheReadPerMillionUsd": 0.5
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "label": "Claude Sonnet 4.6",
+      "provider": "Anthropic",
+      "contextWindow": 1000000,
+      "inputPerMillionUsd": 3,
+      "outputPerMillionUsd": 15,
+      "cacheReadPerMillionUsd": 0.3
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "label": "Claude Haiku 4.5",
+      "provider": "Anthropic",
+      "contextWindow": 200000,
+      "inputPerMillionUsd": 1,
+      "outputPerMillionUsd": 5,
+      "cacheReadPerMillionUsd": 0.1
+    },
+    {
+      "id": "gpt-5",
+      "label": "GPT-5",
+      "provider": "OpenAI",
+      "contextWindow": 272000,
+      "inputPerMillionUsd": 1.25,
+      "outputPerMillionUsd": 10,
+      "cacheReadPerMillionUsd": 0.125
+    },
+    {
+      "id": "gpt-5-mini",
+      "label": "GPT-5 Mini",
+      "provider": "OpenAI",
+      "contextWindow": 272000,
+      "inputPerMillionUsd": 0.25,
+      "outputPerMillionUsd": 2,
+      "cacheReadPerMillionUsd": 0.025
+    },
+    {
+      "id": "gpt-4.1",
+      "label": "GPT-4.1",
+      "provider": "OpenAI",
+      "contextWindow": 1047576,
+      "inputPerMillionUsd": 2,
+      "outputPerMillionUsd": 8,
+      "cacheReadPerMillionUsd": 0.5
+    },
+    {
+      "id": "gemini/gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro",
+      "provider": "Google",
+      "contextWindow": 1048576,
+      "inputPerMillionUsd": 1.25,
+      "outputPerMillionUsd": 10,
+      "cacheReadPerMillionUsd": 0.125
+    },
+    {
+      "id": "gemini/gemini-2.5-flash",
+      "label": "Gemini 2.5 Flash",
+      "provider": "Google",
+      "contextWindow": 1048576,
+      "inputPerMillionUsd": 0.3,
+      "outputPerMillionUsd": 2.5,
+      "cacheReadPerMillionUsd": 0.03
+    }
+  ]
+}
