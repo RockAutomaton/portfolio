@@ -17,6 +17,22 @@ function sanitizeHeaderValue(value) {
   return String(value).replace(/[\r\n]+/g, ' ').trim();
 }
 
+function normalizeClientIp(rawHeader) {
+  if (!rawHeader || typeof rawHeader !== 'string') return 'unknown';
+  const first = rawHeader.split(',')[0].trim();
+  if (!first) return 'unknown';
+  // Bracketed IPv6 with optional port: [2001:db8::1]:443
+  if (first.startsWith('[')) {
+    const end = first.indexOf(']');
+    return end > 1 ? first.slice(1, end) : first;
+  }
+  // IPv4 with optional ephemeral port: 203.0.113.10:54321
+  if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(first)) {
+    return first.slice(0, first.lastIndexOf(':'));
+  }
+  return first;
+}
+
 function defaultHashKey(value) {
   return crypto.createHash('sha256').update(String(value || 'unknown')).digest('hex').slice(0, 32);
 }
@@ -282,6 +298,7 @@ async function handleContactSubmission({
 module.exports = {
   escapeHtml,
   sanitizeHeaderValue,
+  normalizeClientIp,
   createRateLimiter,
   createTableRateLimiter,
   validateContactPayload,

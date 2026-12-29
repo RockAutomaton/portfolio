@@ -1,7 +1,7 @@
 'use strict';
 
 const { app } = require('@azure/functions');
-const { createRateLimiter } = require('../contactHandler.js');
+const { createRateLimiter, normalizeClientIp } = require('../contactHandler.js');
 const { handleMcpDemo } = require('../mcpDemoHandler.js');
 
 const WINDOW_MINUTES = 10;
@@ -16,7 +16,7 @@ const globalLimiter = createRateLimiter({ windowMs: WINDOW_MS, maxRequests: GLOB
 function getClientId(request) {
   const forwarded = request.headers.get('x-forwarded-for');
   if (forwarded) {
-    return forwarded.split(',')[0].trim();
+    return normalizeClientIp(forwarded);
   }
   return request.headers.get('x-ms-client-principal-id') || 'unknown';
 }

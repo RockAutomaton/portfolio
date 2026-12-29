@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const {
   escapeHtml,
   sanitizeHeaderValue,
+  normalizeClientIp,
   createRateLimiter,
   createTableRateLimiter,
   handleContactSubmission,
@@ -22,6 +23,13 @@ test('escapeHtml escapes special characters', () => {
 
 test('sanitizeHeaderValue strips CR and LF characters', () => {
   assert.equal(sanitizeHeaderValue('Alice\r\nBcc: evil@example.com'), 'Alice Bcc: evil@example.com');
+});
+
+test('normalizeClientIp strips ephemeral ports from IPv4 and bracketed IPv6 headers', () => {
+  assert.equal(normalizeClientIp('203.0.113.10:54321, 10.0.0.1:443'), '203.0.113.10');
+  assert.equal(normalizeClientIp('[2001:db8::1]:54321'), '2001:db8::1');
+  assert.equal(normalizeClientIp('2001:db8::1'), '2001:db8::1');
+  assert.equal(normalizeClientIp(''), 'unknown');
 });
 
 test('valid submission stores lead backup, sends escaped HTML email + auto-reply without raw message echo, and returns 200', async () => {

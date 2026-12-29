@@ -748,10 +748,10 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-1.5 font-mono text-[11px]" role="group" aria-label="Select Azure services">
                                 <button type="button" data-bicep-svc="container-apps" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Container Apps</button>
-                                <button type="button" data-bicep-svc="service-bus" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Service Bus DLQ</button>
+                                <button type="button" data-bicep-svc="service-bus" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Service Bus</button>
                                 <button type="button" data-bicep-svc="log-analytics" aria-pressed="true" class="bicep-svc-btn px-2.5 py-1 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Log Analytics</button>
                                 <button type="button" data-bicep-svc="key-vault" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Key Vault</button>
-                                <button type="button" data-bicep-svc="sql" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">SQL Database</button>
+                                <button type="button" data-bicep-svc="sql" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">SQL</button>
                                 <button type="button" data-bicep-svc="aks" aria-pressed="false" class="bicep-svc-btn px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">AKS</button>
                             </div>
                             <span id="bicep-count-badge" class="font-mono text-[11px] px-2.5 py-1 rounded border border-stoneborder dark:border-darkborder text-accent dark:text-accentdark self-start sm:self-auto whitespace-nowrap">11 rules · ~£1.10/mo est.</span>
@@ -760,9 +760,9 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                             <!-- Left: Real Alert Rules Matrix -->
                             <div class="lg:col-span-6 flex flex-col">
-                                <div class="flex items-center justify-between px-3 py-2 rounded-t-md bg-paper dark:bg-[#1F1F1C] border border-b-0 border-stoneborder dark:border-darkborder font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                                    <span>Alert Rules Matrix (from azure-alerts-bicep-kit)</span>
-                                    <span id="bicep-sev-summary"></span>
+                                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-t-md bg-paper dark:bg-[#1F1F1C] border border-b-0 border-stoneborder dark:border-darkborder font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                                    <span>Alert Rules Matrix</span>
+                                    <span id="bicep-sev-summary" class="whitespace-nowrap"></span>
                                 </div>
                                 <div id="bicep-rules-list" class="code-scroll flex-1 p-3 rounded-b-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-[#171715] overflow-y-auto max-h-80 space-y-2.5"></div>
                             </div>
