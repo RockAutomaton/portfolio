@@ -1,0 +1,18 @@
+# Node dependencies
+node_modules/
+api/node_modules/
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+local.settings.json
+api/local.settings.json
+
+# Compiled Bicep ARM templates & local overrides
+infra/*.json
+!infra/bicepconfig.json
+infra/*.local.bicepparam
+
+# macOS metadata
+.DS_Store
