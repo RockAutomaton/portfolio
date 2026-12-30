@@ -21,7 +21,7 @@ flowchart LR
 
 ## Highlights
 
-- **Clean URL Routing**: `/tools` rewrites cleanly to `/tools.html` (and `/tools/` redirects `301` → `/tools`) with `/tools.html` kept intact for existing bookmarks.
+- **Clean URL Routing**: `/tools` rewrites cleanly to `/tools.html` (with `/tools.html` kept intact for existing bookmarks).
 - **Zero-CDN Assets & Strict CSP**: Compiled **Tailwind CSS v4** (`site/assets/styles.css`) stamped with 8-character SHA-256 `?v=` cache-busting hashes (`scripts/bust-cache.mjs`), **self-hosted IBM Plex Sans & Mono WOFF2** fonts (`site/assets/fonts/`), pure `'self'` CSP, zero inline scripts/styles, and zero `innerHTML`.
 - **Interactive Demos & Engineering Toolbox (`/tools`)**:
   - **Entra MCP Pipeline (`#mcp`)**: Live rate-capped `POST /api/mcp-demo` (15/10m per IP, 120/10m global, 512-byte body cap, real `node:crypto` HS256 validation, returns HTTP `200` with `simulatedStatus` so `401`/`403` demos never trip failure alerts).
