@@ -275,15 +275,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const cmdkInput = document.getElementById('cmdk-input');
   const cmdkList = document.getElementById('cmdk-list');
 
+  function goToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else window.location.href = `/#${id}`;
+  }
+
   if (cmdkModal && cmdkInput && cmdkList) {
     const COMMANDS = [
-      { label: 'Go to Fixed-Fee Services', hint: '#services', run: () => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Go to Selected Work & Tooling', hint: '#work', run: () => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Go to Open-Source Repositories', hint: '#opensource', run: () => document.getElementById('opensource')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Go to Services & Sprints', hint: '#services', run: () => goToSection('services') },
+      { label: 'Go to Selected Work & Tooling', hint: '#work', run: () => goToSection('work') },
+      { label: 'Go to Open-Source Repositories', hint: '#opensource', run: () => goToSection('opensource') },
       { label: 'Live Demo: Entra MCP Pipeline', hint: '/tools#mcp', run: () => { window.location.href = '/tools#mcp'; } },
       { label: 'Live Demo: Azure Alerting Matrix', hint: '/tools#alerts', run: () => { window.location.href = '/tools#alerts'; } },
-      { label: 'Go to Experience & CV', hint: '#cv', run: () => document.getElementById('cv')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Go to Contact Form', hint: '#contact', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Go to Experience & CV', hint: '#cv', run: () => goToSection('cv') },
+      { label: 'Go to Contact Form', hint: '#contact', run: () => goToSection('contact') },
       { label: 'Open Engineering Tools Hub', hint: '/tools', run: () => { window.location.href = '/tools'; } },
       { label: 'Tool: Entra ID / JWT Inspector', hint: 'Go CLI / Browser', run: () => { window.location.href = '/tools#jwt'; } },
       { label: 'Tool: Azure CAF Resource Namer', hint: '.NET 10 / Browser', run: () => { window.location.href = '/tools#caf'; } },

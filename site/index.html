@@ -99,7 +99,7 @@
     <meta name="twitter:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-card.png">
 
     <!-- Compiled Tailwind CSS v4 & zero-FOUC theme init -->
-    <link rel="stylesheet" href="/assets/styles.css?v=827f9c73">
+    <link rel="stylesheet" href="/assets/styles.css?v=6ddba929">
     <script src="/assets/theme-init.js?v=b46da18b"></script>
 </head>
 <body class="bg-paper text-ink dark:bg-charcoal dark:text-[#E8E6DF] font-sans antialiased transition-colors duration-200">
@@ -111,8 +111,8 @@
 
     <!-- Top Navigation -->
     <header class="sticky top-0 z-40 border-b border-stoneborder dark:border-darkborder bg-paper/90 dark:bg-charcoal/90 backdrop-blur-sm no-print">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
-            <a href="#top" class="font-mono text-sm font-medium uppercase tracking-widest hover:opacity-75 transition">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-2">
+            <a href="#top" class="font-mono text-xs sm:text-sm font-medium uppercase tracking-wider sm:tracking-widest whitespace-nowrap shrink-0 hover:opacity-75 transition">
                 <span class="text-accent dark:text-accentdark">ROCK AUTOMATON</span><span class="text-neutral-500 dark:text-neutral-400"> · ETHAN C</span>
             </a>
 
@@ -125,7 +125,7 @@
             </nav>
 
             <!-- Right Controls -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 <a href="/tools" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-md font-mono text-xs border border-accent/40 dark:border-accentdark/40 text-accent dark:text-accentdark hover:border-accent dark:hover:border-accentdark transition">
                     Tools
                 </a>
@@ -187,31 +187,31 @@
             </p>
 
             <p class="font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-6 no-print">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-2 align-middle" aria-hidden="true"></span>Available for fixed-fee sprints &amp; retainers · UK &amp; EU remote
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-2 align-middle" aria-hidden="true"></span>Available for fixed-scope sprints &amp; async retainers · UK &amp; EU remote
             </p>
 
             <!-- Direct Utility Links -->
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm no-print">
-                <a href="#contact" class="font-mono text-ink dark:text-white underline underline-offset-4 decoration-neutral-400 hover:decoration-accent dark:hover:decoration-accentdark transition py-1">
+                <a href="#contact" class="font-mono text-ink dark:text-white underline underline-offset-4 decoration-accent dark:decoration-accentdark hover:opacity-80 transition py-1">
                     Send an enquiry →
                 </a>
-                <a href="https://github.com/RockAutomaton" target="_blank" rel="noopener noreferrer" class="font-mono text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition py-1">
+                <a href="https://github.com/RockAutomaton" target="_blank" rel="noopener noreferrer" class="font-mono text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white underline underline-offset-4 decoration-neutral-400/50 dark:decoration-neutral-600 hover:decoration-ink dark:hover:decoration-white transition py-1">
                     github.com/RockAutomaton ↗
                 </a>
-                <a href="/Rock-Automaton-Ethan-C-CV.pdf" download class="font-mono text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition py-1">
+                <a href="/Rock-Automaton-Ethan-C-CV.pdf" download class="font-mono text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white underline underline-offset-4 decoration-neutral-400/50 dark:decoration-neutral-600 hover:decoration-ink dark:hover:decoration-white transition py-1">
                     Download CV (PDF) ↓
                 </a>
-                <button id="print-cv-btn" type="button" class="font-mono text-neutral-500 dark:text-neutral-500 hover:text-ink dark:hover:text-white transition py-1">
+                <button id="print-cv-btn" type="button" class="font-mono text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white underline underline-offset-4 decoration-neutral-400/50 dark:decoration-neutral-600 hover:decoration-ink dark:hover:decoration-white transition py-1">
                     Print CV
                 </button>
             </div>
         </section>
 
-        <!-- 01 / FIXED-FEE SERVICES -->
+        <!-- 01 / SERVICES & SPRINTS -->
         <section id="services" class="py-14 sm:py-16 border-b border-stoneborder dark:border-darkborder no-print">
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10">
                 <h2 class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-                    01 / Fixed-fee sprints
+                    01 / Services &amp; sprints
                 </h2>
                 <p class="text-sm text-neutral-600 dark:text-neutral-400">
                     Clear scope, fixed quote on enquiry—delivered directly to your Azure tenant via Rock Automaton.
@@ -278,7 +278,7 @@
                             Deliverables: Tested app/CLI &amp; repo · Entra/CI integration · Runbooks &amp; team handover
                         </p>
                         <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
-                            <a href="/tools" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">Explore DevOps tools →</a>
+                            <a href="/tools" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">Explore DevOps Tools →</a>
                         </div>
                         <details class="mt-2">
                             <summary class="inline-flex items-center gap-1.5 cursor-pointer font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
@@ -621,11 +621,6 @@
                         <p class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-5">
                             Public reference templates and CLI utilities built for real-world Azure teams—covering Bicep alerting baselines, Entra-ready FastMCP/.NET server scaffolding, and automated NuGet commercial-license PR checks.
                         </p>
-                        <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs mb-3 no-print">
-                            <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-alerts-bicep-kit ↗</a>
-                            <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-fastmcp-starter ↗</a>
-                            <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-mcp-dotnet-starter ↗</a>
-                        </div>
                         <details class="mb-5 no-print">
                             <summary class="inline-flex items-center gap-1.5 cursor-pointer font-mono text-xs text-accent dark:text-accentdark hover:opacity-80 transition">
                                 <span class="details-chevron" aria-hidden="true">▸</span>
@@ -637,6 +632,11 @@
                                 <li><span class="font-mono text-ink dark:text-[#E8E6DF]">azure-entra-mcp-dotnet-starter</span> — .NET 10 ASP.NET Core MCP equivalent with JwtBearer auth and ACA Bicep.</li>
                             </ul>
                         </details>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs mb-4 no-print">
+                            <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-alerts-bicep-kit ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-fastmcp-starter ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">azure-entra-mcp-dotnet-starter ↗</a>
+                        </div>
                     </div>
                     <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 pt-3 border-t border-stoneborder dark:border-darkborder">
                         Bicep · .NET · Python · FastMCP · GitHub Actions
@@ -802,7 +802,7 @@
                     <a href="/Rock-Automaton-Ethan-C-CV.pdf" download class="font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white underline underline-offset-4">
                         Download PDF ↓
                     </a>
-                    <button id="print-cv-btn-secondary" type="button" class="font-mono text-xs text-neutral-500 dark:text-neutral-500 hover:text-ink dark:hover:text-white">
+                    <button id="print-cv-btn-secondary" type="button" class="font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white underline underline-offset-4">
                         Print
                     </button>
                 </div>
@@ -882,10 +882,10 @@
                         Microsoft Certifications
                     </h3>
                     <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 print-list">
-                        <li>Azure AI Engineer Associate <span class="font-mono text-xs text-neutral-500 print-muted">(AI-102)</span></li>
-                        <li>Azure Developer Associate <span class="font-mono text-xs text-neutral-500 print-muted">(AZ-204)</span></li>
-                        <li>Azure Data Engineer Associate <span class="font-mono text-xs text-neutral-500 print-muted">(DP-203)</span></li>
-                        <li>Azure Database Administrator Associate <span class="font-mono text-xs text-neutral-500 print-muted">(DP-300)</span></li>
+                        <li>Azure AI Engineer Associate <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400 print-muted">(AI-102)</span></li>
+                        <li>Azure Developer Associate <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400 print-muted">(AZ-204)</span></li>
+                        <li>Azure Data Engineer Associate <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400 print-muted">(DP-203)</span></li>
+                        <li>Azure Database Administrator Associate <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400 print-muted">(DP-300)</span></li>
                     </ul>
                 </div>
                 <div>
@@ -893,7 +893,7 @@
                         Education &amp; Development
                     </h3>
                     <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 print-list">
-                        <li>Master's in Artificial Intelligence <span class="font-mono text-xs text-neutral-500 print-muted">(in progress)</span></li>
+                        <li>Master's in Artificial Intelligence <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400 print-muted">(in progress)</span></li>
                         <li>MIT Applied AI &amp; Data Science Program</li>
                         <li>Software Development Diploma — Code Institute</li>
                         <li>Linux Essentials</li>
@@ -1010,17 +1010,17 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="name" class="block font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-1.5">Name</label>
-                                <input id="name" name="name" type="text" required placeholder="Jane Smith" class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-white/[0.04] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition">
+                                <input id="name" name="name" type="text" required placeholder="Jane Smith" class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition">
                             </div>
                             <div>
                                 <label for="email" class="block font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-1.5">Work email</label>
-                                <input id="email" name="email" type="email" required placeholder="jane@company.co.uk" class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-white/[0.04] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition">
+                                <input id="email" name="email" type="email" required placeholder="jane@company.co.uk" class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition">
                             </div>
                         </div>
 
                         <div>
                             <label for="offer" class="block font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-1.5">Topic</label>
-                            <select id="offer" name="offer" class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-charcoal border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition">
+                            <select id="offer" name="offer" class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition">
                                 <option value="Azure Alerting, IaC & Health Check">Azure Alerting, IaC &amp; Health Check</option>
                                 <option value="Production AI Agents & Entra MCP">Production AI Agents &amp; Entra MCP</option>
                                 <option value="Internal Ops Tooling & Automation">Internal Ops Tooling &amp; Automation</option>
@@ -1031,11 +1031,11 @@
 
                         <div>
                             <label for="message" class="block font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-1.5">Project brief</label>
-                            <textarea id="message" name="message" rows="4" required placeholder="What are you trying to build, fix, or automate? Rough timeline helps." class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-white/[0.04] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition"></textarea>
+                            <textarea id="message" name="message" rows="4" required placeholder="What are you trying to build, fix, or automate? Rough timeline helps." class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-[#171715] border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition"></textarea>
                         </div>
 
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                            <span id="form-status" class="font-mono text-xs text-neutral-500">Direct message · No spam, no mailing list.</span>
+                            <span id="form-status" class="font-mono text-xs text-neutral-500 dark:text-neutral-400">Direct message · No spam, no mailing list.</span>
                             <button id="submit-btn" type="submit" class="px-5 py-2.5 rounded-md text-sm font-medium bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal hover:opacity-85 transition disabled:opacity-50">
                                 Send message →
                             </button>
@@ -1072,12 +1072,16 @@
                 <button id="cmdk-close-btn" type="button" class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 hover:text-ink dark:hover:text-white">Esc</button>
             </div>
             <ul id="cmdk-list" class="max-h-72 overflow-y-auto py-1.5 font-mono text-xs" role="listbox"></ul>
+            <div class="px-4 py-2 border-t border-stoneborder dark:border-darkborder font-mono text-[10px] text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+                <span>↑↓ navigate · ↵ select</span>
+                <span>esc close</span>
+            </div>
         </div>
     </div>
 
     <!-- Toast Container -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none no-print"></div>
 
-    <script src="/assets/app.js?v=0e527b8a" defer></script>
+    <script src="/assets/app.js?v=50207a61" defer></script>
 </body>
 </html>

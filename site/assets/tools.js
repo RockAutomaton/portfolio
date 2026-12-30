@@ -781,16 +781,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const tr = document.createElement('tr');
       const tdRes = document.createElement('td');
-      tdRes.className = 'px-3 py-2 text-neutral-600 dark:text-neutral-400';
+      tdRes.className = 'px-2 sm:px-3 py-2 text-neutral-600 dark:text-neutral-400';
       tdRes.textContent = r.label;
       const tdName = document.createElement('td');
-      tdName.className = 'px-3 py-2 text-ink dark:text-[#E8E6DF]';
+      tdName.className = 'px-2 sm:px-3 py-2 text-ink dark:text-[#E8E6DF]';
       tdName.textContent = finalName;
       const tdLen = document.createElement('td');
-      tdLen.className = `px-3 py-2 whitespace-nowrap ${truncated ? 'text-amber-600 dark:text-amber-400' : 'text-neutral-500'}`;
+      tdLen.className = `px-2 sm:px-3 py-2 whitespace-nowrap ${truncated ? 'text-amber-600 dark:text-amber-400' : 'text-neutral-500 dark:text-neutral-400'}`;
       tdLen.textContent = `${finalName.length}/${r.max}${truncated ? '*' : ''}`;
       const tdCopy = document.createElement('td');
-      tdCopy.className = 'px-3 py-2 text-right';
+      tdCopy.className = 'px-2 sm:px-3 py-2 text-right';
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'underline underline-offset-4 text-accent dark:text-accentdark hover:opacity-80';
@@ -1109,7 +1109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ];
       cells.forEach((val, idx) => {
         const td = document.createElement('td');
-        td.className = `px-3 py-2 whitespace-nowrap ${
+        td.className = `px-2 sm:px-3 py-2 whitespace-nowrap ${
           idx === 0
             ? m.isCustom
               ? 'text-accent dark:text-accentdark font-medium'
@@ -1282,7 +1282,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: 'Tool: LLM Token & Cost Estimator', hint: '#tokens · TS', run: () => jumpToTool('tokens') },
       { label: 'Tool: DevOps Pocket Knife', hint: '#knife · JSON/B64', run: () => jumpToTool('knife') },
       { label: 'Back to Portfolio Home', hint: '/', run: () => { window.location.href = '/'; } },
-      { label: 'Go to Fixed-Fee Services', hint: '/#services', run: () => { window.location.href = '/#services'; } },
+      { label: 'Go to Services & Sprints', hint: '/#services', run: () => { window.location.href = '/#services'; } },
       { label: 'Go to Selected Work & Tooling', hint: '/#work', run: () => { window.location.href = '/#work'; } },
       { label: 'Go to Open-Source Repositories', hint: '/#opensource', run: () => { window.location.href = '/#opensource'; } },
       { label: 'Go to Experience & CV', hint: '/#cv', run: () => { window.location.href = '/#cv'; } },
