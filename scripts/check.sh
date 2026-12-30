@@ -30,6 +30,7 @@ test -s site/assets/app.js
 test -s site/assets/theme-init.js
 test -s site/favicon.svg
 test -s site/og-card.png
+test -s site/og-tools.png
 test -s site/404.html
 test -s site/tools.html
 test -s site/assets/tools.js
@@ -47,6 +48,8 @@ for font_file in \
 done
 
 grep -q "const FORM_ENDPOINT = '/api/contact';" site/assets/app.js
+grep -q 'property="og:image"' site/tools.html
+grep -q '"route": "/tools"' site/staticwebapp.config.json
 grep -qE '/assets/styles\.css\?v=[a-f0-9]{8}' site/index.html
 grep -qE '/assets/app\.js\?v=[a-f0-9]{8}' site/index.html
 grep -qE '/assets/theme-init\.js\?v=[a-f0-9]{8}' site/index.html

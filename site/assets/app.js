@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
-  // 10. Prefill contact form from /tools.html#alerts deep link (?offer=alerting&services=...)
+  // 10. Prefill contact form from /tools#alerts deep link (?offer=alerting&services=...)
   (() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('offer') === 'alerting') {
@@ -280,16 +280,16 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: 'Go to Fixed-Fee Services', hint: '#services', run: () => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Go to Selected Work & Tooling', hint: '#work', run: () => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Go to Open-Source Repositories', hint: '#opensource', run: () => document.getElementById('opensource')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Live Demo: Entra MCP Pipeline', hint: '/tools.html#mcp', run: () => { window.location.href = '/tools.html#mcp'; } },
-      { label: 'Live Demo: Azure Alerting Matrix', hint: '/tools.html#alerts', run: () => { window.location.href = '/tools.html#alerts'; } },
+      { label: 'Live Demo: Entra MCP Pipeline', hint: '/tools#mcp', run: () => { window.location.href = '/tools#mcp'; } },
+      { label: 'Live Demo: Azure Alerting Matrix', hint: '/tools#alerts', run: () => { window.location.href = '/tools#alerts'; } },
       { label: 'Go to Experience & CV', hint: '#cv', run: () => document.getElementById('cv')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Go to Contact Form', hint: '#contact', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Open Engineering Tools Hub', hint: '/tools.html', run: () => { window.location.href = '/tools.html'; } },
-      { label: 'Tool: Entra ID / JWT Inspector', hint: 'Go CLI / Browser', run: () => { window.location.href = '/tools.html#jwt'; } },
-      { label: 'Tool: Azure CAF Resource Namer', hint: '.NET 10 / Browser', run: () => { window.location.href = '/tools.html#caf'; } },
-      { label: 'Tool: Cron & NCRONTAB Explainer', hint: 'Python / Browser', run: () => { window.location.href = '/tools.html#cron'; } },
-      { label: 'Tool: LLM Token & Cost Estimator', hint: 'TS / Browser', run: () => { window.location.href = '/tools.html#tokens'; } },
-      { label: 'Tool: DevOps Pocket Knife', hint: 'JSON / B64 / Keys', run: () => { window.location.href = '/tools.html#knife'; } },
+      { label: 'Open Engineering Tools Hub', hint: '/tools', run: () => { window.location.href = '/tools'; } },
+      { label: 'Tool: Entra ID / JWT Inspector', hint: 'Go CLI / Browser', run: () => { window.location.href = '/tools#jwt'; } },
+      { label: 'Tool: Azure CAF Resource Namer', hint: '.NET 10 / Browser', run: () => { window.location.href = '/tools#caf'; } },
+      { label: 'Tool: Cron & NCRONTAB Explainer', hint: 'Python / Browser', run: () => { window.location.href = '/tools#cron'; } },
+      { label: 'Tool: LLM Token & Cost Estimator', hint: 'TS / Browser', run: () => { window.location.href = '/tools#tokens'; } },
+      { label: 'Tool: DevOps Pocket Knife', hint: 'JSON / B64 / Keys', run: () => { window.location.href = '/tools#knife'; } },
       { label: 'Open entra-jwt-inspect (Go)', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/entra-jwt-inspect`, '_blank', 'noopener,noreferrer') },
       { label: 'Open azure-caf-namer (.NET 10)', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/azure-caf-namer`, '_blank', 'noopener,noreferrer') },
       { label: 'Open ncrontab-explain (Python)', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/ncrontab-explain`, '_blank', 'noopener,noreferrer') },

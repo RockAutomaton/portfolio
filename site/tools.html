@@ -5,8 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demos &amp; Free DevOps Tools — ROCK AUTOMATON · ETHAN C</title>
     <meta name="description" content="Interactive Entra MCP Pipeline demo, Azure Alerting Matrix, plus client-side developer utilities by Rock Automaton: Entra JWT Inspector, Azure CAF Namer, Cron/NCRONTAB Explainer, LLM Token Cost Estimator, and DevOps Pocket Knife.">
-    <link rel="canonical" href="https://yellow-water-08d0f590f.5.azurestaticapps.net/tools.html">
+    <link rel="canonical" href="https://yellow-water-08d0f590f.5.azurestaticapps.net/tools">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Demos &amp; Free DevOps Tools — ROCK AUTOMATON · ETHAN C">
+    <meta property="og:description" content="Interactive Entra MCP Pipeline demo, Azure Alerting Matrix, plus client-side developer utilities by Rock Automaton: Entra JWT Inspector, Azure CAF Namer, Cron/NCRONTAB Explainer, LLM Token Cost Estimator, and DevOps Pocket Knife.">
+    <meta property="og:url" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/tools">
+    <meta property="og:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-tools.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Demos &amp; Free DevOps Tools — ROCK AUTOMATON · ETHAN C">
+    <meta name="twitter:description" content="Interactive Entra MCP Pipeline demo, Azure Alerting Matrix, plus client-side developer utilities by Rock Automaton: Entra JWT Inspector, Azure CAF Namer, Cron/NCRONTAB Explainer, LLM Token Cost Estimator, and DevOps Pocket Knife.">
+    <meta name="twitter:image" content="https://yellow-water-08d0f590f.5.azurestaticapps.net/og-tools.png">
     <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/styles.css?v=d45a3594">
@@ -32,9 +41,12 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="/tools.html" aria-current="page" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-md font-mono text-xs border border-accent dark:border-accentdark bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark font-medium">
+                <a href="/tools" aria-current="page" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-md font-mono text-xs border border-accent dark:border-accentdark bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark font-medium">
                     Tools
                 </a>
+                <button id="cmdk-open-btn" type="button" title="Open command palette (⌘K / Ctrl+K)" aria-label="Open command palette" class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-500 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                    <span>⌘K</span>
+                </button>
                 <button id="theme-toggle" type="button" aria-label="Toggle colour theme" class="px-2.5 py-1.5 rounded-md font-mono text-xs border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
                     <span id="theme-label">Dark</span>
                 </button>
@@ -50,7 +62,7 @@
             <a href="/#cv" class="block py-2">CV</a>
             <a href="/#contact" class="block py-2">Contact</a>
             <div class="border-t border-stoneborder dark:border-darkborder mt-1 pt-2">
-                <a href="/tools.html" class="block py-2 font-mono text-xs text-accent dark:text-accentdark font-medium">Tools →</a>
+                <a href="/tools" class="block py-2 font-mono text-xs text-accent dark:text-accentdark font-medium">Tools →</a>
             </div>
         </div>
     </header>
@@ -544,15 +556,35 @@
     <footer class="border-t border-stoneborder dark:border-darkborder py-8">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">
             <div class="flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-1 text-center sm:text-left">
-                <span><span class="uppercase tracking-wider text-accent dark:text-accentdark">ROCK AUTOMATON</span> · ETHAN C</span>
+                <span>© <span id="year">2026</span> <span class="uppercase tracking-wider text-accent dark:text-accentdark">ROCK AUTOMATON</span> · ETHAN C</span>
                 <a href="/" class="underline underline-offset-4 hover:text-ink dark:hover:text-white transition">Back to portfolio</a>
+                <a href="https://github.com/RockAutomaton/portfolio" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-ink dark:hover:text-white transition">View source ↗</a>
             </div>
-            <span>Client-side utilities + rate-capped live MCP demo</span>
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
+                <span id="api-health-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-stoneborder dark:border-darkborder text-[11px]">
+                    <span id="api-health-dot" class="w-1.5 h-1.5 rounded-full bg-neutral-400" aria-hidden="true"></span>
+                    <span id="api-health-text">Checking API…</span>
+                </span>
+                <span>Client-side tools · Rate-capped MCP demo</span>
+            </div>
         </div>
     </footer>
 
+    <!-- Command Palette (⌘K / Ctrl+K) -->
+    <div id="cmdk-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4" role="dialog" aria-modal="true" aria-labelledby="cmdk-input">
+        <div id="cmdk-backdrop" class="fixed inset-0 bg-ink/45 dark:bg-black/65 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-lg rounded-lg border border-stoneborder dark:border-darkborder bg-paper dark:bg-charcoal shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-2 px-4 py-3 border-b border-stoneborder dark:border-darkborder">
+                <span class="font-mono text-xs text-accent dark:text-accentdark" aria-hidden="true">&gt;</span>
+                <input id="cmdk-input" type="text" autocomplete="off" placeholder="Jump to tool, portfolio section, or open repo…" aria-label="Command search" class="w-full bg-transparent text-sm text-ink dark:text-[#E8E6DF] placeholder:text-neutral-400 focus:outline-none">
+                <button id="cmdk-close-btn" type="button" class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-500 hover:text-ink dark:hover:text-white">Esc</button>
+            </div>
+            <ul id="cmdk-list" class="max-h-72 overflow-y-auto py-1.5 font-mono text-xs" role="listbox"></ul>
+        </div>
+    </div>
+
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none"></div>
 
-    <script src="/assets/tools.js?v=fe5d3763" defer></script>
+    <script src="/assets/tools.js?v=77c41ff2" defer></script>
 </body>
 </html>

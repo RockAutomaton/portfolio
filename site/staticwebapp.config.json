@@ -11,6 +11,15 @@
   },
   "routes": [
     {
+      "route": "/tools",
+      "rewrite": "/tools.html"
+    },
+    {
+      "route": "/tools/",
+      "redirect": "/tools",
+      "statusCode": 301
+    },
+    {
       "route": "/assets/fonts/*",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"

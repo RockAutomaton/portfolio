@@ -10,16 +10,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   updateThemeLabel();
 
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  function toggleTheme() {
+    html.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
+    }
+    updateThemeLabel();
+  }
+
   if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      html.classList.toggle('dark');
-      try {
-        localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-      } catch {
-        // Ignore storage errors
-      }
-      updateThemeLabel();
-    });
+    themeBtn.addEventListener('click', toggleTheme);
   }
 
   const menuBtn = document.getElementById('mobile-menu-btn');
@@ -1252,4 +1257,168 @@ document.addEventListener('DOMContentLoaded', () => {
     if (genOut?.value) copyText(genOut.value, 'Copied generated value.');
   });
   if (genOut) genOut.value = crypto.randomUUID();
+
+  // --- Command Palette (⌘K / Ctrl+K) ---
+  const GH_ORG_URL = 'https://github.com/RockAutomaton';
+  const HEALTH_ENDPOINT = '/api/health';
+  const cmdkModal = document.getElementById('cmdk-modal');
+  const cmdkInput = document.getElementById('cmdk-input');
+  const cmdkList = document.getElementById('cmdk-list');
+  const cmdkOpenBtn = document.getElementById('cmdk-open-btn');
+  const cmdkCloseBtn = document.getElementById('cmdk-close-btn');
+  const cmdkBackdrop = document.getElementById('cmdk-backdrop');
+
+  function jumpToTool(id) {
+    activateTab(id, true);
+    document.getElementById('tools-main')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  if (cmdkModal && cmdkInput && cmdkList) {
+    const COMMANDS = [
+      { label: 'Live Demo: Entra MCP Pipeline', hint: '#mcp', run: () => jumpToTool('mcp') },
+      { label: 'Live Demo: Azure Alerting Matrix', hint: '#alerts', run: () => jumpToTool('alerts') },
+      { label: 'Tool: Entra ID / JWT Inspector', hint: '#jwt · Go CLI', run: () => jumpToTool('jwt') },
+      { label: 'Tool: Azure CAF Resource Namer', hint: '#caf · .NET 10', run: () => jumpToTool('caf') },
+      { label: 'Tool: Cron & NCRONTAB Explainer', hint: '#cron · Python', run: () => jumpToTool('cron') },
+      { label: 'Tool: LLM Token & Cost Estimator', hint: '#tokens · TS', run: () => jumpToTool('tokens') },
+      { label: 'Tool: DevOps Pocket Knife', hint: '#knife · JSON/B64', run: () => jumpToTool('knife') },
+      { label: 'Back to Portfolio Home', hint: '/', run: () => { window.location.href = '/'; } },
+      { label: 'Go to Fixed-Fee Services', hint: '/#services', run: () => { window.location.href = '/#services'; } },
+      { label: 'Go to Selected Work & Tooling', hint: '/#work', run: () => { window.location.href = '/#work'; } },
+      { label: 'Go to Open-Source Repositories', hint: '/#opensource', run: () => { window.location.href = '/#opensource'; } },
+      { label: 'Go to Experience & CV', hint: '/#cv', run: () => { window.location.href = '/#cv'; } },
+      { label: 'Go to Contact Form', hint: '/#contact', run: () => { window.location.href = '/#contact'; } },
+      { label: 'Open entra-jwt-inspect (Go)', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/entra-jwt-inspect`, '_blank', 'noopener,noreferrer') },
+      { label: 'Open azure-caf-namer (.NET 10)', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/azure-caf-namer`, '_blank', 'noopener,noreferrer') },
+      { label: 'Open ncrontab-explain (Python)', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/ncrontab-explain`, '_blank', 'noopener,noreferrer') },
+      { label: 'Open llm-token-cost (TypeScript)', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/llm-token-cost`, '_blank', 'noopener,noreferrer') },
+      { label: 'Open azure-alerts-bicep-kit', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/azure-alerts-bicep-kit`, '_blank', 'noopener,noreferrer') },
+      { label: 'Open azure-entra-fastmcp-starter', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/azure-entra-fastmcp-starter`, '_blank', 'noopener,noreferrer') },
+      { label: 'Open azure-entra-mcp-dotnet-starter', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/azure-entra-mcp-dotnet-starter`, '_blank', 'noopener,noreferrer') },
+      { label: 'Open portfolio source', hint: 'GitHub ↗', run: () => window.open(`${GH_ORG_URL}/portfolio`, '_blank', 'noopener,noreferrer') },
+      { label: 'Download CV (PDF)', hint: '1-page A4', run: () => { const a = document.createElement('a'); a.href = '/Rock-Automaton-Ethan-C-CV.pdf'; a.download = 'Rock-Automaton-Ethan-C-CV.pdf'; a.click(); } },
+      { label: 'Toggle Dark / Light Theme', hint: 'Theme', run: toggleTheme },
+    ];
+
+    let filtered = COMMANDS.slice();
+    let activeIdx = 0;
+
+    function closeCmdk() {
+      cmdkModal.classList.add('hidden');
+      cmdkInput.value = '';
+    }
+
+    function renderCmdk() {
+      cmdkList.textContent = '';
+      if (!filtered.length) {
+        const empty = document.createElement('li');
+        empty.className = 'px-4 py-3 text-neutral-500';
+        empty.textContent = 'No matching commands.';
+        cmdkList.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((cmd, idx) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', String(idx === activeIdx));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'w-full flex items-center justify-between gap-3 px-4 py-2 text-left transition ' +
+          (idx === activeIdx
+            ? 'bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal'
+            : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-white/[0.06]');
+        const lbl = document.createElement('span');
+        lbl.textContent = cmd.label;
+        const hnt = document.createElement('span');
+        hnt.className = idx === activeIdx ? 'opacity-75' : 'text-neutral-500 dark:text-neutral-400';
+        hnt.textContent = cmd.hint;
+        btn.appendChild(lbl);
+        btn.appendChild(hnt);
+        btn.addEventListener('click', () => {
+          closeCmdk();
+          cmd.run();
+        });
+        li.appendChild(btn);
+        cmdkList.appendChild(li);
+      });
+    }
+
+    function openCmdk() {
+      filtered = COMMANDS.slice();
+      activeIdx = 0;
+      cmdkModal.classList.remove('hidden');
+      renderCmdk();
+      cmdkInput.focus();
+    }
+
+    cmdkInput.addEventListener('input', () => {
+      const q = cmdkInput.value.trim().toLowerCase();
+      filtered = q
+        ? COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q))
+        : COMMANDS.slice();
+      activeIdx = 0;
+      renderCmdk();
+    });
+
+    cmdkInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIdx = (activeIdx + 1) % filtered.length;
+          renderCmdk();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+          renderCmdk();
+        }
+      } else if (e.key === 'Enter' && filtered[activeIdx]) {
+        e.preventDefault();
+        const cmd = filtered[activeIdx];
+        closeCmdk();
+        cmd.run();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCmdk();
+      }
+    });
+
+    if (cmdkOpenBtn) cmdkOpenBtn.addEventListener('click', openCmdk);
+    if (cmdkCloseBtn) cmdkCloseBtn.addEventListener('click', closeCmdk);
+    if (cmdkBackdrop) cmdkBackdrop.addEventListener('click', closeCmdk);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdkModal.classList.contains('hidden')) openCmdk();
+        else closeCmdk();
+      } else if (e.key === 'Escape' && !cmdkModal.classList.contains('hidden')) {
+        closeCmdk();
+      }
+    });
+  }
+
+  // --- Live /api/health status pill in footer ---
+  (async () => {
+    const dot = document.getElementById('api-health-dot');
+    const txt = document.getElementById('api-health-text');
+    if (!dot || !txt) return;
+    try {
+      const t0 = performance.now();
+      const res = await fetch(HEALTH_ENDPOINT, { headers: { Accept: 'application/json' } });
+      const elapsed = Math.round(performance.now() - t0);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      const ok = payload && payload.status === 'ok';
+      dot.className = `w-1.5 h-1.5 rounded-full ${ok ? 'bg-emerald-500' : 'bg-amber-500'}`;
+      const ms = typeof payload.latencyMs === 'number' && payload.latencyMs > 0 ? payload.latencyMs : elapsed;
+      txt.textContent = ok ? `API Operational · UK South · ${ms}ms` : 'API Degraded · UK South';
+    } catch {
+      dot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-400';
+      txt.textContent = 'API Status Unavailable';
+    }
+  })();
 });
