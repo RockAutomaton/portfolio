@@ -225,10 +225,10 @@ document.addEventListener('DOMContentLoaded', () => {
       timeline: 'This Month',
     };
     const ESTIMATES = {
-      'Azure Alerting, IaC & Health Check': 'Fixed-fee sprint · 1–2 weeks',
-      'Production Entra-Secured MCP Server': 'Fixed-fee sprint · 2–3 weeks',
-      'Internal Ops Tooling & Automation': 'Fixed-fee sprint · 1–3 weeks',
-      'Async CloudOps & AI Retainer': 'Monthly retainer · UK hours',
+      'Azure Alerting, IaC & Health Check': 'Fixed-scope sprint · 1–2 weeks',
+      'Production AI Agents & Entra-Secured MCP Servers': 'Fixed-scope sprint · 2–4 weeks',
+      'Internal Ops Tooling & Automation': 'Fixed-scope sprint · 2–4 weeks',
+      'Async CloudOps & AI Retainer': 'Async retainer · Predictable monthly capacity',
     };
     const scActive = ['border-ink', 'bg-ink', 'text-paper', 'dark:border-[#E8E6DF]', 'dark:bg-[#E8E6DF]', 'dark:text-charcoal'];
     const scInactive = ['border-stoneborder', 'dark:border-darkborder', 'text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];
