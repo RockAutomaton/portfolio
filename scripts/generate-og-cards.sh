@@ -195,7 +195,7 @@ write_card_html \
   "ROCK AUTOMATON &nbsp;·&nbsp; WILTSHIRE, UK" \
   "ROCK AUTOMATON" \
   "Production AI Agents, Azure Automation,<br>and Pragmatic DevOps" \
-  "FastMCP &nbsp;·&nbsp; Go &nbsp;·&nbsp; .NET 10 &nbsp;·&nbsp; Python &nbsp;·&nbsp; Bicep &nbsp;·&nbsp; Azure Container Apps"
+  "FastMCP &nbsp;·&nbsp; Go &nbsp;·&nbsp; C#/.NET &nbsp;·&nbsp; Python &nbsp;·&nbsp; Bicep &nbsp;·&nbsp; Azure Container Apps"
 
 write_card_html \
   "og-tools.html" \
