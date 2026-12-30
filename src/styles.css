@@ -141,7 +141,7 @@ details[open] .details-chevron {
 @media print {
   @page {
     size: A4;
-    margin: 12mm 14mm;
+    margin: 0;
   }
 
   html,
@@ -154,6 +154,12 @@ details[open] .details-chevron {
     print-color-adjust: exact;
     font-size: 9.5pt !important;
     line-height: 1.42 !important;
+  }
+
+  body {
+    padding: 12mm 14mm !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
   }
 
   .no-print {
