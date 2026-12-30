@@ -94,6 +94,15 @@ html.dark {
   background: #52504A;
 }
 
+.tab-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* Lightweight syntax highlighting matching Rock Automaton palette */
 .tok-key {
   color: #D4A36A;

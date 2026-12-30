@@ -149,6 +149,9 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-selected', String(active));
       btn.classList.remove(...(active ? inactiveTabCls : activeTabCls));
       btn.classList.add(...(active ? activeTabCls : inactiveTabCls));
+      if (active) {
+        btn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      }
     });
     TAB_IDS.forEach((tid) => {
       const panel = document.getElementById(`tool-panel-${tid}`);
