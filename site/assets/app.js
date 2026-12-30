@@ -225,10 +225,10 @@ document.addEventListener('DOMContentLoaded', () => {
       timeline: 'This Month',
     };
     const ESTIMATES = {
-      'Azure Alerting, IaC & Health Check': '£2,500 fixed · 1–2 weeks',
-      'Production Entra-Secured MCP Server': '£5,500 – £9,500 fixed · 2–3 weeks',
-      'Internal Ops Tooling & Automation': '£3,500 – £7,500 fixed · 1–3 weeks',
-      'Async CloudOps & AI Retainer': '£1,500 – £3,000 / mo · UK hours',
+      'Azure Alerting, IaC & Health Check': 'Fixed-fee sprint · 1–2 weeks',
+      'Production Entra-Secured MCP Server': 'Fixed-fee sprint · 2–3 weeks',
+      'Internal Ops Tooling & Automation': 'Fixed-fee sprint · 1–3 weeks',
+      'Async CloudOps & AI Retainer': 'Monthly retainer · UK hours',
     };
     const scActive = ['border-ink', 'bg-ink', 'text-paper', 'dark:border-[#E8E6DF]', 'dark:bg-[#E8E6DF]', 'dark:text-charcoal'];
     const scInactive = ['border-stoneborder', 'dark:border-darkborder', 'text-neutral-600', 'dark:text-neutral-400', 'hover:text-ink', 'dark:hover:text-white'];

@@ -51,6 +51,7 @@ jobs:
           node --check site/assets/tools.js
           ! grep -q '(2:1)' site/index.html
           ! grep -qi 'cundick' site/index.html site/tools.html site/404.html
+          ! grep -qi 'grosvenor' site/index.html site/tools.html site/404.html
           ! grep -q 'cdn.tailwindcss.com' site/index.html
           ! grep -qE 'fonts\.googleapis\.com|fonts\.gstatic\.com' site/index.html site/staticwebapp.config.json
           test -s site/assets/styles.css

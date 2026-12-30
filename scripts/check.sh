@@ -21,6 +21,10 @@ if grep -qi 'cundick' site/index.html site/tools.html site/404.html; then
   echo "ERROR: Full surname found in public HTML; use 'Ethan C' instead."
   exit 1
 fi
+if grep -qi 'grosvenor' site/index.html site/tools.html site/404.html; then
+  echo "ERROR: Current employer name found in public HTML; keep it anonymised."
+  exit 1
+fi
 if grep -q 'cdn.tailwindcss.com' site/index.html; then
   echo "ERROR: Tailwind CDN script should not be present in site/index.html"
   exit 1
