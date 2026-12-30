@@ -1259,7 +1259,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (genOut) genOut.value = crypto.randomUUID();
 
   // --- Command Palette (⌘K / Ctrl+K) ---
-  const GH_ORG_URL = 'https://github.com/RockAutomaton';
   const HEALTH_ENDPOINT = '/api/health';
   const cmdkModal = document.getElementById('cmdk-modal');
   const cmdkInput = document.getElementById('cmdk-input');

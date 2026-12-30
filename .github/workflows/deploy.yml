@@ -46,6 +46,9 @@ jobs:
 
       - name: Verify site invariants
         run: |
+          node --check site/assets/theme-init.js
+          node --check site/assets/app.js
+          node --check site/assets/tools.js
           ! grep -q '(2:1)' site/index.html
           ! grep -qi 'cundick' site/index.html site/tools.html site/404.html
           ! grep -q 'cdn.tailwindcss.com' site/index.html

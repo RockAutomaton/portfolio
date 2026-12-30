@@ -7,6 +7,11 @@ npm run build:css
 echo "==> Running contact API unit tests"
 (cd api && npm test)
 
+echo "==> Syntax-checking client scripts"
+node --check site/assets/theme-init.js
+node --check site/assets/app.js
+node --check site/assets/tools.js
+
 echo "==> Checking site invariants"
 if grep -q '(2:1)' site/index.html; then
   echo "ERROR: Unexpected diploma grade '(2:1)' found in site/index.html"
