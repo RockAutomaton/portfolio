@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const ESTIMATES = {
       'Azure Alerting, IaC & Health Check': 'Fixed-scope sprint · 1–2 weeks',
-      'Production AI Agents & Entra-Secured MCP Servers': 'Fixed-scope sprint · 2–4 weeks',
+      'Production AI Agents & Entra MCP': 'Fixed-scope sprint · 2–4 weeks',
       'Internal Ops Tooling & Automation': 'Fixed-scope sprint · 2–4 weeks',
       'Async CloudOps & AI Retainer': 'Async retainer · Predictable monthly capacity',
     };

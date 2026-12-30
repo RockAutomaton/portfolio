@@ -36,7 +36,7 @@
             "name": "Fixed-Fee Engineering Sprints & Retainers",
             "itemListElement": [
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Azure Alerting, IaC & Health Check" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Production AI Agents & Entra-Secured MCP Servers" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Production AI Agents & Entra MCP" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Internal Ops Tooling & Automation" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Async CloudOps & AI Retainer" } }
             ]
@@ -231,7 +231,7 @@
                             Deliverables: Health &amp; Log Analytics audit · Bicep/TF alert modules · Remediation backlog
                         </p>
                         <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
-                            <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">azure-alerts-bicep-kit ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-alerts-bicep-kit" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">Bicep alerting kit ↗</a>
                             <a href="/tools#alerts" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">Try Alerting Matrix →</a>
                         </div>
                     </div>
@@ -245,7 +245,7 @@
                 <!-- Offer 2 -->
                 <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
                     <div class="md:col-span-4">
-                        <h3 class="font-semibold text-base mb-1">Production AI Agents &amp; Entra-Secured MCP Servers</h3>
+                        <h3 class="font-semibold text-base mb-1">Production AI Agents &amp; Entra MCP</h3>
                         <p class="font-mono text-xs text-accent dark:text-accentdark">Fixed-scope sprint · 2–4 weeks</p>
                     </div>
                     <div class="md:col-span-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -254,13 +254,13 @@
                             Deliverables: Containerised MCP/agent service · Entra JWT + RBAC · Audit logs &amp; ACA Bicep
                         </p>
                         <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
-                            <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">azure-entra-fastmcp-starter ↗</a>
-                            <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">azure-entra-mcp-dotnet-starter ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-fastmcp-starter" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">FastMCP starter ↗</a>
+                            <a href="https://github.com/RockAutomaton/azure-entra-mcp-dotnet-starter" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 underline underline-offset-4 hover:text-ink dark:hover:text-white transition">.NET 10 starter ↗</a>
                             <a href="/tools#mcp" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">Try Live MCP Demo →</a>
                         </div>
                     </div>
                     <div class="md:col-span-2 md:text-right">
-                        <button type="button" data-offer="Production AI Agents & Entra-Secured MCP Servers" class="offer-select-btn font-mono text-xs underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white py-1">
+                        <button type="button" data-offer="Production AI Agents & Entra MCP" class="offer-select-btn font-mono text-xs underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white py-1">
                             Enquire →
                         </button>
                     </div>
@@ -274,30 +274,36 @@
                     </div>
                     <div class="md:col-span-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                         Replace brittle spreadsheets, ad-hoc scripts, and manual ops queues with maintainable Python (FastAPI), Go, .NET, or n8n tools built for your engineering and support teams.
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
-                            <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
-                                <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">Service Bus DLQ Manager</div>
-                                <div class="text-neutral-600 dark:text-neutral-400">Inspect, filter, replay, or archive dead-lettered messages with an audit trail.</div>
-                            </div>
-                            <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
-                                <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">CI/CD Governance Gates</div>
-                                <div class="text-neutral-600 dark:text-neutral-400">Automated PR checks for NuGet/npm commercial licences, IaC policy, and config drift.</div>
-                            </div>
-                            <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
-                                <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">Self-Service Ops Portals</div>
-                                <div class="text-neutral-600 dark:text-neutral-400">Entra-authenticated FastAPI/.NET apps for provisioning, SIEM onboarding, or patching windows.</div>
-                            </div>
-                            <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
-                                <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">Proactive Incident Triage</div>
-                                <div class="text-neutral-600 dark:text-neutral-400">Scheduled KQL + AI log-analysis jobs posting root-cause summaries to Teams/Slack.</div>
-                            </div>
-                        </div>
-                        <p class="mt-2.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                        <p class="mt-2 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                             Deliverables: Tested app/CLI &amp; repo · Entra/CI integration · Runbooks &amp; team handover
                         </p>
-                        <div class="mt-2 font-mono text-xs">
-                            <a href="/tools" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">Explore DevOps CLI &amp; browser tools →</a>
+                        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
+                            <a href="/tools" class="text-accent dark:text-accentdark underline underline-offset-4 hover:opacity-80 transition">Explore DevOps tools →</a>
                         </div>
+                        <details class="mt-2">
+                            <summary class="inline-flex items-center gap-1.5 cursor-pointer font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                                <span class="details-chevron text-accent dark:text-accentdark" aria-hidden="true">▸</span>
+                                <span>Example builds</span>
+                            </summary>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">Service Bus DLQ Manager</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Inspect, filter, replay, or archive dead-lettered messages with an audit trail.</div>
+                                </div>
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">CI/CD Governance Gates</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Automated PR checks for NuGet/npm commercial licences, IaC policy, and config drift.</div>
+                                </div>
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">Self-Service Ops Portals</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Entra-authenticated FastAPI/.NET apps for provisioning, SIEM onboarding, or patching windows.</div>
+                                </div>
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">Proactive Incident Triage</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Scheduled KQL + AI log-analysis jobs posting root-cause summaries to Teams/Slack.</div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                     <div class="md:col-span-2 md:text-right">
                         <button type="button" data-offer="Internal Ops Tooling & Automation" class="offer-select-btn font-mono text-xs underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white py-1">
@@ -317,6 +323,30 @@
                         <p class="mt-2 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                             Deliverables: Monthly PR &amp; review capacity · FinOps &amp; alert tuning · Scheduled async check-ins
                         </p>
+                        <details class="mt-2">
+                            <summary class="inline-flex items-center gap-1.5 cursor-pointer font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">
+                                <span class="details-chevron text-accent dark:text-accentdark" aria-hidden="true">▸</span>
+                                <span>Typical monthly work</span>
+                            </summary>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">IaC &amp; Pipeline Upkeep</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Bicep/Terraform module updates, dependency bumps, and CI/CD drift fixes.</div>
+                                </div>
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">FinOps &amp; Alert Tuning</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Monthly Log Analytics ingestion reviews and pruning noisy alert rules.</div>
+                                </div>
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">AI Agent Maintenance</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Prompt/tool iteration, model upgrades, and token-cost guardrails on live agents.</div>
+                                </div>
+                                <div class="rounded-md border border-stoneborder dark:border-darkborder bg-white/40 dark:bg-white/[0.02] px-3 py-2 text-xs leading-snug">
+                                    <div class="font-medium text-ink dark:text-[#E8E6DF] mb-0.5">PR Reviews &amp; Architecture</div>
+                                    <div class="text-neutral-600 dark:text-neutral-400">Async design feedback, RBAC/security sanity checks, and upgrade guidance.</div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                     <div class="md:col-span-2 md:text-right">
                         <button type="button" data-offer="Async CloudOps & AI Retainer" class="offer-select-btn font-mono text-xs underline underline-offset-4 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white py-1">
@@ -947,7 +977,7 @@
                             <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Engagement goal">
                                 <span class="text-neutral-500 w-14">Need</span>
                                 <button type="button" data-scope-group="need" data-scope-val="Azure Alerting, IaC & Health Check" aria-pressed="true" class="scope-btn px-2 py-0.5 rounded border border-ink bg-ink text-paper dark:border-[#E8E6DF] dark:bg-[#E8E6DF] dark:text-charcoal transition">Alerting &amp; IaC</button>
-                                <button type="button" data-scope-group="need" data-scope-val="Production AI Agents & Entra-Secured MCP Servers" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">AI Agents / MCP</button>
+                                <button type="button" data-scope-group="need" data-scope-val="Production AI Agents & Entra MCP" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">AI Agents / MCP</button>
                                 <button type="button" data-scope-group="need" data-scope-val="Internal Ops Tooling & Automation" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Automation</button>
                                 <button type="button" data-scope-group="need" data-scope-val="Async CloudOps & AI Retainer" aria-pressed="false" class="scope-btn px-2 py-0.5 rounded border border-stoneborder dark:border-darkborder text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition">Retainer</button>
                             </div>
@@ -992,7 +1022,7 @@
                             <label for="offer" class="block font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-1.5">Topic</label>
                             <select id="offer" name="offer" class="w-full px-3.5 py-2.5 rounded-md text-sm bg-white dark:bg-charcoal border border-stoneborder dark:border-darkborder focus:outline-none focus:border-ink dark:focus:border-neutral-400 transition">
                                 <option value="Azure Alerting, IaC & Health Check">Azure Alerting, IaC &amp; Health Check</option>
-                                <option value="Production AI Agents & Entra-Secured MCP Servers">Production AI Agents &amp; Entra-Secured MCP Servers</option>
+                                <option value="Production AI Agents & Entra MCP">Production AI Agents &amp; Entra MCP</option>
                                 <option value="Internal Ops Tooling & Automation">Internal Ops Tooling &amp; Automation</option>
                                 <option value="Async CloudOps & AI Retainer">Async CloudOps &amp; AI Retainer</option>
                                 <option value="General Enquiry">General Enquiry / Permanent or Contract Role</option>
@@ -1048,6 +1078,6 @@
     <!-- Toast Container -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md text-xs font-mono bg-ink text-paper dark:bg-[#E8E6DF] dark:text-charcoal shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none no-print"></div>
 
-    <script src="/assets/app.js?v=592d11f0" defer></script>
+    <script src="/assets/app.js?v=0e527b8a" defer></script>
 </body>
 </html>
